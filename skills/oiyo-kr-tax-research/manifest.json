@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.4",
+  "name": "oiyo-kr-tax-research-mcp",
+  "display_name": "OIYO 세법 리서치 MCP",
+  "version": "0.1.0",
+  "description": "Read-only, date-checked Korean tax statute lookup backed by OPEN LAW MCP.",
+  "author": {
+    "name": "Oiyo Tech",
+    "url": "https://oiyo.net/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuli3/oiyo-skills"
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "scripts/oiyo-tax-mcp.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--locked", "--directory", "${__dirname}", "scripts/oiyo-tax-mcp.py"]
+    }
+  },
+  "tools": [
+    {
+      "name": "lookup_kr_tax_article",
+      "description": "Look up a Korean statute article and check the source and applicable version on a reference date."
+    }
+  ],
+  "license": "CC-BY-NC-4.0"
+}

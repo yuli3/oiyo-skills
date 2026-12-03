@@ -1,0 +1,32 @@
+name: Publish Korean Tax Research MCP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release artifact
+        run: |
+          metadata=registry/kr-tax-research/server.json
+          url=$(jq -er '.packages[0].identifier' "$metadata")
+          hash=$(jq -er '.packages[0].fileSha256' "$metadata")
+          curl -fsSL "$url" -o /tmp/oiyo-kr-tax-research.mcpb
+          printf '%s  %s\n' "$hash" /tmp/oiyo-kr-tax-research.mcpb | sha256sum -c -
+      - name: Install pinned publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz -o /tmp/mcp-publisher.tar.gz
+          printf '%s  %s\n' ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59 /tmp/mcp-publisher.tar.gz | sha256sum -c -
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
+      - name: Publish to the official MCP Registry
+        run: |
+          /tmp/mcp-publisher login github-oidc
+          /tmp/mcp-publisher publish registry/kr-tax-research/server.json
