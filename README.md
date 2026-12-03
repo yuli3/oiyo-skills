@@ -58,6 +58,8 @@
 | [`oiyo-financial-planning-guide`](skills/oiyo-financial-planning-guide/SKILL.md) | 🌐 12곳 (KR·US·UK·JP·CN·FR·ES·TW·DE·AU·SG·CA, 각국 언어) | 재무설계 길잡이: 401(k)·IRA·Roth, Social Security 수령 나이, PMI, UK 연금 세액공제·LISA·학자금, 新NISA·iDeCo·住宅ローン控除, 个人养老金·公积金组合贷, PER, plan de pensiones, CPF 환급, 캐나다 스트레스 테스트, 국민연금 예상액·조기·연기, 퇴사 원스톱, ふるさと納税 상한, Marriage Allowance, 勞退自提 6%, Riester·Rürup, 호주 super 한도·Division 293. 상품 추천 없음, 일반 정보 |
 | [`oiyo-kr-life-desk`](skills/oiyo-kr-life-desk/SKILL.md) | 🇰🇷 누구나 | 직업별 창구(유튜버·배달 라이더·카페 사장·쇼핑몰·프리랜서 개발자·학원 강사·집주인)와 인생 사건 내비(결혼·출산·이사·집 사기·교통사고·퇴사·은퇴·가족 사망·해고·임금체불·괴롭힘·빌려준 돈·보증금·세금 고지·영업정지·보험금 거절·이혼·창업·폐업·산재·온라인 환불·보이스피싱·상가 임대차·3.3% 잘못 신고): 할 일, 법정 기한과 근거 조문, 이어지는 계산기, 무료 창구. 전문가 상담 전 준비, 내용증명 뼈대, 가계 재무 건강검진(어림 참고선), 상담 메모 |
 | [`oiyo-world-local-rules-guide`](skills/oiyo-world-local-rules-guide/SKILL.md) | 🌐 10곳 (독일·중국·대만·프랑스·스페인·영국·미국·캐나다·호주·싱가포르) | 현지 계산 35종(2026-12-02 기준): 독일 Steuerkalender·Grunderwerbsteuer·Minijob·AfA, 중국 연말 보너스·연간 정산, 대만 2대 건보 보충보험료·房地合一, 프랑스 frais de notaire·ARE, 스페인 paro·plusvalía, 영국 MTD, 미국 sales tax nexus, 캐나다 RRSP·TFSA·FHSA·CPP·EI, 호주 HELP·transfer duty·redundancy, 싱가포르 BSD·ABSD·TDSR. 원문 미확인 항목은 계산하지 않음 |
+| [`oiyo-world-immigration-points-guide`](skills/oiyo-world-immigration-points-guide/SKILL.md) | 🌐 4곳 (캐나다·호주·일본·영국) | 이민·체류 점수(2026-12-02 기준): 캐나다 Express Entry CRS(2026-11-03 개편 점수), 호주 기술이민 189 점수, 일본 고도전문직 70점, 영국 Skilled Worker 연봉 기준. 확인하지 못한 항목은 계산하지 않고 알려요. |
+| [`oiyo-world-abroad-money-guide`](skills/oiyo-world-abroad-money-guide/SKILL.md) | 🌐 5곳 (호주·캐나다·미국·일본·영국) | 해외 살이 돈(2026-12-03 기준): 호주·캐나다 세법상 거주자 판정, 미국 해외근로소득 제외, 일본 외국세액공제 한도, 영국 국가연금 해외 인상 여부, 캐나다 OAS 해외 수령, 출국하는 해 세금 점검표. |
 
 ## 직업별 역량 지도
 
