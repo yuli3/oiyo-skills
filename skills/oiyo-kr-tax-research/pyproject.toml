@@ -1,0 +1,6 @@
+[project]
+name = "oiyo-kr-tax-research-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.28.0", "tzdata>=2025.2"]
+license = "CC-BY-NC-4.0"

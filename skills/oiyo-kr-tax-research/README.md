@@ -39,3 +39,16 @@ python3 -m unittest discover -s scripts -p 'test_oiyo_tax_research.py'
 조회어와 조문 번호·기준일 등은 공식 서비스에 전송됩니다. 사람을 식별할 수 있는 정보와 사건 문서 전문은 조회어에서 빼세요. 이 패키지는 조회 결과를 저장하거나 법령·판례 원문을 묶어 배포하지 않습니다. 공식 데이터는 각 제공기관의 정책을 따릅니다.
 
 스킬·문서·스크립트는 OIYO Skills의 [CC BY-NC 4.0 조건](https://github.com/yuli3/oiyo-skills/blob/main/LICENSE)을 따릅니다. 8개 분야의 대표 조문 조회를 점검했습니다. 실제 사건 적용 정확도와 다른 서비스 대비 성능은 미평가 항목입니다.
+
+## OIYO 로컬 MCP
+
+읽기 전용 `lookup_kr_tax_article` 도구를 제공합니다. 법제처 OPEN LAW MCP에 공식 법령명·조문 번호·기준일을 보내고, 응답에서 시행본과 조문 번호를 확인합니다. 확인할 수 없는 버전에는 공식 웹 링크와 상태를 반환합니다. 조회 기준일에 시행 중이던 조문과 개별 사건의 적용례·경과조치는 각각 확인해야 합니다.
+
+Claude Desktop에서는 [MCP 번들](https://github.com/yuli3/oiyo-skills/releases/tag/oiyo-kr-tax-mcp-v0.1.0)을 내려받아 UV 기반 확장을 지원하는 클라이언트에서 열 수 있습니다. Codex나 Claude Code에서는 [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치하고, 이 폴더에서 아래 명령 중 하나를 실행하세요.
+
+```sh
+codex mcp add oiyo-kr-tax-research -- uv run --locked --directory "$PWD" scripts/oiyo-tax-mcp.py
+claude mcp add oiyo-kr-tax-research -- uv run --locked --directory "$PWD" scripts/oiyo-tax-mcp.py
+```
+
+OIYO는 로컬 도구를 배포합니다. 공식 조문 데이터는 법제처가 운영하는 서버에서 조회합니다. 조세심판원·국세청 공동활용 조회는 위 CLI의 선택 기능입니다.
