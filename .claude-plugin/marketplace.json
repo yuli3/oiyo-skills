@@ -15,12 +15,13 @@
       "name": "oiyo-kr",
       "source": "./",
       "strict": false,
-      "description": "한국 스킬 5종만: 법령 길잡이 17분야, 세무·회계 실무, 생활 지원금·노동권, 경영 판단, 한국에 사는 외국인 가이드(English).",
+      "description": "한국 스킬 6종만: 기준일 세법 리서치, 법령 길잡이 17분야, 세무·회계 실무, 생활 지원금·노동권, 경영 판단, 한국에 사는 외국인 가이드(English).",
       "category": "productivity",
       "tags": ["korea", "tax", "law"],
       "skills": [
         "./skills/oiyo-kr-law-guide",
         "./skills/kr-tax-advisor",
+        "./skills/oiyo-kr-tax-research",
         "./skills/oiyo-kr-benefits-navigator",
         "./skills/oiyo-business-strategist",
         "./skills/oiyo-korea-expat-guide"
