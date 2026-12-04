@@ -19,6 +19,17 @@ claude mcp add --transport http oiyo-open-law https://www.law.go.kr/lawmcp
 
 법제처가 운영하고 OIYO 스킬은 조회 절차를 제공합니다. OIYO의 별도 계산 MCP 연결은 선택 사항입니다.
 
+## TaxDoctor 선택 연결
+
+법제처에서 구법을 확인하기 어렵거나 심판례·국세청 해석례의 후보가 필요하면 TaxDoctor 공개 MCP를 직접 연결할 수 있습니다. 사용자가 별도의 API 키를 발급받을 필요는 없습니다. 두 명령 중 사용하는 런타임의 명령 하나를 실행하세요.
+
+```sh
+codex mcp add taxdoctor --url https://mcp.taxdoctorai.com/mcp
+claude mcp add --transport http taxdoctor https://mcp.taxdoctorai.com/mcp
+```
+
+검색에는 일반화된 쟁점과 공개 조문 식별 정보만 사용하세요. TaxDoctor는 일부 검색어와 후보 조문을 외부 순위 서비스에 전달한다고 안내합니다. 검색 결과는 관련 문서를 찾는 데 쓰고, 결론에 인용하는 내용은 소관 기관의 공식 원문에서 확인하세요. [TaxDoctor 연결·데이터 처리 안내](https://taxdoctorai.com/mcp-guide)
+
 ## CLI
 
 Python 3.9 이상과 IANA 시간대 데이터(Asia/Seoul)가 필요합니다. 이 폴더에서 실행하세요.
