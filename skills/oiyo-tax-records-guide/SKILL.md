@@ -1,0 +1,17 @@
+---
+name: oiyo-tax-records-guide
+description: Guide US sole proprietors, Japanese 個人事業主 and UK sole traders through collecting sales, expenses and filing records from their own tax portals and original providers. Use for IRS transcripts and 1099-K, e-Tax and マイナポータル, HMRC Self Assessment and Making Tax Digital, or month-end document checklists.
+---
+
+# OIYO Small-Business Tax Records
+
+Confirm the country, business type and reporting period. US, Japan and UK guides apply to individuals operating their own businesses. Ask about any relevant state or local scope before giving US state or local guidance.
+
+Use [the official-source collection guides](references/records.json) or call `get_oiyo_tax_records_guide` with `us`, `jp` or `uk`. Use the user's language and retain the portal labels they will see. Provide the relevant government link with each step.
+
+1. Explain which records the owner can retrieve from the tax portal. The owner signs in and retrieves their own records. Keep credentials, one-time codes and tax identification numbers out of the conversation.
+2. List separately the records to collect from the bank, card processor, sales platform, POS or supplier. Ask for the same business, dates and currency across sources. Distinguish transaction dates, payment dates and settlement dates.
+3. Reconcile gross sales, discounts, refunds, fees and net payout. Treat a bank deposit or tax-portal summary as reconciliation evidence when it represents transactions already recorded. Keep unsettled items and discrepancies visible. Match purchases to invoices or receipts and distinguish credit card payments from the underlying card transactions.
+4. Return a checklist showing source, period, what the user should obtain and what remains missing. Continue to the appropriate country tax skill for calculation scope and filing calendars. The owner verifies any forms and submits through the official service or authorized software.
+
+The guide works with public links and de-identified figures. See [installation and examples](README.md).
