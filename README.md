@@ -14,7 +14,7 @@
 | [`oiyo-kr-benefits-navigator`](skills/oiyo-kr-benefits-navigator/SKILL.md) | 누구나 | 근로장려금·출산휴가 급여·체불 대지급금·산재·실업급여 등 생활 지원금과 노동권 계산, 가족이 돌아가신 뒤 할 일(사망신고·상속포기·상속세·연금·보험 청구 기한) |
 | [`oiyo-business-strategist`](skills/oiyo-business-strategist/SKILL.md) | 경영자·실무자 | 경영 이론 40가지로 의사결정 메모, 한국 사업자 필수 일정, 1인·소상공인 이번 달 백오피스 한 장, 운영 문제 점검 |
 | [`oiyo-korea-expat-guide`](skills/oiyo-korea-expat-guide/SKILL.md) | 한국에 사는 외국인 (English) | Alien registration 90 days, address report 15 days, stay extension, unpaid wages and the 2026 minimum wage, work injury, health insurance, tax and pension refunds, with deadlines from your dates and official help lines |
-| [`oiyo-second-brain-setup`](skills/oiyo-second-brain-setup/SKILL.md) | 개인 · 1인 사업자 · 해외 거주 | 제2의 뇌 세팅 꾸러미. 옵시디언·노션·구글 시트 중 하나를 골라 폴더·표·AI 지침을 한 번에 만듭니다. 파일을 직접 다루는 AI, 앱에 연결된 AI, 대화만 하는 AI 세 방식에 맞춘 지침 포함. 이미 있는 파일은 덮어쓰지 않습니다 |
+| [`oiyo-second-brain-setup`](skills/oiyo-second-brain-setup/SKILL.md) | 개인 · 1인 사업자 · 해외 거주 | 제2의 뇌 세팅 꾸러미. 옵시디언·노션·구글 시트 중 하나를 골라 폴더·표·AI 지침을 한 번에 만듭니다. 파일을 직접 다루는 AI, 앱에 연결된 AI, 대화만 하는 AI 세 방식에 맞춘 지침과 피클·오픈워커·오픈닷츠·ChatGPT 닷츠·메타 뮤즈 같은 AI 비서별 세팅 파일 포함. 이미 있는 파일은 덮어쓰지 않습니다 |
 
 ## 나라별 세무·회계 가이드 (현지 법 기준, 번역 아님)
 
