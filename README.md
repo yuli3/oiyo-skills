@@ -4,7 +4,7 @@
 
 > 이 스킬들은 자격사가 아니에요. 세무대리·노무 대리·행정 서류 작성 대행·등기 신청·손해사정·보험 모집·통관 대행·출원 대리·감정평가·중개를 하지 않고, 법령 정보와 계산까지만 해요. 각 자격법은 자격이 없는 사람이 자격 명칭(또는 비슷한 이름)을 쓰는 것을 금지해서, 스킬 이름에도 쓰지 않아요.
 
-## 한국 스킬 6종
+## 한국 스킬 8종
 
 | 스킬 | 누가 | 하는 일 |
 | --- | --- | --- |
@@ -14,6 +14,7 @@
 | [`oiyo-kr-benefits-navigator`](skills/oiyo-kr-benefits-navigator/SKILL.md) | 누구나 | 근로장려금·출산휴가 급여·체불 대지급금·산재·실업급여 등 생활 지원금과 노동권 계산, 가족이 돌아가신 뒤 할 일(사망신고·상속포기·상속세·연금·보험 청구 기한) |
 | [`oiyo-business-strategist`](skills/oiyo-business-strategist/SKILL.md) | 경영자·실무자 | 경영 이론 40가지로 의사결정 메모, 한국 사업자 필수 일정, 1인·소상공인 이번 달 백오피스 한 장, 운영 문제 점검 |
 | [`oiyo-korea-expat-guide`](skills/oiyo-korea-expat-guide/SKILL.md) | 한국에 사는 외국인 (English) | Alien registration 90 days, address report 15 days, stay extension, unpaid wages and the 2026 minimum wage, work injury, health insurance, tax and pension refunds, with deadlines from your dates and official help lines |
+| [`oiyo-kr-life-desk`](skills/oiyo-kr-life-desk/SKILL.md) | 🇰🇷 누구나 | 직업별 창구(유튜버·배달 라이더·카페 사장·쇼핑몰·프리랜서 개발자·학원 강사·집주인)와 인생 사건 내비(결혼·출산·이사·집 사기·교통사고·퇴사·은퇴·가족 사망·해고·임금체불·괴롭힘·빌려준 돈·보증금·세금 고지·영업정지·보험금 거절·이혼·창업·폐업·산재·온라인 환불·보이스피싱·상가 임대차·3.3% 잘못 신고): 할 일, 법정 기한과 근거 조문, 이어지는 계산기, 무료 창구. 전문가 상담 전 준비, 내용증명 뼈대, 가계 재무 건강검진(어림 참고선), 상담 메모 |
 | [`oiyo-second-brain-setup`](skills/oiyo-second-brain-setup/SKILL.md) | 개인 · 1인 사업자 · 해외 거주 | 제2의 뇌 세팅 꾸러미. 옵시디언·노션·구글 시트 중 하나를 골라 폴더·표·AI 지침을 한 번에 만듭니다. 파일을 직접 다루는 AI, 앱에 연결된 AI, 대화만 하는 AI 세 방식에 맞춘 지침과 피클·오픈워커·오픈닷츠·ChatGPT 닷츠·메타 뮤즈 같은 AI 비서별 세팅 파일 포함. 이미 있는 파일은 덮어쓰지 않습니다 |
 
 ## 나라별 세무·회계 가이드 (현지 법 기준, 번역 아님)
@@ -60,7 +61,6 @@
 | --- | --- | --- |
 | [`oiyo-motion-studio`](skills/oiyo-motion-studio/SKILL.md) | 마케터·1인 사업자·개발자 | 영상 편집기 없이 HTML 한 장으로 세로 광고·숏폼·로고 모션 만들기. 화면 = 시간의 함수(frame = f(t))라서 같은 파일이 웹 데모·썸네일·mp4가 돼요. 뼈대 생성(`new-motion.mjs`), mp4·정지 화면 렌더(`render.cjs`), 작품 17편의 기법 수치 카탈로그. 예시: https://show.oiyo.net/motion/ |
 | [`oiyo-financial-planning-guide`](skills/oiyo-financial-planning-guide/SKILL.md) | 🌐 12곳 (KR·US·UK·JP·CN·FR·ES·TW·DE·AU·SG·CA, 각국 언어) | 재무설계 길잡이: 401(k)·IRA·Roth, Social Security 수령 나이, PMI, UK 연금 세액공제·LISA·학자금, 新NISA·iDeCo·住宅ローン控除, 个人养老金·公积金组合贷, PER, plan de pensiones, CPF 환급, 캐나다 스트레스 테스트, 국민연금 예상액·조기·연기, 퇴사 원스톱, ふるさと納税 상한, Marriage Allowance, 勞退自提 6%, Riester·Rürup, 호주 super 한도·Division 293. 상품 추천 없음, 일반 정보 |
-| [`oiyo-kr-life-desk`](skills/oiyo-kr-life-desk/SKILL.md) | 🇰🇷 누구나 | 직업별 창구(유튜버·배달 라이더·카페 사장·쇼핑몰·프리랜서 개발자·학원 강사·집주인)와 인생 사건 내비(결혼·출산·이사·집 사기·교통사고·퇴사·은퇴·가족 사망·해고·임금체불·괴롭힘·빌려준 돈·보증금·세금 고지·영업정지·보험금 거절·이혼·창업·폐업·산재·온라인 환불·보이스피싱·상가 임대차·3.3% 잘못 신고): 할 일, 법정 기한과 근거 조문, 이어지는 계산기, 무료 창구. 전문가 상담 전 준비, 내용증명 뼈대, 가계 재무 건강검진(어림 참고선), 상담 메모 |
 | [`oiyo-world-local-rules-guide`](skills/oiyo-world-local-rules-guide/SKILL.md) | 🌐 10곳 (독일·중국·대만·프랑스·스페인·영국·미국·캐나다·호주·싱가포르) | 현지 계산 35종(2026-12-02 기준): 독일 Steuerkalender·Grunderwerbsteuer·Minijob·AfA, 중국 연말 보너스·연간 정산, 대만 2대 건보 보충보험료·房地合一, 프랑스 frais de notaire·ARE, 스페인 paro·plusvalía, 영국 MTD, 미국 sales tax nexus, 캐나다 RRSP·TFSA·FHSA·CPP·EI, 호주 HELP·transfer duty·redundancy, 싱가포르 BSD·ABSD·TDSR. 원문 미확인 항목은 계산하지 않음 |
 | [`oiyo-world-immigration-points-guide`](skills/oiyo-world-immigration-points-guide/SKILL.md) | 🌐 4곳 (캐나다·호주·일본·영국) | 이민·체류 점수(2026-12-02 기준): 캐나다 Express Entry CRS(2026-11-03 개편 점수), 호주 기술이민 189 점수, 일본 고도전문직 70점, 영국 Skilled Worker 연봉 기준. 확인하지 못한 항목은 계산하지 않고 알려요. |
 | [`oiyo-world-abroad-money-guide`](skills/oiyo-world-abroad-money-guide/SKILL.md) | 🌐 5곳 (호주·캐나다·미국·일본·영국) | 해외 살이 돈(2026-12-03 기준): 호주·캐나다 세법상 거주자 판정, 미국 해외근로소득 제외, 일본 외국세액공제 한도, 영국 국가연금 해외 인상 여부, 캐나다 OAS 해외 수령, 출국하는 해 세금 점검표. |
@@ -80,16 +80,20 @@
 
   | 플러그인 | 들어 있는 스킬 |
   | --- | --- |
-  | `oiyo-skills` | 25종 전체 |
-  | `oiyo-kr` | 한국 5종(법령 길잡이·세무 실무·생활 지원금·경영·외국인 가이드). `/plugin install oiyo-kr --marketplace yuli3/oiyo-skills` |
-  | `oiyo-world` | 나라별 19종(각국 길잡이 + 7개국 세무 가이드 + 7개국 퇴직·해고 계산 + 7개국 임대차 + 7개국 청약철회 + 5곳 상속·증여 + 6곳 소멸시효·소액 소송 + 4개국 고용주 급여 비용 + 4개국 회사 연간 일정 + 3개국 전자세금계산서 일정 + 6개국 거주자 판정 + 독일·싱가포르 가이드). `/plugin install oiyo-world --marketplace yuli3/oiyo-skills` |
+  | `oiyo-skills` | **45종 전체** (한국 8종 + 글로벌 36종 + HTML 모션 스튜디오 1종) |
+  | `oiyo-kr` | **한국 8종**(법령 길잡이·세무 실무·세법 리서치·생활 지원금·경영·외국인 가이드·생활 창구·제2의 뇌 세팅). `/plugin install oiyo-kr --marketplace yuli3/oiyo-skills` |
+  | `oiyo-world` | **글로벌 36종**(각국 길잡이·9개국 세무/생활법·노동·임대차·청약철회·상속·소송·급여 비용·법인 일정·전자세금계산서·거주자 판정·12개국 재무설계·10개국 현지 계산 35종·이민 점수·해외 거주자 세금·증빙 자료 수집). `/plugin install oiyo-world --marketplace yuli3/oiyo-skills` |
 - **Claude 앱(claude.ai)**: [Releases](https://github.com/yuli3/oiyo-skills/releases/latest)에서 스킬별 zip을 받아 설정 → 기능 → 스킬에 올려요.
-- **Claude Code**: 저장소를 받아 `skills/<이름>` 폴더를 `~/.claude/skills/`에 복사해요.
+- **Claude Code · Codex · Cursor · Antigravity 공통**: 저장소를 받아 `skills/<이름>` 폴더를 사용하는 에이전트의 스킬 폴더(`~/.claude/skills/`, `~/.codex/skills/`, `.agents/skills/` 등)에 복사해요.
   ```sh
   git clone https://github.com/yuli3/oiyo-skills
   cp -r oiyo-skills/skills/oiyo-kr-law-guide ~/.claude/skills/
   ```
-- 스킬 안의 `scripts/*.mjs`는 Node 22 이상에서 의존성 없이 돌아가요. 코드 실행이 안 되는 환경이면 MCP 서버 `https://api.oiyo.net/mcp`(MCP Registry `io.github.yuli3/oiyo-calculations`)를 쓰면 같은 계산을 해요.
+- **코드 실행 없는 AI 비서(ChatGPT·Perplexity·노코드) & API/MCP 오픈 연동 (Open-by-Default)**:
+  - 웹 계산기·법령 길잡이 LLM 인덱스: [`https://tools.oiyo.net/llms.txt`](https://tools.oiyo.net/llms.txt) (2026 연말정산·2027 휴일·법령 계산기 바로 연결)
+  - 무료 MCP 서버 & OpenAPI 문서: `https://api.oiyo.net/mcp` (MCP Registry `io.github.yuli3/oiyo-calculations`) · [`https://api.oiyo.net/docs`](https://api.oiyo.net/docs)
+  - Apify Store 액터 호출: [`https://apify.com/oiyo/api-oiyo`](https://apify.com/oiyo/api-oiyo)
+  - 스킬 안의 `scripts/*.mjs`는 Node 22 이상에서 외부 의존성 없이 로컬 실행돼요.
 
 ## 분야 늘리기
 
@@ -103,6 +107,6 @@
 
 ## 라이선스
 
-스킬 설명·참고 문서와 스크립트는 [CC BY-NC 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 비상업적으로 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요. 상업적 이용 문의: support@oiyo.net
+스킬 설명·참고 문서와 스크립트는 [CC BY-NC 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Seun Cho / Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 비상업적으로 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요. 상업적 이용 문의: support@oiyo.net
 
 법령 정보이며 대리·자문이 아니에요. 원문과 담당 기관에서 확인하세요.
