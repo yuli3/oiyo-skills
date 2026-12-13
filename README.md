@@ -110,3 +110,35 @@
 스킬 설명·참고 문서와 스크립트는 [CC BY-NC 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Seun Cho / Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 비상업적으로 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요. 상업적 이용 문의: support@oiyo.net
 
 법령 정보이며 대리·자문이 아니에요. 원문과 담당 기관에서 확인하세요.
+
+## AI 비서로 상담 준비하기
+
+[첫 상담 자료 점검](skills/oiyo-kr-law-guide/SKILL.md#첫-상담-준비)은 Node.js 20 이상에서 로컬로 실행한다. 가입, API 키, 외부 패키지가 필요 없다. 문서 내용과 개인정보를 보내지 않고 보유한 자료 종류만으로 빠진 자료와 질문을 정리한다.
+
+```sh
+node skills/oiyo-kr-law-guide/scripts/intake.mjs --schema
+echo '{"topic":"pay","ready":["hours"]}' | node skills/oiyo-kr-law-guide/scripts/intake.mjs
+```
+
+### 준비한 자료의 숫자와 순서 대조
+
+[실행 예제와 입력 규칙](skills/oiyo-kr-law-guide/SKILL.md#기록-대조) · Node.js 20 이상, 네트워크와 외부 패키지 없이 작동한다. 자료가 없을 때 0으로 채우지 않는다.
+
+```sh
+node skills/oiyo-kr-law-guide/scripts/reconcile.mjs --schema
+echo '{"topic":"pay","rows":[{"date":"2026-12-01","source":"log","minutes":480},{"date":"2026-12-01","source":"statement","minutes":450}]}' | node skills/oiyo-kr-law-guide/scripts/reconcile.mjs
+node --test skills/oiyo-kr-law-guide/scripts/{intake,reconcile}.test.mjs
+```
+
+예제 결과는 기록과 명세에 30분 차이가 있다는 뜻이다. 원인이나 지급 의무는 이 숫자만으로 판단하지 않는다.
+
+### 엑셀에서 내보낸 CSV 대조
+
+[고정 양식과 오류 처리](skills/oiyo-kr-law-guide/SKILL.md#csv-대조) · 아래 명령은 가상 예제를 만들어 표준 입력으로 바로 검사한다. Node.js 20 이상만 필요하다.
+
+```sh
+tool=skills/oiyo-kr-law-guide/scripts/records-csv.mjs
+node "$tool" expense --example | node "$tool" expense
+```
+
+만 원 결제에서 2천 원을 환불한 거래와 거래번호 없는 영수증이 들어 있다. 결과에서 netWon은 8000, unlinked는 5행, needsReview는 true다.
