@@ -81,3 +81,14 @@ description: 한국 세금·회계·노동·행정·등기(법원 서류)·보�
 - 이기거나 질 가능성을 단정하지 않는다. "이 조문상 ~할 수 있어요"까지만 말한다.
 - 이름·주민번호·회사명 같은 개인정보를 메모에 옮기지 않는다.
 - 12월 세법 개정, 2027 최저임금·고시처럼 바뀔 수 있는 값은 기준일을 밝힌다.
+
+## 첫 상담 준비
+
+급여·지출·임대차 상담에 무엇을 챙길지 묻는 경우 다음 순서로 진행한다.
+
+1. 이 폴더에서 `node scripts/intake.mjs --schema`로 주제와 자료 코드를 읽는다. 요청만으로 구분할 수 없으면 주제 하나만 묻는다.
+2. 원본·이름·금액·주소는 요청하지 않는다. 보유가 명확한 자료 코드만 ready에 넣는다. 모르면 빈 배열을 쓴다.
+3. 예시로 `echo '{"topic":"lease","ready":["contract"]}' | node scripts/intake.mjs`를 실행할 수 있다. 실제 입력은 JSON 직렬화 후 표준 입력으로 전달한다. JS에서는 `import {prepare} from './scripts/intake.mjs'`로 같은 함수를 호출한다.
+4. ready는 보유, missing은 확인할 자료로 나눠 label과 question을 보여준다. missing은 제출 의무를 의미하지 않는다. 판정·신고·대리·외부 전송은 하지 않는다.
+
+반환값은 version, topic, ready와 missing(각각 id·label 목록), question이다. 입력 오류는 종료 코드 2와 error 코드로 반환한다. 입력 원문을 출력하지 않는다.

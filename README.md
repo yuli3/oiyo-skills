@@ -110,3 +110,12 @@
 스킬 설명·참고 문서와 스크립트는 [CC BY-NC 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Seun Cho / Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 비상업적으로 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요. 상업적 이용 문의: support@oiyo.net
 
 법령 정보이며 대리·자문이 아니에요. 원문과 담당 기관에서 확인하세요.
+
+## AI 비서로 상담 준비하기
+
+[첫 상담 자료 점검](skills/oiyo-kr-law-guide/SKILL.md#첫-상담-준비)은 Node.js 20 이상에서 로컬로 실행한다. 가입, API 키, 외부 패키지가 필요 없다. 문서 내용과 개인정보를 보내지 않고 보유한 자료 종류만으로 빠진 자료와 질문을 정리한다.
+
+```sh
+node skills/oiyo-kr-law-guide/scripts/intake.mjs --schema
+echo '{"topic":"pay","ready":["hours"]}' | node skills/oiyo-kr-law-guide/scripts/intake.mjs
+```
