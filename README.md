@@ -119,3 +119,15 @@
 node skills/oiyo-kr-law-guide/scripts/intake.mjs --schema
 echo '{"topic":"pay","ready":["hours"]}' | node skills/oiyo-kr-law-guide/scripts/intake.mjs
 ```
+
+### 준비한 자료의 숫자와 순서 대조
+
+[실행 예제와 입력 규칙](skills/oiyo-kr-law-guide/SKILL.md#기록-대조) · Node.js 20 이상, 네트워크와 외부 패키지 없이 작동한다. 자료가 없을 때 0으로 채우지 않는다.
+
+```sh
+node skills/oiyo-kr-law-guide/scripts/reconcile.mjs --schema
+echo '{"topic":"pay","rows":[{"date":"2026-12-01","source":"log","minutes":480},{"date":"2026-12-01","source":"statement","minutes":450}]}' | node skills/oiyo-kr-law-guide/scripts/reconcile.mjs
+node --test skills/oiyo-kr-law-guide/scripts/{intake,reconcile}.test.mjs
+```
+
+예제 결과는 기록과 명세에 30분 차이가 있다는 뜻이다. 원인이나 지급 의무는 이 숫자만으로 판단하지 않는다.
