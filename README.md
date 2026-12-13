@@ -131,3 +131,14 @@ node --test skills/oiyo-kr-law-guide/scripts/{intake,reconcile}.test.mjs
 ```
 
 예제 결과는 기록과 명세에 30분 차이가 있다는 뜻이다. 원인이나 지급 의무는 이 숫자만으로 판단하지 않는다.
+
+### 엑셀에서 내보낸 CSV 대조
+
+[고정 양식과 오류 처리](skills/oiyo-kr-law-guide/SKILL.md#csv-대조) · 아래 명령은 가상 예제를 만들어 표준 입력으로 바로 검사한다. Node.js 20 이상만 필요하다.
+
+```sh
+tool=skills/oiyo-kr-law-guide/scripts/records-csv.mjs
+node "$tool" expense --example | node "$tool" expense
+```
+
+만 원 결제에서 2천 원을 환불한 거래와 거래번호 없는 영수증이 들어 있다. 결과에서 netWon은 8000, unlinked는 5행, needsReview는 true다.

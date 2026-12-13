@@ -114,3 +114,17 @@ echo '{"topic":"lease","rows":[{"id":"B","date":"2026-12-03","kind":"amended"},{
 - lease는 기록 날짜별로 사건을 묶는다. 같은 날짜의 순서는 미확정이다. 효력·신고 기한은 판정하지 않는다.
 - version 1 결과의 results에서 issues가 있는 묶음부터 보여 준다. reviewGroups는 해당 묶음 수다. missing은 자료 확인, duplicate 또는 multiple은 중복·분할 확인, differ는 값 차이, refund_exceeds_payment는 환불 합계 초과, same_day_order_unknown은 같은 날의 순서 미확정이다. 검토 항목이 없어도 입력하지 않은 거래까지 확인한 것으로 해석하지 않는다.
 - 한 번에 1~1000행을 받는다. 같은 거래나 날짜를 여러 묶음으로 나누지 않는다. 입력 형식 오류는 INVALID_INPUT, 중복 id는 DUPLICATE_ID다. CLI는 JSON 오류와 종료 코드 2, JS는 같은 코드의 예외를 반환한다. 자료를 자동 수정하거나 신고·송금하지 않는다.
+
+## CSV 대조
+
+로컬 파일을 대조할 때는 Node.js 20 이상에서 이 스킬 디렉터리를 기준으로 실행한다. 지원 주제는 pay, expense, lease다. 원본을 덮어쓰지 말고 아래 예제의 열만 추려 UTF-8 CSV로 저장한다. XLSX 직접 입력이나 특정 회계 프로그램의 내보내기 형식 자동 추정은 지원하지 않는다. 실제 파일을 외부에 업로드하지 않는다.
+
+```sh
+node scripts/records-csv.mjs expense --example
+node scripts/records-csv.mjs expense < prepared.csv
+```
+
+- pay는 date,source,minutes를 쓴다. lease는 id,date,kind를 쓴다. expense는 id,ref,kind,won을 쓴다. 위 기록 대조의 값 규칙을 따른다. 열 순서는 자유다. 정수는 쉼표·통화 기호 없이 쓰고 날짜는 YYYY-MM-DD로 둔다.
+- id는 행마다 다른 임시 코드다. ref는 결제와 영수증 및 환불의 연결 근거가 있을 때만 같은 임시 코드를 부여한다. 근거가 없으면 비워 둔다. 빈 ref는 대조에서 분리하고 unlinked에 헤더를 포함한 원본 CSV 줄 번호를 반환한다. reviewGroups가 0이어도 needsReview와 unlinked를 먼저 확인한다.
+- UTF-8 BOM, 빈 줄과 큰따옴표는 지원한다. 여러 줄에 걸친 필드, 수식, 추가 열은 받지 않는다. 최대 1000행, 100만 자다. 오류는 종료 코드 2와 INVALID_HEADER, INVALID_CSV, INVALID_NUMBER, ROW_LIMIT, EMPTY_CSV 또는 기록 대조 오류 코드로 반환한다. 실패 시 원문을 다시 출력하지 않는다.
+- JS에서는 `import {auditCSV, templates} from './scripts/records-csv.mjs'` 후 `auditCSV('expense', templates.expense)`로 같은 예제를 실행한다. 검증 명령은 `node --test scripts/records-csv.test.mjs`다.
