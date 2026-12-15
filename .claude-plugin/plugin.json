@@ -12,7 +12,7 @@
   "mcpServers": {
     "oiyo-calculations": {
       "type": "http",
-      "url": "https://api-oiyo.861106.workers.dev/mcp?ref=claude-plugin"
+      "url": "https://api-oiyo.861106.workers.dev/mcp"
     }
   }
 }
