@@ -71,7 +71,7 @@
 
 ## 설치
 
-- **Claude Code 플러그인(추천)**: 세션 안에서 마켓플레이스를 더한 뒤 원하는 묶음을 설치해요. 업데이트는 `/plugin marketplace update oiyo-skills`로 받아요.
+- **Claude Code 플러그인(추천)**: 세션 안에서 마켓플레이스를 더한 뒤 설치해요. 플러그인 하나에 스킬 45종과 무료 계산 MCP 서버(읽기 전용)가 함께 들어 있어요. 한국·글로벌 묶음(oiyo-kr·oiyo-world)은 전체 묶음으로 합쳤어요. 업데이트는 `/plugin marketplace update oiyo-skills`로 받아요.
   ```
   /plugin marketplace add yuli3/oiyo-skills
   /plugin install oiyo-skills@oiyo-skills
@@ -81,8 +81,6 @@
   | 플러그인 | 들어 있는 스킬 |
   | --- | --- |
   | `oiyo-skills` | **45종 전체** (한국 8종 + 글로벌 36종 + HTML 모션 스튜디오 1종) |
-  | `oiyo-kr` | **한국 8종**(법령 길잡이·세무 실무·세법 리서치·생활 지원금·경영·외국인 가이드·생활 창구·제2의 뇌 세팅). `/plugin install oiyo-kr --marketplace yuli3/oiyo-skills` |
-  | `oiyo-world` | **글로벌 36종**(각국 길잡이·9개국 세무/생활법·노동·임대차·청약철회·상속·소송·급여 비용·법인 일정·전자세금계산서·거주자 판정·12개국 재무설계·10개국 현지 계산 35종·이민 점수·해외 거주자 세금·증빙 자료 수집). `/plugin install oiyo-world --marketplace yuli3/oiyo-skills` |
 - **Claude 앱(claude.ai)**: [Releases](https://github.com/yuli3/oiyo-skills/releases/latest)에서 스킬별 zip을 받아 설정 → 기능 → 스킬에 올려요.
 - **Claude Code · Codex · Cursor · Antigravity 공통**: 저장소를 받아 `skills/<이름>` 폴더를 사용하는 에이전트의 스킬 폴더(`~/.claude/skills/`, `~/.codex/skills/`, `.agents/skills/` 등)에 복사해요.
   ```sh
