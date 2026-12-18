@@ -1,0 +1,26 @@
+name: Directory edition
+
+# The script-free plugin in directory/oiyo-skills/ is built from skills/. This check fails when a skill
+# changed and the directory edition wasn't rebuilt, or when the edition breaks the directory's file rules.
+on:
+  pull_request:
+    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**"]
+  push:
+    branches: [main]
+    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild and compare
+        run: |
+          node scripts/build-directory-edition.mjs
+          git diff --exit-code -- directory/ || (echo "Run: node scripts/build-directory-edition.mjs and commit directory/" && exit 1)
