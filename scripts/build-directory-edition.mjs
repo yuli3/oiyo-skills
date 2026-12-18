@@ -1,0 +1,320 @@
+#!/usr/bin/env node
+// Builds directory/oiyo-skills/: the script-free edition of the plugin for the Claude plugin directory.
+//
+// Why (2026-12-18): the directory's validator refuses plugins from organizations that are not Verified when
+// they ship scripts or HTML ("only Verified organizations may ship scripts or HTML"). The 12-15 portal check
+// also kept such plugins to Markdown, JSON, YAML and images, 500 KiB in all. The full plugin at the repo root
+// carries 220 script files, so it can't pass. This edition keeps every calculation on the remote OIYO MCP
+// server (declared by URL in plugin.json, which unverified organizations may use) and drops the scripts.
+//
+// Run from the repo root:  node scripts/build-directory-edition.mjs
+// It rewrites directory/oiyo-skills/skills/ from skills/ every time. scripts/directory-tools.json is the tool list
+// from api-oiyo (TOOLS_SPEC, first sentence of each description); refresh it when tools change. Hand-written files are kept in
+// scripts/directory-overrides/<skill>/SKILL.md and copied as they are.
+
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const OUT = path.join(ROOT, "directory", "oiyo-skills");
+const OVERRIDES = path.join(ROOT, "scripts", "directory-overrides");
+const TOOLS = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "directory-tools.json"), "utf8"));
+const LIMIT = 500 * 1024;
+
+// Skills that can't work without running code on the user's machine stay out of this edition.
+const EXCLUDED = {
+  "oiyo-motion-studio": "renders video with Playwright and ffmpeg",
+  "oiyo-second-brain-setup": "writes a folder kit with a local script",
+  "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
+};
+
+// Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.
+const EXTRA_FILES = {
+  "oiyo-tax-records-guide": ["references/records.json"],
+  "kr-tax-advisor": ["references/memo-template.md", "references/law-2026.md", "references/hometax-download.json"],
+  "oiyo-business-strategist": ["references/frameworks.md", "references/memo-template.md", "references/checklist.md"],
+  "oiyo-kr-benefits-navigator": ["references/situations.md"],
+};
+
+const FULL_EDITION = "GitHub yuli3/oiyo-skills 전체판(Claude Code 마켓플레이스·Releases zip)";
+
+// Hand edits for skills whose text doesn't follow the usual "Run `node scripts/calc.mjs`" pattern.
+// Applied before the general rewrite. Each pair is [pattern, replacement].
+const SPECIAL = {
+  "kr-tax-advisor": [
+    [/2\. 코드 실행이 되면 이 스킬의 스크립트를 쓴다:[^\n]*\n {3}- [^\n]*\n3\. 둘 다 안 되면/, "2. MCP가 안 되면"],
+    [/1\. MCP 서버 `https:\/\/api\.oiyo\.net\/mcp`\(Registry 이름 `io\.github\.yuli3\/oiyo-calculations`\)가 연결돼 있으면 그 도구를 쓴다\.\n {3}- [^\n]*\n/, "1. 이 플러그인에 연결된 OIYO 계산 MCP 도구를 쓴다(아래 **OIYO MCP 도구** 표).\n"],
+    [/한국 1인 사업자의 은행·카드 거래를 마감하려면[^\n]*/, `한국 1인 사업자의 은행·카드 거래 월마감(명세서 대조, 전표 후보 내보내기)은 스크립트가 필요해서 이 디렉터리판에는 없어요. 필요하면 ${FULL_EDITION}을 안내해요. 신고 준비에서는 누락 증빙과 일정을 점검하고 홈택스에서 본인이 확인할 항목을 안내해요.`],
+    [/MCP `get_kr_hometax_download_guide`를 호출하거나 \[홈택스 메뉴 안내\]/, "[홈택스 메뉴 안내]"],
+    [/1\. \*\*넣기 전\*\*:[^\n]*\n2\. \*\*열 맞추기\*\*:[^\n]*\n3\. \*\*넣은 뒤\*\*/, `1. **넣기 전**: 은행·카드 내역 파일을 분개하고 프로그램 업로드 순서의 CSV로 바꾸는 일은 스크립트가 필요해서 이 디렉터리판에는 없어요. 필요하면 ${FULL_EDITION}을 안내해요. 여기서는 계정을 확정하는 데 필요한 질문(접대인지 직원 식대인지, 업무용 승용차인지, 3만 원 넘는 계좌이체의 증빙)만 함께 정리해요. 프로그램별 메뉴 이름이나 양식을 기억으로 지어내지 않는다.\n2. **넣은 뒤**`],
+    [/4\. \*\*시즌 순서\*\*: `node scripts\/bridge\.mjs season[^\n]*/, "3. **시즌 순서**: `get_kr_business_tax_calendar`로 다가오는 원천세·부가세·지급명세서·법인세·종소세 마감(휴일이면 다음 영업일)을 받아 프로그램 작업 순서로 정리한다."],
+    [/\n5\. 계정 추천은 낱말 규칙이라 틀릴 수 있다\./, "\n4. 계정은 낱말만 보고 정하면 틀릴 수 있다."],
+  ],
+  "oiyo-business-strategist": [
+    [/2\. 코드 실행이 되면 `node scripts\/calc\.mjs[^\n]*\n( {3}- [^\n]*\n)+3\. 둘 다 안 되면/, "2. MCP가 안 되면"],
+    [/1\. MCP 서버 `https:\/\/api\.oiyo\.net\/mcp`\(Registry 이름 `io\.github\.yuli3\/oiyo-calculations`\)가 연결돼 있으면 그 도구를 쓴다:/, "1. 이 플러그인에 연결된 OIYO 계산 MCP 도구를 쓴다(아래 **OIYO MCP 도구** 표):"],
+    [/`node scripts\/calc\.mjs month '[^`]*'`로만 날짜를 계산한다/, "`plan_kr_small_business_month`로만 날짜를 계산한다"],
+  ],
+  "oiyo-kr-benefits-navigator": [
+    [/기준일은 `scripts\/calc\.mjs help`가 출력한다\./, "기준일은 각 도구 답에 나온다."],
+    [/1\. MCP 서버 `https:\/\/api\.oiyo\.net\/mcp`\(Registry 이름 `io\.github\.yuli3\/oiyo-calculations`\)가 연결돼 있으면 그 도구를 쓴다:/, "1. 이 플러그인에 연결된 OIYO 계산 MCP 도구를 쓴다. 맞는 도구를 모르면 `find_oiyo_tools`에 질문을 그대로 넣는다:"],
+    [/2\. 코드 실행이 되면 `node scripts\/calc\.mjs[^\n]*\n3\. 둘 다 안 되면/, "2. MCP가 안 되면"],
+  ],
+  "oiyo-kr-life-desk": [
+    [/`scripts\/desk\.mjs` 결과만/, "OIYO MCP 도구(`find_kr_life_desk` 등) 결과만"],
+    [/2\. `node scripts\/desk\.mjs find '<질문>'` 로 창구를 찾고, `node scripts\/desk\.mjs show <id>` 로 할 일·기한·도구·창구를 받아요\. `node scripts\/desk\.mjs list` 는 전체 목록이에요\./, "2. `find_kr_life_desk`에 `question`으로 질문을 넣어 창구를 찾고, 같은 도구에 `id`를 넣어 할 일·기한·도구·창구를 받아요."],
+    [/`node scripts\/desk\.mjs expert '<질문>'` 로[^\n]*/, "`prepare_kr_expert_visit`에 `question`(또는 분야 `id`: tax, labor, cpa, court, admin, broker, plan)을 넣어 어떤 전문가가 흔히 맡는 일인지, 먼저 해 볼 도구, 챙길 서류, 무료 창구를 받아요."],
+    [/`node scripts\/desk\.mjs memo '[^`]*'` 로/, "`draft_kr_consult_memo`(situation, expert, events, amount, wants, questions, have)로"],
+    [/`node scripts\/desk\.mjs letter` 로 종류\(loan, deposit, wage, payment, nonrenewal\)를 보고, `letter '[^`]*'` 로 문안을 받아요\./, "`draft_kr_demand_letter`에 종류(`type`: loan, deposit, wage, payment, nonrenewal)와 사용자가 준 사실을 넣어 문안을 받아요."],
+    [/`node scripts\/desk\.mjs checkup '[^`]*'` \(원\)\./, "`check_kr_household_finance`(월 실수령·생활비·저축·대출 상환·보장성 보험료·비상금, 원)로 계산해요."],
+  ],
+  "oiyo-tax-records-guide": [
+    [/ or call `get_oiyo_tax_records_guide` with `us`, `jp` or `uk`/, ""],
+  ],
+  "oiyo-korea-expat-guide": [
+    [/1\. \*\*Find the topic\.\*\* Run `node scripts\/expat\.mjs topics "<their words>"` \(Node 22\+, no dependencies\)\./, "1. **Find the topic** in **Topics** below."],
+    [/3\. \*\*Compute deadlines\*\* with `node scripts\/expat\.mjs deadlines '<json>' <today>`\. Never compute dates in your head\./, "3. **Compute deadlines** from **Deadline rules** below. Add the days or months to the date the user gave, then call `check_kr_business_day` on the result and use the business day it returns. Never guess dates."],
+  ],
+};
+
+// Generated sections for skills whose data lived in a script.
+const GENERATED = {
+  "oiyo-korea-expat-guide": async () => {
+    const m = await import(path.join(ROOT, "skills", "oiyo-korea-expat-guide", "scripts", "korea-expat-guide-2026.mjs"));
+    const topics = m.EXPAT_TOPICS.map(t => [
+      `### ${t.title} (\`${t.id}\`)`, "", t.summary, "",
+      ...t.steps.map(s => `- ${s}`), "",
+      `Law: ${t.cite.join("; ")}. Help: ${t.help.map(h => `${h.name}, ${h.how}`).join("; ")}.`, "",
+    ].join("\n")).join("\n");
+    return `\n## Deadline rules\n\n| From the date of | Deadline | Law |\n| --- | --- | --- |\n| Entry (staying over 90 days) | Register as a foreign resident within 90 days | Immigration Act Art. 31 |\n| Entry | Health insurance starts automatically after 6 months if not covered at work | National Health Insurance Act Art. 109 |\n| Moving | Report the new address within 15 days | Immigration Act Art. 36 |\n| A change of passport, employer or school | Report within 15 days | Immigration Act Art. 35 |\n| Last day of stay on the card | Apply before it; applications usually open 4 months earlier | Immigration Act Art. 25, HiKorea guidance |\n| Leaving the job | All wages and severance due within 14 days; wage claims expire after 3 years | Labor Standards Act Art. 36, 49 |\n| Work accident | Injury benefit claims expire after 3 years | Industrial Accident Compensation Insurance Act Art. 112 |\n\nThe first day is not counted, and a deadline on a weekend or holiday moves to the next business day (Civil Act Art. 157, 161). As of ${m.EXPAT_AS_OF}. ${m.EXPAT_NOTE}\n\n## Topics\n\n${topics}`;
+  },
+};
+
+// MCP tools per skill. A regex over tool names; find_oiyo_tools is always added as the fallback.
+const TOOL_MAP = {
+  "kr-tax-advisor": /^(value_kr_unlisted_shares|calculate_kr_family_business_deduction|calculate_kr_incorporation_conversion|calculate_dcf_valuation|calculate_kr_corporate_tax|calculate_kr_tax_penalty|build_accounting_schedule|calculate_kr_deferred_tax|plan_kr_audit_materiality_sample|calculate_kr_vat_credits|check_kr_withholding_statement|calculate_kr_student_loan_repayment|compare_kr_bookkeeping_vs_estimate|check_kr_exempt_business_report|compare_kr_private_pension_tax|calculate_kr_simplified_withholding_tax|calculate_kr_join_leave_month_insurance|estimate_kr_midyear_leaver_settlement|analyze_journal_entries|get_kr_business_tax_calendar|check_kr_business_day|draft_kr_consult_memo)$/,
+  "oiyo-business-strategist": /^(analyze_market_test|analyze_swot|calculate_unit_economics_runway|check_big_order_capacity|check_sales_rebates|classify_bcg_portfolio|compare_alternative_materials|evaluate_acquisition|evaluate_decision_tree|evaluate_influencer_deal|map_brand_positioning|plan_campaign_supply|plan_quality_recovery|rank_priorities|schedule_critical_path|calculate_cagr|plan_kr_small_business_month|get_kr_business_tax_calendar|check_kr_business_day)$/,
+  "oiyo-kr-benefits-navigator": null, // already names its tools in the text
+  "oiyo-kr-life-desk": /^(find_kr_life_desk|prepare_kr_expert_visit|draft_kr_consult_memo|draft_kr_demand_letter|check_kr_household_finance|plan_kr_after_death_tasks|find_kr_appeal_deadlines|check_kr_business_day)$/,
+  "oiyo-korea-expat-guide": /^(check_kr_business_day|get_kr_holidays|get_kr_minimum_wage|calculate_kr_wage_guarantee|calculate_severance_pay|calculate_kr_injury_leave_pay|calculate_health_insurance|calculate_kr_f27_points|calculate_unemployment_benefits)$/,
+  "oiyo-tax-records-guide": /^(get_us_tax_calendar|get_jp_tax_calendar|get_uk_tax_calendar|check_uk_making_tax_digital)$/,
+  "oiyo-jp-tax-guide": /^(get_jp_tax_calendar|calculate_jp_blue_return_deduction|check_jp_consumption_tax|calculate_jp_invoice_transition|calculate_jp_penalty_tax|calculate_jp_appeal_deadlines|calculate_jp_depreciation)$/,
+  "oiyo-us-tax-guide": /^(get_us_tax_calendar|calculate_us_self_employment_tax|calculate_us_estimated_tax|calculate_us_irs_penalty|calculate_us_tax_appeal_deadlines|calculate_us_depreciation)$/,
+  "oiyo-uk-tax-guide": /^(get_uk_tax_calendar|check_uk_making_tax_digital|calculate_uk_self_employed_tax|check_uk_vat_registration|calculate_uk_sa_penalty|calculate_uk_late_payment_interest|calculate_uk_tax_appeal_deadlines|calculate_uk_capital_allowances)$/,
+  "oiyo-fr-tax-guide": /^(get_fr_tax_calendar|calculate_fr_micro_entrepreneur|check_fr_vat_franchise|calculate_fr_tax_penalty|calculate_fr_claim_deadline|calculate_fr_depreciation)$/,
+  "oiyo-es-tax-guide": /^(get_es_tax_calendar|calculate_es_autonomo_quota|calculate_es_vat|calculate_es_late_filing_surcharge|calculate_es_tax_sanction|calculate_es_appeal_deadlines|calculate_es_depreciation)$/,
+  "oiyo-cn-tax-guide": /^(get_cn_tax_calendar|calculate_cn_business_income_tax|calculate_cn_comprehensive_income_tax|calculate_cn_small_profit_cit|check_cn_small_scale_vat|calculate_cn_late_payment_surcharge|calculate_cn_tax_appeal_deadlines|calculate_cn_depreciation)$/,
+  "oiyo-tw-tax-guide": /^(get_tw_tax_calendar|calculate_tw_income_tax|check_tw_business_tax|calculate_tw_late_fee|calculate_tw_tax_appeal_deadlines|calculate_tw_depreciation)$/,
+  "oiyo-de-guide": /^(calculate_de_income_tax|calculate_de_notice_period|check_de_minimum_wage|check_de_einvoicing)$/,
+  "oiyo-sg-guide": /^(calculate_sg_income_tax|calculate_sg_cpf|calculate_sg_notice_period)$/,
+  "oiyo-de-everyday-law-guide": /^(calculate_de_inheritance_tax|calculate_de_garnishment|check_de_withdrawal_deadline|check_de_rent_deposit|check_de_limitation_period)$/,
+  "oiyo-small-business-vat-guide": /^(calculate_de_kleinunternehmer_vat|calculate_sg_gst_registration)$/,
+  "oiyo-labor-practice-guide": /^(calculate_jp_overtime_cap_check|calculate_uk_irregular_hours_holiday)$/,
+  "oiyo-court-fee-guide": /^(calculate_jp_court_fee|calculate_de_court_fee|check_uk_limitation_small_claims)$/,
+  "oiyo-fresh-start-guide": /^(check_tw_debt_clearance|check_es_second_chance|get_es_inheritance_deadline)$/,
+  "oiyo-world-law-intake": /^(start_world_law_intake|get_world_professional_scope)$/,
+  "oiyo-world-labor-guide": /^(calculate_(jp|uk|fr|es|cn|tw)_labor_exit|check_us_labor_rights|calculate_(es|fr)_unemployment_benefit)$/,
+  "oiyo-world-tenancy-guide": /^(check_jp_rental_deposit_notice|check_uk_tenancy_deposit_notice|check_us_security_deposit_notice|check_fr_deposit_notice_irl|check_es_fianza_preaviso|check_cn_rental_contract_deposit|check_tw_rental_deposit_termination)$/,
+  "oiyo-world-consumer-guide": /^(check_jp_cooling_off|check_uk_cancellation_period|check_fr_retractation|check_es_desistimiento|check_cn_7day_return|check_tw_7day_cancellation|check_us_cooling_off)$/,
+  "oiyo-world-inheritance-guide": /^(calculate_jp_inheritance_gift_tax|calculate_uk_inheritance_tax|check_us_estate_gift_exclusion|calculate_fr_droits_succession|check_tw_estate_tax_deadline)$/,
+  "oiyo-world-claims-guide": /^(check_jp_limitation_small_claims|check_uk_limitation_small_claims|check_ca_limitation_small_claims|check_fr_prescription|check_tw_limitation_small_claims|check_cn_small_claims)$/,
+  "oiyo-world-employer-cost-guide": /^calculate_(jp|uk|us|es)_employer_cost$/,
+  "oiyo-world-company-calendar": /^check_(jp|uk|us|fr)_company_calendar$/,
+  "oiyo-world-einvoice-guide": /^(check_fr_einvoicing|calculate_jp_invoice_transition|check_es_verifactu)$/,
+  "oiyo-world-tax-residency-guide": /^check_(us|uk|es|tw|jp|fr)_residency$/,
+  "oiyo-world-take-home-guide": /^calculate_(uk|us|jp|fr|es)_take_home$/,
+  "oiyo-world-withholding-guide": /^check_(jp|us|fr|es|tw|de)_withholding$/,
+  "oiyo-world-corporate-tax-guide": /^calculate_(jp|uk|us|fr|es|de)_corporate_tax$/,
+  "oiyo-world-home-purchase-guide": /^calculate_(uk|jp|fr|es|cn)_home_purchase_tax$/,
+  "oiyo-world-late-payment-guide": /^calculate_(de|fr|es|uk)_late_payment_b2b$/,
+  "oiyo-world-parental-pay-guide": /^(calculate_uk_maternity_pay|calculate_uk_child_benefit|calculate_jp_childcare_leave_benefit|calculate_jp_child_allowance|calculate_de_elterngeld)$/,
+  "oiyo-world-tax-season-guide": /^(estimate_us_tax_refund_2026|estimate_jp_kakutei_2026|calculate_ca_take_home|calculate_au_take_home)$/,
+  "oiyo-world-immigration-points-guide": /^(calculate_ca_crs_score|calculate_au_skilled_points|calculate_jp_hsp_points|check_uk_skilled_worker_salary)$/,
+  "oiyo-world-abroad-money-guide": /^(check_au_tax_residency|check_ca_tax_residency|calculate_us_foreign_earned_income_exclusion|calculate_jp_foreign_tax_credit|check_uk_state_pension_abroad|calculate_ca_oas_abroad|plan_leaving_country_tax)$/,
+  "oiyo-world-local-rules-guide": /^(get_de_tax_calendar|calculate_de_grunderwerbsteuer|calculate_de_minijob|calculate_de_employer_cost|calculate_de_afa|compare_cn_year_end_bonus_tax|estimate_cn_annual_tax_settlement|calculate_cn_employer_social_insurance_cost|calculate_tw_nhi_supplementary_premium|calculate_tw_employer_cost|calculate_tw_house_land_tax|calculate_fr_notary_fees|calculate_fr_unemployment_benefit|calculate_fr_employer_cost|calculate_es_unemployment_benefit|calculate_es_plusvalia_municipal|calculate_es_take_home|check_uk_making_tax_digital|calculate_uk_employer_cost|check_us_sales_tax_nexus|calculate_us_employer_cost|calculate_ca_registered_plan_room|calculate_ca_cpp_ei|calculate_ca_federal_termination|calculate_ca_self_employed_tax|check_ca_gst_hst_registration|calculate_au_help_repayment|calculate_au_transfer_duty|calculate_au_redundancy_pay|check_au_gst_registration|check_au_rental_bond|calculate_sg_stamp_duty|calculate_sg_tdsr|calculate_sg_cpf_housing_refund)$/,
+  "oiyo-financial-planning-guide": /^(calculate_us_retirement_limits|compare_us_traditional_vs_roth|calculate_us_social_security_claiming|calculate_us_pmi_removal|calculate_uk_pension_tax_relief|plan_uk_lifetime_isa|calculate_uk_student_loan_repayment|plan_jp_nisa_limits|calculate_jp_ideco|calculate_jp_housing_loan_credit|calculate_cn_personal_pension_tax|calculate_cn_provident_fund_combo_loan|calculate_fr_per_deduction|calculate_es_pension_plan_limit|calculate_sg_cpf_housing_refund|estimate_kr_national_pension|plan_kr_quit|calculate_jp_furusato_limit|check_uk_marriage_allowance|compare_kr_national_pension_early_deferred|calculate_tw_labor_pension_voluntary|calculate_de_riester_ruerup|calculate_au_super_contribution_caps|calculate_ca_mortgage_stress_test)$/,
+};
+
+// Sentences that change per language.
+const L = {
+  en: {
+    src: "the OIYO MCP tools listed under **OIYO MCP tools**",
+    run: "the matching tool from **OIYO MCP tools** below",
+    asof: "As-of date: the date each tool's answer gives.",
+    hint: "The field names here are hints from the web tools; the MCP tool's own input schema decides.",
+    head: "## OIYO MCP tools",
+    intro: "This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculations`). Take every number and date from these tools:",
+    fallback: "If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.",
+    col: "| Tool | What it does |",
+  },
+  ko: {
+    src: "아래 **OIYO MCP 도구**",
+    run: "아래 **OIYO MCP 도구** 중 맞는 도구",
+    asof: "기준일은 각 도구 답에 나오는 날짜예요.",
+    hint: "필드 이름은 웹 도구 기준의 힌트예요. 실제 입력은 MCP 도구의 입력 스키마를 따르세요.",
+    head: "## OIYO MCP 도구",
+    intro: "이 플러그인에는 읽기 전용 OIYO 계산 MCP 서버(`oiyo-calculations`)가 연결돼 있어요. 숫자와 날짜는 모두 이 도구로만 구해요:",
+    fallback: "맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 tools.oiyo.net의 해당 페이지를 안내해요.",
+    col: "| 도구 | 하는 일 |",
+  },
+  ja: {
+    src: "下の OIYO MCP ツール",
+    run: "下の OIYO MCP ツールから合うツール",
+    asof: "基準日は各ツールの回答に出る日付です。",
+    hint: "項目名はウェブ版の目安です。実際の入力は MCP ツールの入力スキーマに従います。",
+    head: "## OIYO MCP ツール",
+    intro: "このプラグインは読み取り専用の OIYO 計算 MCP サーバー（`oiyo-calculations`）につながっています。数字と日付はすべてこのツールで出します:",
+    fallback: "合うものがなければ、ユーザーの質問をそのまま `find_oiyo_tools` に入れて探します。それでも見つからないかサーバーにつながらないときは、記憶で計算せず tools.oiyo.net の該当ページを案内します。",
+    col: "| ツール | 内容 |",
+  },
+  zh: {
+    src: "下方 OIYO MCP 工具",
+    run: "下方 OIYO MCP 工具中对应的工具",
+    asof: "基准日期以各工具回答中的日期为准。",
+    hint: "字段名来自网页工具，仅供参考；实际输入以 MCP 工具的输入结构为准。",
+    head: "## OIYO MCP 工具",
+    intro: "本插件连接只读的 OIYO 计算 MCP 服务器（`oiyo-calculations`）。所有金额和日期都只用这些工具得出：",
+    fallback: "如果没有合适的工具，把用户的问题原样交给 `find_oiyo_tools`。仍然没有或无法连接服务器时，不要凭记忆计算，改为提供 tools.oiyo.net 上对应的网页。",
+    col: "| 工具 | 用途 |",
+  },
+  zht: {
+    src: "下方 OIYO MCP 工具",
+    run: "下方 OIYO MCP 工具中對應的工具",
+    asof: "基準日期以各工具回答中的日期為準。",
+    hint: "欄位名稱來自網頁工具，僅供參考；實際輸入以 MCP 工具的輸入結構為準。",
+    head: "## OIYO MCP 工具",
+    intro: "本外掛連接唯讀的 OIYO 計算 MCP 伺服器（`oiyo-calculations`）。所有金額與日期都只用這些工具得出：",
+    fallback: "如果沒有合適的工具，把使用者的問題原樣交給 `find_oiyo_tools`。仍然沒有或無法連上伺服器時，不要憑記憶計算，改為提供 tools.oiyo.net 上對應的網頁。",
+    col: "| 工具 | 用途 |",
+  },
+  es: {
+    src: "las herramientas de **Herramientas MCP de OIYO**",
+    run: "la herramienta que corresponda de **Herramientas MCP de OIYO**",
+    asof: "Fecha de referencia: la que indica la respuesta de cada herramienta.",
+    hint: "Los nombres de campo son orientativos; manda el esquema de entrada de la herramienta MCP.",
+    head: "## Herramientas MCP de OIYO",
+    intro: "Este plugin conecta el servidor MCP de cálculo de OIYO, de solo lectura (`oiyo-calculations`). Todas las cifras y fechas salen de estas herramientas:",
+    fallback: "Si ninguna encaja, llama a `find_oiyo_tools` con la pregunta del usuario. Si sigue sin haber herramienta o el servidor no responde, no calcules de memoria; da la página de tools.oiyo.net que corresponda.",
+    col: "| Herramienta | Qué hace |",
+  },
+  fr: {
+    src: "les outils de **Outils MCP OIYO**",
+    run: "l’outil correspondant de **Outils MCP OIYO**",
+    asof: "Date de référence : celle qu’indique la réponse de chaque outil.",
+    hint: "Les noms de champs sont indicatifs ; le schéma d’entrée de l’outil MCP fait foi.",
+    head: "## Outils MCP OIYO",
+    intro: "Ce plugin se connecte au serveur MCP de calcul OIYO, en lecture seule (`oiyo-calculations`). Tous les chiffres et toutes les dates viennent de ces outils :",
+    fallback: "Si aucun ne convient, appeler `find_oiyo_tools` avec la question de l’utilisateur. S’il n’y en a toujours pas ou si le serveur ne répond pas, ne rien calculer de mémoire ; donner la page tools.oiyo.net correspondante.",
+    col: "| Outil | Rôle |",
+  },
+  de: {
+    src: "den Werkzeugen unter **OIYO-MCP-Werkzeuge**",
+    run: "das passende Werkzeug aus **OIYO-MCP-Werkzeuge** unten",
+    asof: "Stichtag: das Datum in der Antwort des jeweiligen Werkzeugs.",
+    hint: "Die Feldnamen sind Hinweise aus den Webrechnern; maßgeblich ist das Eingabeschema des MCP-Werkzeugs.",
+    head: "## OIYO-MCP-Werkzeuge",
+    intro: "Dieses Plugin verbindet den schreibgeschützten OIYO-Rechen-MCP-Server (`oiyo-calculations`). Alle Beträge und Daten kommen nur aus diesen Werkzeugen:",
+    fallback: "Passt keines, `find_oiyo_tools` mit der Frage der Nutzerin oder des Nutzers aufrufen. Gibt es dann immer noch keins oder ist der Server nicht erreichbar, nicht aus dem Gedächtnis rechnen, sondern die passende Seite auf tools.oiyo.net nennen.",
+    col: "| Werkzeug | Wofür |",
+  },
+};
+
+const LANG = {
+  "oiyo-jp-tax-guide": "ja", "oiyo-cn-tax-guide": "zh", "oiyo-tw-tax-guide": "zht",
+  "oiyo-es-tax-guide": "es", "oiyo-fr-tax-guide": "fr", "oiyo-de-guide": "de",
+  "kr-tax-advisor": "ko", "oiyo-business-strategist": "ko", "oiyo-kr-benefits-navigator": "ko",
+  "oiyo-kr-life-desk": "ko", "oiyo-kr-law-guide": "ko",
+};
+
+function shortDesc(name) {
+  const d = TOOLS[name] || "";
+  if (d.length <= 140) return d;
+  return d.slice(0, d.lastIndexOf(" ", 137)) + "…";
+}
+
+function transform(skill, text) {
+  const l = L[LANG[skill] || "en"];
+  let s = text;
+  for (const [re, to] of SPECIAL[skill] || []) {
+    if (!re.test(s)) throw new Error(`${skill}: hand edit no longer matches ${re}`);
+    s = s.replace(re, to);
+  }
+  s = s.replace(/scripts\/calc\.mjs 또는 웹 도구로/g, "OIYO MCP 도구나 웹 도구로");
+  // "As-of date: `X` in `scripts/y.mjs`." and its translations.
+  s = s.replace(/As-of date: `[^`]+` in `scripts\/[^`]+`\.?/g, l.asof)
+    .replace(/As-of date: \S+ \(`asOf` in every result\)\.?/g, l.asof)
+    .replace(/基准日期：`scripts\/[^`]+` 中的 `[^`]+`。/g, l.asof)
+    .replace(/基準日期：`scripts\/[^`]+` 中的 `[^`]+`。/g, l.asof)
+    .replace(/基準日は `scripts\/[^`]+` の `[^`]+`。/g, l.asof)
+    .replace(/Fecha de referencia: `[^`]+` en `scripts\/[^`]+`\./g, l.asof)
+    .replace(/Date de référence : `[^`]+` dans `scripts\/[^`]+`\./g, l.asof)
+    .replace(/Stichtag: `[^`]+` in `scripts\/[^`]+`\./g, l.asof);
+  // A command line: `node scripts/... '<json>'` → the matching MCP tool.
+  const cjk = ["ja", "zh", "zht"].includes(LANG[skill]);
+  s = s.replace(cjk ? / ?`node scripts\/calc\.mjs[^`]*` ?/g : /`node scripts\/calc\.mjs[^`]*`/g, l.run);
+  // Any other mention of the calculator script.
+  s = s.replace(cjk ? / ?`scripts\/calc\.mjs` ?/g : /`scripts\/calc\.mjs`/g, l.src);
+  s = s.replace(/^(\s*\d+\.)(?=\S)/gm, "$1 ");
+  // Input tables keyed by script sub-commands: say the MCP schema decides.
+  s = s.replace(/^(## (Inputs|Tools|入力|输入|輸入|Entradas|Entrées|Eingaben|도구)\s*\n)/m, `$1\n${l.hint}\n`);
+  return s;
+}
+
+function toolSection(skill) {
+  const re = TOOL_MAP[skill];
+  if (re === null) return "";
+  const l = L[LANG[skill] || "en"];
+  const names = re ? Object.keys(TOOLS).filter(n => re.test(n)).sort() : [];
+  const rows = [...names, "find_oiyo_tools"].map(n => `| \`${n}\` | ${shortDesc(n).replace(/\|/g, "/")} |`);
+  return `\n${l.head}\n\n${l.intro}\n\n${l.col}\n| --- | --- |\n${rows.join("\n")}\n\n${l.fallback}\n`;
+}
+
+const leftovers = [];
+fs.rmSync(path.join(OUT, "skills"), { recursive: true, force: true });
+for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
+  const src = path.join(ROOT, "skills", skill, "SKILL.md");
+  if (!fs.existsSync(src) || EXCLUDED[skill]) continue;
+  const dest = path.join(OUT, "skills", skill);
+  fs.mkdirSync(dest, { recursive: true });
+  const override = path.join(OVERRIDES, skill, "SKILL.md");
+  let out;
+  if (fs.existsSync(override)) {
+    out = fs.readFileSync(override, "utf8");
+  } else {
+    if (!(skill in TOOL_MAP)) throw new Error(`No MCP tool map for ${skill}: add it to TOOL_MAP or EXCLUDED`);
+    out = transform(skill, fs.readFileSync(src, "utf8")).trimEnd() + "\n";
+    if (GENERATED[skill]) out += await GENERATED[skill]();
+    out += toolSection(skill);
+  }
+  fs.writeFileSync(path.join(dest, "SKILL.md"), out);
+  for (const extra of EXTRA_FILES[skill] || []) {
+    const to = path.join(dest, extra);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    let body = fs.readFileSync(path.join(ROOT, "skills", skill, extra), "utf8");
+    if (extra.endsWith(".md")) body = body.replace(/scripts\/calc\.mjs 또는 웹 도구로/g, "OIYO MCP 도구나 웹 도구로");
+    if (/scripts\/|node /.test(body) && extra.endsWith(".md")) leftovers.push(`${skill}/${extra}: mentions a script`);
+    fs.writeFileSync(to, body);
+  }
+  for (const m of out.matchAll(/[^\n]*(scripts\/|node |python|\.mjs|\.py\b|references\/)[^\n]*/g)) {
+    if (!(EXTRA_FILES[skill] || []).some(f => m[0].includes(f))) leftovers.push(`${skill}: ${m[0].trim().slice(0, 120)}`);
+  }
+}
+
+// Check what the directory checks: only Markdown/JSON/YAML/images, 500 KiB in all.
+let total = 0;
+const bad = [];
+const walk = dir => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p);
+    else {
+      total += fs.statSync(p).size;
+      if (!/\.(md|json|ya?ml|png|jpe?g|gif|webp)$/i.test(e.name) && e.name !== "LICENSE") bad.push(path.relative(OUT, p));
+    }
+  }
+};
+walk(OUT);
+console.log(`directory/oiyo-skills: ${(total / 1024).toFixed(1)} KiB`);
+if (bad.length) console.log("Not allowed:", bad);
+if (leftovers.length) console.log("Script mentions left:\n  " + leftovers.join("\n  "));
+if (total > LIMIT || bad.length || leftovers.length) process.exitCode = 1;
