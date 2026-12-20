@@ -71,6 +71,8 @@
 
 ## 설치
 
+- **Claude 플러그인 디렉터리판**: `directory/oiyo-skills/`는 스크립트 없이 Markdown·JSON만 담은 판이에요. 인증(Verified)받지 않은 조직은 디렉터리에 스크립트를 낼 수 없어서, 계산은 모두 원격 OIYO MCP 서버로 하고 스킬 42종만 넣었어요(모션 스튜디오·제2의 뇌 세팅·세법 리서치 제외). `skills/`를 고친 뒤 `node scripts/build-directory-edition.mjs`로 다시 만들어요. 개발자 포털 제출 때 Plugin path에 `directory/oiyo-skills`를 넣어요.
+
 - **Claude Code 플러그인(추천)**: 세션 안에서 마켓플레이스를 더한 뒤 설치해요. 플러그인 하나에 스킬 45종과 무료 계산 MCP 서버(읽기 전용)가 함께 들어 있어요. 한국·글로벌 묶음(oiyo-kr·oiyo-world)은 전체 묶음으로 합쳤어요. 업데이트는 `/plugin marketplace update oiyo-skills`로 받아요.
   ```
   /plugin marketplace add yuli3/oiyo-skills

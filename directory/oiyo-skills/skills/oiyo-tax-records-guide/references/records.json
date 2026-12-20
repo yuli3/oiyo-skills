@@ -1,0 +1,55 @@
+{
+  "us": {
+    "title": "United States — sole proprietor (federal)",
+    "portal": "https://www.irs.gov/individuals/get-transcript",
+    "portal_steps": [
+      "Sign in to your IRS Individual Online Account. Find tax records or transcripts and choose the tax year and available Wage and Income Transcript.",
+      "Request original or corrected W-2 or 1099 documents from the issuer when necessary. A transcript can omit documents the IRS has not received."
+    ],
+    "business_records": [
+      "Export sales and payouts from each payment processor or marketplace. Compare any Form 1099-K to gross transactions, refunds and fees, then reconcile to bank deposits.",
+      "Collect POS summaries and sales receipts for cash sales. Obtain bank and card statements plus supplier invoices and receipts for expenses."
+    ],
+    "sources": [
+      "https://www.irs.gov/individuals/get-transcript",
+      "https://www.irs.gov/businesses/what-to-do-with-form-1099-k",
+      "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep"
+    ]
+  },
+  "jp": {
+    "title": "日本 — 個人事業主（国税）",
+    "portal": "https://www.e-tax.nta.go.jp/",
+    "portal_steps": [
+      "e-Taxソフト（WEB版）に本人がログインし、メッセージボックスの「お知らせ・受信通知、通知書等」から対象の申告・通知を確認します。閲覧できる範囲は認証方法により異なります。",
+      "確定申告書等作成コーナーでマイナポータル連携を使う場合は、利用できる源泉徴収票・控除証明書を確認します。提出済みの帳票や受付結果は取得できる形式で保存します。"
+    ],
+    "business_records": [
+      "現金売上はPOSや売上帳、カード売上は決済事業者の明細から集めます。手数料と返金を分けて銀行への入金と照合します。",
+      "仕入・経費は請求書、領収書、銀行・カード明細で確認します。消費税の仕入税額控除を確認する場合は対象の帳簿・適格請求書等を確認します。"
+    ],
+    "sources": [
+      "https://www.e-tax.nta.go.jp/e-taxsoftweb/msgbox.htm",
+      "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/mynaportal-jidou/index.htm",
+      "https://www.nta.go.jp/taxes/shiraberu/shinkoku/kojin_jigyo/kichou10.pdf",
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6621.htm"
+    ]
+  },
+  "uk": {
+    "title": "United Kingdom — sole trader",
+    "portal": "https://www.gov.uk/log-in-register-hmrc-online-services",
+    "portal_steps": [
+      "Sign in to your HMRC online account and open Self Assessment or your registered tax service. For a filed return, use the SA302 guide to find the tax calculation or tax year overview.",
+      "If VAT-registered, sign in to your VAT online account for due dates, payments and amounts due. For your transaction records, use your own records or compatible bookkeeping software."
+    ],
+    "business_records": [
+      "Export sales from the till or payment provider and match gross takings, refunds and fees to payouts. Keep sales invoices, supplier invoices, receipts and bank statements for the same period.",
+      "If you use Making Tax Digital for Income Tax, keep digital records in compatible software. Check whether the bank feed omits transactions and add those records in the software."
+    ],
+    "sources": [
+      "https://www.gov.uk/log-in-register-hmrc-online-services",
+      "https://www.gov.uk/sa302-tax-calculation",
+      "https://www.gov.uk/sign-in-vat-account",
+      "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records"
+    ]
+  }
+}
