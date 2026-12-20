@@ -1,6 +1,6 @@
 ---
 name: oiyo-world-einvoice-guide
-description: Use for general questions about e-invoicing and invoice-system timelines in France (réception des factures électroniques 1er septembre 2026, émission et e-reporting 2026 for GE/ETI and 2027 for PME/micro), Japan (インボイス 経過措置 for purchases from 免税事業者: 80% until 令和8年9月, 70% from 令和8年10月, then 50% and 30%) and Spain (VERI*FACTU: sociedades before 1 January 2027, autónomos before 1 July 2027, SII excluded). Answers in the user's language from official sources. Does not certify software, file anything or give tax advice.
+description: "Use for general questions about e-invoicing and invoice-system timelines in France (réception des factures électroniques 1er septembre 2026, émission et e-reporting 2026 for GE/ETI and 2027 for PME/micro), Japan (インボイス 経過措置 for purchases from 免税事業者: 80% until 令和8年9月, 70% from 令和8年10月, then 50% and 30%) and Spain (VERI*FACTU: sociedades before 1 January 2027, autónomos before 1 July 2027, SII excluded). Answers in the user's language from official sources. Does not certify software, file anything or give tax advice."
 ---
 
 # World e-invoicing timeline guide (OIYO)

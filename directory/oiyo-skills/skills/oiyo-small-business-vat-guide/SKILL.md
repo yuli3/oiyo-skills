@@ -1,6 +1,6 @@
 ---
 name: oiyo-small-business-vat-guide
-description: Use when a small business, bookkeeper or adviser asks whether it must charge VAT or register for GST yet: Germany's Kleinunternehmerregelung (§ 19 UStG, limits from 2025) or Singapore's S$1 million GST registration test. Computes status and dates from official pages; does not register anyone.
+description: "Use when a small business, bookkeeper or adviser asks whether it must charge VAT or register for GST yet: Germany's Kleinunternehmerregelung (§ 19 UStG, limits from 2025) or Singapore's S$1 million GST registration test. Computes status and dates from official pages; does not register anyone."
 ---
 
 # Small business VAT/GST registration (OIYO)
