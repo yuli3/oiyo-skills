@@ -14,7 +14,7 @@ Use [the official-source collection guides](references/records.json). Use the us
 3. Reconcile gross sales, discounts, refunds, fees and net payout. Treat a bank deposit or tax-portal summary as reconciliation evidence when it represents transactions already recorded. Keep unsettled items and discrepancies visible. Match purchases to invoices or receipts and distinguish credit card payments from the underlying card transactions.
 4. Return a checklist showing source, period, what the user should obtain and what remains missing. Continue to the appropriate country tax skill for calculation scope and filing calendars. The owner verifies any forms and submits through the official service or authorized software.
 
-The guide works with public links and de-identified figures. See [installation and examples](README.md).
+The guide works with public links and de-identified figures.
 
 ## OIYO MCP tools
 

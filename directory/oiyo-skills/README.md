@@ -20,16 +20,7 @@ These skills give general information and estimates. They are not legal, tax, la
 
 ## Differences from the full edition
 
-The full edition in the same repository (Claude Code marketplace `yuli3/oiyo-skills` and the GitHub Releases zips) also bundles local calculator scripts. This edition is built from it by `scripts/build-directory-edition.mjs` and leaves out three skills that need local code: `oiyo-motion-studio` (video rendering), `oiyo-second-brain-setup` (writes a folder kit) and `oiyo-kr-tax-research` (a separate law database MCP and a Python tool). Bank and card statement conversion in `kr-tax-advisor` is also only in the full edition.
-
-## Install
-
-Add the plugin from the Claude directory. In Claude Code you can also install the full edition:
-
-```
-/plugin marketplace add yuli3/oiyo-skills
-/plugin install oiyo-skills@oiyo-skills
-```
+The full edition in the [same repository](https://github.com/yuli3/oiyo-skills) also bundles local calculators. This edition contains the same skills as text only and leaves out three that need local code: `oiyo-motion-studio` (video rendering), `oiyo-second-brain-setup` (writes a folder kit) and `oiyo-kr-tax-research` (a separate law database server). Bank and card statement conversion in `kr-tax-advisor` is also only in the full edition.
 
 ## License
 

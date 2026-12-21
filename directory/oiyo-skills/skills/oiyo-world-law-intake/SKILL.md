@@ -17,7 +17,7 @@ A front door for nine places. It does not calculate; it picks the right local to
 ## Steps
 
 1. Identify the country (`JP`, `US`, `FR`, `ES`, `CN`, `UK`, `TW`, `DE`, `SG`). If unclear, ask.
-2. Run the matching tool from **OIYO MCP tools** below. If it is clear who is asking, add `--audience=person` (their own job, home, purchase, claim, inheritance or residency) or `--audience=pro` (running a business or advising one: filing calendars, penalties, appeals, depreciation, VAT, payroll cost, e-invoicing). Every tool in the output carries `audience`.
+2. Run the matching tool from **OIYO MCP tools** below. If it is clear who is asking, set `audience` to `person` (their own job, home, purchase, claim, inheritance or residency) or to `pro` (running a business or advising one: filing calendars, penalties, appeals, depreciation, VAT, payroll cost, e-invoicing). Every tool in the output carries `audience`.
 3. If `matches` is not empty, name the top tool in one line with its page, then run the matching skill or MCP tool (oiyo-<cc>-tax-guide, oiyo-world-labor-guide, oiyo-world-tenancy-guide, oiyo-world-consumer-guide, oiyo-world-inheritance-guide, oiyo-world-claims-guide, oiyo-de-guide, oiyo-sg-guide, or the `mcp` name on api.oiyo.net) for the numbers.
 4. If `matches` is empty, show the short list in `tools` and ask which fits.
 5. End with the `help` channel for that area and a line that this is general information, not legal or tax advice.
