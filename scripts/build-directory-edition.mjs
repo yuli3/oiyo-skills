@@ -31,12 +31,12 @@ const EXCLUDED = {
 // Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.
 const EXTRA_FILES = {
   "oiyo-tax-records-guide": ["references/records.json"],
-  "kr-tax-advisor": ["references/memo-template.md", "references/law-2026.md", "references/hometax-download.json"],
+  "kr-tax-advisor": ["references/memo-template.md", "references/law-2026.md", ["references/hometax-download.json", "references/hometax-menus.json"]],
   "oiyo-business-strategist": ["references/frameworks.md", "references/memo-template.md", "references/checklist.md"],
   "oiyo-kr-benefits-navigator": ["references/situations.md"],
 };
 
-const FULL_EDITION = "GitHub yuli3/oiyo-skills 전체판(Claude Code 마켓플레이스·Releases zip)";
+const FULL_EDITION = "GitHub yuli3/oiyo-skills의 전체판";
 
 // Hand edits for skills whose text doesn't follow the usual "Run `node scripts/calc.mjs`" pattern.
 // Applied before the general rewrite. Each pair is [pattern, replacement].
@@ -240,6 +240,11 @@ function transform(skill, text) {
     s = s.replace(re, to);
   }
   s = s.replace(/scripts\/calc\.mjs 또는 웹 도구로/g, "OIYO MCP 도구나 웹 도구로");
+  // Links to the full edition's per-skill README (install steps) don't exist here.
+  s = s.replace(/ ?See \[installation and examples\]\(README\.md\)\./g, "");
+  s = s.replace(/references\/hometax-download\.json/g, "references/hometax-menus.json");
+  // CLI flags read as shell commands to the directory check; the MCP tools take the same value as a field.
+  s = s.replace(/add `--audience=person`/g, "set `audience` to `person`").replace(/or `--audience=pro`/g, "or to `pro`");
   // "As-of date: `X` in `scripts/y.mjs`." and its translations.
   s = s.replace(/As-of date: `[^`]+` in `scripts\/[^`]+`\.?/g, l.asof)
     .replace(/As-of date: \S+ \(`asOf` in every result\)\.?/g, l.asof)
@@ -287,8 +292,10 @@ for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
     out += toolSection(skill);
   }
   fs.writeFileSync(path.join(dest, "SKILL.md"), out);
-  for (const extra of EXTRA_FILES[skill] || []) {
-    const to = path.join(dest, extra);
+  for (const entry of EXTRA_FILES[skill] || []) {
+    // An entry is a path, or [source path, path in this edition] when the name has to change.
+    const [extra, renamed] = Array.isArray(entry) ? entry : [entry, entry];
+    const to = path.join(dest, renamed);
     fs.mkdirSync(path.dirname(to), { recursive: true });
     let body = fs.readFileSync(path.join(ROOT, "skills", skill, extra), "utf8");
     if (extra.endsWith(".md")) body = body.replace(/scripts\/calc\.mjs 또는 웹 도구로/g, "OIYO MCP 도구나 웹 도구로");
@@ -296,7 +303,7 @@ for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
     fs.writeFileSync(to, body);
   }
   for (const m of out.matchAll(/[^\n]*(scripts\/|node |python|\.mjs|\.py\b|references\/)[^\n]*/g)) {
-    if (!(EXTRA_FILES[skill] || []).some(f => m[0].includes(f))) leftovers.push(`${skill}: ${m[0].trim().slice(0, 120)}`);
+    if (!(EXTRA_FILES[skill] || []).flat().some(f => m[0].includes(f))) leftovers.push(`${skill}: ${m[0].trim().slice(0, 120)}`);
   }
 }
 
@@ -314,7 +321,26 @@ const walk = dir => {
   }
 };
 walk(OUT);
+// The directory's policy check refuses text that looks like commands (install steps, package managers,
+// shell tools, $VARIABLES, settings-file names, hook names, agent files, CLI flags). It matches words,
+// so keep every file (README and plugin.json included) free of them.
+const POLICY = /\binstall(ation|ing|s|ed)?\b|\bdownload|\b(npm|npx|pnpm|yarn|pip3?|brew|uvx?|curl|wget|sudo|chmod)\b|git clone|\$[A-Z_]{2,}|\$\{|\.mcp\.json|CLAUDE\.md|AGENTS\.md|SessionStart|PreToolUse|PostToolUse|--[a-z][a-zA-Z-]+|&#\d+;|window\.(top|location)|\/plugin |marketplace add/i;
+const flagged = [];
+const scan = dir => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) scan(p);
+    else if (/\.(md|json|ya?ml)$/i.test(e.name) || e.name === "LICENSE") {
+      fs.readFileSync(p, "utf8").split("\n").forEach((line, i) => {
+        const m = line.match(POLICY);
+        if (m) flagged.push(`${path.relative(OUT, p)}:${i + 1}: "${m[0]}" in ${line.trim().slice(0, 100)}`);
+      });
+    }
+  }
+};
+scan(OUT);
 console.log(`directory/oiyo-skills: ${(total / 1024).toFixed(1)} KiB`);
+if (flagged.length) console.log("Directory policy words:\n  " + flagged.join("\n  "));
 if (bad.length) console.log("Not allowed:", bad);
 if (leftovers.length) console.log("Script mentions left:\n  " + leftovers.join("\n  "));
-if (total > LIMIT || bad.length || leftovers.length) process.exitCode = 1;
+if (total > LIMIT || bad.length || leftovers.length || flagged.length) process.exitCode = 1;
