@@ -107,6 +107,8 @@ const TOOL_MAP = {
   "oiyo-tw-tax-guide": /^(get_tw_tax_calendar|calculate_tw_income_tax|check_tw_business_tax|calculate_tw_late_fee|calculate_tw_tax_appeal_deadlines|calculate_tw_depreciation)$/,
   "oiyo-de-guide": /^(calculate_de_income_tax|calculate_de_notice_period|check_de_minimum_wage|check_de_einvoicing)$/,
   "oiyo-sg-guide": /^(calculate_sg_income_tax|calculate_sg_cpf|calculate_sg_notice_period)$/,
+  "oiyo-ca-guide": /^(check_ca_minimum_wage|calculate_ca_cpp_ei|calculate_ca_employer_cost|calculate_ca_ei_parental|calculate_ca_corporate_tax|calculate_ca_cca|get_ca_tax_calendar)$/,
+  "oiyo-au-guide": /^(check_au_minimum_wage|calculate_au_take_home|calculate_au_employer_cost|calculate_au_parental_leave_pay|calculate_au_company_tax|calculate_au_small_business_depreciation|get_au_tax_calendar)$/,
   "oiyo-de-everyday-law-guide": /^(calculate_de_inheritance_tax|calculate_de_garnishment|check_de_withdrawal_deadline|check_de_rent_deposit|check_de_limitation_period)$/,
   "oiyo-small-business-vat-guide": /^(calculate_de_kleinunternehmer_vat|calculate_sg_gst_registration)$/,
   "oiyo-labor-practice-guide": /^(calculate_jp_overtime_cap_check|calculate_uk_irregular_hours_holiday)$/,
