@@ -4,7 +4,7 @@
 
 > 이 스킬들은 자격사가 아니에요. 세무대리·노무 대리·행정 서류 작성 대행·등기 신청·손해사정·보험 모집·통관 대행·출원 대리·감정평가·중개를 하지 않고, 법령 정보와 계산까지만 해요. 각 자격법은 자격이 없는 사람이 자격 명칭(또는 비슷한 이름)을 쓰는 것을 금지해서, 스킬 이름에도 쓰지 않아요.
 
-## 한국 스킬 8종
+## 한국 스킬 9종
 
 | 스킬 | 누가 | 하는 일 |
 | --- | --- | --- |
@@ -16,6 +16,7 @@
 | [`oiyo-korea-expat-guide`](skills/oiyo-korea-expat-guide/SKILL.md) | 한국에 사는 외국인 (English) | Alien registration 90 days, address report 15 days, stay extension, unpaid wages and the 2026 minimum wage, work injury, health insurance, tax and pension refunds, with deadlines from your dates and official help lines |
 | [`oiyo-kr-life-desk`](skills/oiyo-kr-life-desk/SKILL.md) | 🇰🇷 누구나 | 직업별 창구(유튜버·배달 라이더·카페 사장·쇼핑몰·프리랜서 개발자·학원 강사·집주인)와 인생 사건 내비(결혼·출산·이사·집 사기·교통사고·퇴사·은퇴·가족 사망·해고·임금체불·괴롭힘·빌려준 돈·보증금·세금 고지·영업정지·보험금 거절·이혼·창업·폐업·산재·온라인 환불·보이스피싱·상가 임대차·3.3% 잘못 신고): 할 일, 법정 기한과 근거 조문, 이어지는 계산기, 무료 창구. 전문가 상담 전 준비, 내용증명 뼈대, 가계 재무 건강검진(어림 참고선), 상담 메모 |
 | [`oiyo-second-brain-setup`](skills/oiyo-second-brain-setup/SKILL.md) | 개인 · 1인 사업자 · 해외 거주 | 제2의 뇌 세팅 꾸러미. 옵시디언·노션·구글 시트 중 하나를 골라 폴더·표·AI 지침을 한 번에 만듭니다. 파일을 직접 다루는 AI, 앱에 연결된 AI, 대화만 하는 AI 세 방식에 맞춘 지침과 피클·오픈워커·오픈닷츠·ChatGPT 닷츠·메타 뮤즈 같은 AI 비서별 세팅 파일 포함. 이미 있는 파일은 덮어쓰지 않습니다 |
+| [`oiyo-ai-company-builder`](skills/oiyo-ai-company-builder/SKILL.md) | 자영업자 · 소상공인 · 1인 사업자 | 우리 가게 AI 도입과 AI 회사 설계도. 욕구 확인 → 모자라면 되묻기 → 리뷰 답글·문의 자동응답·매출 대시보드·재고·예약·근무표 등 활용법 제안(바로 쓰는 문장 템플릿·사용 예) → 추천 형태와 순서 → 데이터베이스 표·대시보드 수식·AI 직원 역할과 승인선·엑셀에서 옮겨 오기를 구글 시트·노션·에어테이블·SQLite·Supabase용 설계도로. 이미 있는 파일은 덮어쓰지 않습니다 |
 
 ## 나라별 세무·회계 가이드 (현지 법 기준, 번역 아님)
 
