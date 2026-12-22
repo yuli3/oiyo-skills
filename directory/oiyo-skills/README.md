@@ -13,7 +13,7 @@ These skills give general information and estimates. They are not legal, tax, la
 
 ## Skills (42)
 
-- **Korea (Korean):** `oiyo-kr-law-guide` (18 fields of Korean law), `kr-tax-advisor`, `oiyo-kr-benefits-navigator`, `oiyo-business-strategist`, `oiyo-kr-life-desk`
+- **Korea (Korean):** `oiyo-kr-law-guide` (18 fields of Korean law), `kr-tax-advisor`, `oiyo-kr-benefits-navigator`, `oiyo-business-strategist`, `oiyo-kr-life-desk`, `oiyo-ai-company-builder` (small-business AI adoption and AI-native company blueprint)
 - **Korea (English):** `oiyo-korea-expat-guide` for foreign residents
 - **Country tax guides in the local language:** Japan, the US, the UK, France, Spain, mainland China, Taiwan, Germany and Singapore
 - **Cross-country guides:** job ending, tenancy, consumer cancellation, inheritance, civil claims, employer cost, company calendar, e-invoicing, tax residency, take-home pay, withholding, corporate tax, home purchase, late payment, parental pay, the 2027 tax season, immigration points, money when living abroad, 35 local rules, financial planning, small-business VAT, labor practice, court fees, fresh start, tax records and the nine-country law intake
