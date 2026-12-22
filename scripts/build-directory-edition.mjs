@@ -26,8 +26,6 @@ const EXCLUDED = {
   "oiyo-motion-studio": "renders video with Playwright and ffmpeg",
   "oiyo-second-brain-setup": "writes a folder kit with a local script",
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
-  // 2026-12-22: add once api-oiyo plan_shop_ai_adoption / build_ai_company_blueprint are live and listed in directory-tools.json.
-  "oiyo-ai-company-builder": "writes a blueprint folder with a local script",
 };
 
 // Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.
