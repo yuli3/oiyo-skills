@@ -5,7 +5,7 @@
   "author": { "name": "Seun Cho (Oiyo Tech)", "url": "https://github.com/yuli3" },
   "homepage": "https://tools.oiyo.net",
   "repository": "https://github.com/yuli3/oiyo-skills",
-  "license": "CC-BY-NC-4.0",
+  "license": "CC-BY-4.0",
   "keywords": ["korea", "tax", "law", "labor", "accounting", "calculator", "mcp"],
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://api.oiyo.net/privacy",

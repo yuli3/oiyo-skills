@@ -1,4 +1,4 @@
-# OIYO Skills (directory edition)
+# Open OIYO Skills (directory edition)
 
 Guide skills for law, tax, labor and everyday-life questions in South Korea and eleven other places (Japan, the United States, the United Kingdom, France, Spain, Germany, mainland China, Taiwan, Singapore, Canada and Australia). Each skill asks the questions that change the answer first, then gives deadlines, statute citations, estimates and the free official help line. Numbers and dates come only from the read-only OIYO calculator MCP server, never from the model's memory.
 
@@ -24,4 +24,4 @@ The full edition in the [same repository](https://github.com/yuli3/oiyo-skills) 
 
 ## License
 
-CC BY-NC 4.0. Support: [api.oiyo.net/support](https://api.oiyo.net/support).
+CC BY 4.0. Support: [api.oiyo.net/support](https://api.oiyo.net/support).
