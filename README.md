@@ -1,4 +1,4 @@
-# OIYO Skills
+# Open OIYO Skills
 
 한국 세금·회계·노동·행정·등기·보험·관세·특허·감정평가·부동산 중개 문제와 경영 판단을 돕는 Claude 스킬 모음이에요. 스킬은 답하기 전에 결론을 바꾸는 질문부터 하고, 근거 조문·기한(D-day)·계산·무료 공공 창구를 붙여 답해요. 업계 종사자(세무·회계·노무·행정·등기·보험·관세·특허·감정평가·중개·경영 실무자)와 일반인 모두 쓸 수 있어요.
 
@@ -110,6 +110,6 @@
 
 ## 라이선스
 
-스킬 설명·참고 문서와 스크립트는 [CC BY-NC 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Seun Cho / Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 비상업적으로 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요. 상업적 이용 문의: support@oiyo.net
+스킬 설명·참고 문서와 스크립트는 [CC BY 4.0](LICENSE)으로 제공해요. 출처("Open OIYO Skills — Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 상업적 용도를 포함해 자유롭게 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요.
 
 법령 정보이며 대리·자문이 아니에요. 원문과 담당 기관에서 확인하세요.

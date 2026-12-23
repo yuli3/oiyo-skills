@@ -49,7 +49,7 @@ python3 -m unittest discover -s scripts -p 'test_oiyo_tax_research.py'
 
 조회어와 조문 번호·기준일 등은 공식 서비스에 전송됩니다. 사람을 식별할 수 있는 정보와 사건 문서 전문은 조회어에서 빼세요. 이 패키지는 조회 결과를 저장하거나 법령·판례 원문을 묶어 배포하지 않습니다. 공식 데이터는 각 제공기관의 정책을 따릅니다.
 
-스킬·문서·스크립트는 OIYO Skills의 [CC BY-NC 4.0 조건](https://github.com/yuli3/oiyo-skills/blob/main/LICENSE)을 따릅니다. 8개 분야의 대표 조문 조회를 점검했습니다. 실제 사건 적용 정확도와 다른 서비스 대비 성능은 미평가 항목입니다.
+스킬·문서·스크립트는 OIYO Skills의 [CC BY 4.0 조건](https://github.com/yuli3/oiyo-skills/blob/main/LICENSE)을 따릅니다. 8개 분야의 대표 조문 조회를 점검했습니다. 실제 사건 적용 정확도와 다른 서비스 대비 성능은 미평가 항목입니다.
 
 ## OIYO 로컬 MCP
 
