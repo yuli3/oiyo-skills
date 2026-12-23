@@ -1,0 +1,23 @@
+{
+  "name": "open-oiyo-money",
+  "description": "Open OIYO Skills, Personal finance & buying a home: 3 skills. Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home. Uses the read-only OIYO calculator MCP server.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "money",
+    "tax",
+    "law",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

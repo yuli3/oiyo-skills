@@ -1,0 +1,25 @@
+{
+  "name": "open-oiyo-kr",
+  "description": "Open OIYO Skills for Korea: 10 tax, work and everyday-law guide skills that cover Korea, with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "kr",
+    "korea",
+    "tax",
+    "law",
+    "labor",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

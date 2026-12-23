@@ -1,6 +1,5 @@
 {
   "name": "oiyo-skills",
-  "version": "1.0.0",
   "description": "Korea and 11-country law, tax, labor and everyday-life guide skills (46) backed by deterministic OIYO calculators over a read-only MCP server. Official-source guidance, not legal or tax advice.",
   "author": { "name": "Seun Cho (Oiyo Tech)", "url": "https://github.com/yuli3" },
   "homepage": "https://tools.oiyo.net",

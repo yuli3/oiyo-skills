@@ -1,0 +1,23 @@
+{
+  "name": "open-oiyo-abroad",
+  "description": "Open OIYO Skills, Living abroad & immigration: 5 skills. Tax residency, money rules when moving countries, immigration points and a guide for foreigners in Korea. Uses the read-only OIYO calculator MCP server.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "abroad",
+    "tax",
+    "law",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

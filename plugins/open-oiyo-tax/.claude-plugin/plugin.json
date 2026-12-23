@@ -1,0 +1,23 @@
+{
+  "name": "open-oiyo-tax",
+  "description": "Open OIYO Skills, Tax & accounting: 27 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "tax",
+    "tax",
+    "law",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

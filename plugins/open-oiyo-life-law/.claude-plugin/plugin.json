@@ -1,0 +1,23 @@
+{
+  "name": "open-oiyo-life-law",
+  "description": "Open OIYO Skills, Home, consumer, inheritance & claims: 12 skills. Rental deposits, cooling-off and refunds, inheritance deadlines, limitation periods, court fees and debt relief. Uses the read-only OIYO calculator MCP server.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "life-law",
+    "tax",
+    "law",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

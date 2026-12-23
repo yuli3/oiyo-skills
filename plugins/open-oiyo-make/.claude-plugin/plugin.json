@@ -1,0 +1,17 @@
+{
+  "name": "open-oiyo-make",
+  "description": "Open OIYO Skills, Making things: 2 skills. Video and motion from one HTML file, and a second-brain kit for Obsidian, Notion or Google Sheets.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "make",
+    "tax",
+    "law",
+    "calculator"
+  ]
+}
