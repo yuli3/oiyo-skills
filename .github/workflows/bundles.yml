@@ -1,0 +1,24 @@
+name: Bundles
+
+# plugins/open-oiyo-*/ and their marketplace entries are built from scripts/bundles.json. This check fails when a
+# skill was added without a line in bundles.json, or when the bundles weren't rebuilt.
+on:
+  pull_request:
+    paths: ["skills/**", "plugins/**", "scripts/bundles.json", "scripts/build-bundles.mjs", ".claude-plugin/**", "README.md"]
+  push:
+    branches: [main]
+    paths: ["skills/**", "plugins/**", "scripts/bundles.json", "scripts/build-bundles.mjs", ".claude-plugin/**", "README.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bundles up to date
+        run: node scripts/build-bundles.mjs --check

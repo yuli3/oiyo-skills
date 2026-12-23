@@ -1,0 +1,25 @@
+{
+  "name": "open-oiyo-sg",
+  "description": "Open OIYO Skills for Singapore: 8 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "sg",
+    "singapore",
+    "tax",
+    "law",
+    "labor",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-sg": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/sg"
+    }
+  }
+}

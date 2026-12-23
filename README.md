@@ -76,16 +76,20 @@
 
 - **Claude 플러그인 디렉터리판**: `directory/oiyo-skills/`는 스크립트 없이 Markdown·JSON만 담은 판이에요. 인증(Verified)받지 않은 조직은 디렉터리에 스크립트를 낼 수 없어서, 계산은 모두 원격 OIYO MCP 서버로 하고 스킬 42종만 넣었어요(모션 스튜디오·제2의 뇌 세팅·세법 리서치 제외). `skills/`를 고친 뒤 `node scripts/build-directory-edition.mjs`로 다시 만들어요. 개발자 포털 제출 때 Plugin path에 `directory/oiyo-skills`를 넣어요.
 
-- **Claude Code 플러그인(추천)**: 세션 안에서 마켓플레이스를 더한 뒤 설치해요. 플러그인 하나에 스킬 45종과 무료 계산 MCP 서버(읽기 전용)가 함께 들어 있어요. 한국·글로벌 묶음(oiyo-kr·oiyo-world)은 전체 묶음으로 합쳤어요. 업데이트는 `/plugin marketplace update oiyo-skills`로 받아요.
+- **Claude Code 플러그인(추천)**: 세션 안에서 마켓플레이스를 한 번 더한 뒤, 전체 묶음이나 필요한 나라·분야 묶음만 골라 설치해요. 묶음마다 무료 계산 MCP 서버(읽기 전용)가 함께 들어 있어요. 나라 묶음은 그 나라 도구만 담은 주소(`/mcp/jp` 등)를, 한국·분야 묶음은 도구를 찾아 부르는 가벼운 주소(`/mcp/lite`)를 써서 도구 목록이 대화를 덜 차지해요.
   ```
   /plugin marketplace add yuli3/oiyo-skills
-  /plugin install oiyo-skills@oiyo-skills
+  /plugin install oiyo-skills@oiyo-skills          # 전체
+  /plugin install open-oiyo-jp@oiyo-skills         # 일본만
+  /plugin install open-oiyo-tax@oiyo-skills        # 세금·회계만
   ```
-  Claude Code 2.1.275 이상은 한 줄로도 돼요: `/plugin install oiyo-skills --marketplace yuli3/oiyo-skills`
+  업데이트는 `/plugin marketplace update oiyo-skills`로 받아요. 묶음 여러 개를 함께 깔아도 돼요(같은 스킬이 겹치면 묶음 이름이 앞에 붙어 구분돼요).
 
   | 플러그인 | 들어 있는 스킬 |
   | --- | --- |
-  | `oiyo-skills` | **45종 전체** (한국 8종 + 글로벌 36종 + HTML 모션 스튜디오 1종) |
+  | `oiyo-skills` | **전체** (한국 + 글로벌 + 만들기 도구), 전체 계산 MCP `/mcp` |
+
+  나라·분야 묶음은 아래 [나라·분야 묶음](#나라분야-묶음) 표를 보세요.
 - **Claude 앱(claude.ai)**: [Releases](https://github.com/yuli3/oiyo-skills/releases/latest)에서 스킬별 zip을 받아 설정 → 기능 → 스킬에 올려요.
 - **Claude Code · Codex · Cursor · Antigravity 공통**: 저장소를 받아 `skills/<이름>` 폴더를 사용하는 에이전트의 스킬 폴더(`~/.claude/skills/`, `~/.codex/skills/`, `.agents/skills/` 등)에 복사해요.
   ```sh
@@ -97,6 +101,41 @@
   - 무료 MCP 서버 & OpenAPI 문서: `https://api.oiyo.net/mcp` (MCP Registry `io.github.yuli3/oiyo-calculations`) · [`https://api.oiyo.net/docs`](https://api.oiyo.net/docs)
   - Apify Store 액터 호출: [`https://apify.com/oiyo/api-oiyo`](https://apify.com/oiyo/api-oiyo)
   - 스킬 안의 `scripts/*.mjs`는 Node 22 이상에서 외부 의존성 없이 로컬 실행돼요.
+
+## 나라·분야 묶음
+
+<!-- bundles:start (scripts/build-bundles.mjs) -->
+**나라별 묶음** — 사는 곳(또는 일하는 곳) 하나만 고르면 그 나라를 다루는 스킬만 들어와요.
+
+| 플러그인 | 묶음 | 스킬 | 계산 MCP | 들어 있는 스킬 |
+| --- | --- | --- | --- | --- |
+| `open-oiyo-kr` | 🇰🇷 한국 | 10 | `/mcp/lite` | `kr-tax-advisor` `oiyo-ai-company-builder` `oiyo-business-strategist` `oiyo-financial-planning-guide` `oiyo-korea-expat-guide` `oiyo-kr-benefits-navigator` `oiyo-kr-law-guide` `oiyo-kr-life-desk` `oiyo-kr-tax-research` `oiyo-world-withholding-guide` |
+| `open-oiyo-jp` | 🇯🇵 일본 | 24 | `/mcp/jp` | `oiyo-court-fee-guide` `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-jp-tax-guide` `oiyo-labor-practice-guide` `oiyo-tax-records-guide` `oiyo-world-abroad-money-guide` `oiyo-world-claims-guide` `oiyo-world-company-calendar` `oiyo-world-consumer-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-employer-cost-guide` `oiyo-world-home-purchase-guide` `oiyo-world-immigration-points-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-law-intake` `oiyo-world-parental-pay-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tax-season-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-us` | 🇺🇸 미국 | 19 | `/mcp/us` | `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-tax-records-guide` `oiyo-us-tax-guide` `oiyo-world-abroad-money-guide` `oiyo-world-claims-guide` `oiyo-world-company-calendar` `oiyo-world-consumer-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-employer-cost-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tax-season-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-uk` | 🇬🇧 영국 | 23 | `/mcp/uk` | `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-labor-practice-guide` `oiyo-tax-records-guide` `oiyo-uk-tax-guide` `oiyo-world-abroad-money-guide` `oiyo-world-claims-guide` `oiyo-world-company-calendar` `oiyo-world-consumer-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-employer-cost-guide` `oiyo-world-home-purchase-guide` `oiyo-world-immigration-points-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-late-payment-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-parental-pay-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-fr` | 🇫🇷 프랑스 | 18 | `/mcp/fr` | `oiyo-financial-planning-guide` `oiyo-fr-tax-guide` `oiyo-fresh-start-guide` `oiyo-world-claims-guide` `oiyo-world-company-calendar` `oiyo-world-consumer-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-home-purchase-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-late-payment-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-es` | 🇪🇸 스페인 | 16 | `/mcp/es` | `oiyo-es-tax-guide` `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-world-consumer-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-employer-cost-guide` `oiyo-world-home-purchase-guide` `oiyo-world-labor-guide` `oiyo-world-late-payment-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-de` | 🇩🇪 독일 | 11 | `/mcp/de` | `oiyo-court-fee-guide` `oiyo-de-everyday-law-guide` `oiyo-de-guide` `oiyo-financial-planning-guide` `oiyo-small-business-vat-guide` `oiyo-world-corporate-tax-guide` `oiyo-world-late-payment-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-parental-pay-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-cn` | 🇨🇳 중국 | 12 | `/mcp/cn` | `oiyo-cn-tax-guide` `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-world-claims-guide` `oiyo-world-consumer-guide` `oiyo-world-home-purchase-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-tw` | 🇹🇼 대만 | 12 | `/mcp/tw` | `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-tw-tax-guide` `oiyo-world-claims-guide` `oiyo-world-consumer-guide` `oiyo-world-inheritance-guide` `oiyo-world-labor-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tenancy-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-sg` | 🇸🇬 싱가포르 | 8 | `/mcp/sg` | `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-sg-guide` `oiyo-small-business-vat-guide` `oiyo-world-inheritance-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-ca` | 🇨🇦 캐나다 | 9 | `/mcp/ca` | `oiyo-ca-guide` `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-world-abroad-money-guide` `oiyo-world-immigration-points-guide` `oiyo-world-inheritance-guide` `oiyo-world-local-rules-guide` `oiyo-world-tax-season-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-au` | 🇦🇺 호주 | 9 | `/mcp/au` | `oiyo-au-guide` `oiyo-financial-planning-guide` `oiyo-fresh-start-guide` `oiyo-world-abroad-money-guide` `oiyo-world-immigration-points-guide` `oiyo-world-inheritance-guide` `oiyo-world-local-rules-guide` `oiyo-world-tax-season-guide` `oiyo-world-withholding-guide` |
+
+**분야별 묶음** — 나라와 상관없이 한 분야만 필요할 때 골라요.
+
+| 플러그인 | 묶음 | 스킬 | 계산 MCP | 들어 있는 스킬 |
+| --- | --- | --- | --- | --- |
+| `open-oiyo-tax` | 세금·회계 | 27 | `/mcp/lite` | `kr-tax-advisor` `oiyo-au-guide` `oiyo-ca-guide` `oiyo-cn-tax-guide` `oiyo-de-guide` `oiyo-es-tax-guide` `oiyo-fr-tax-guide` `oiyo-jp-tax-guide` `oiyo-kr-law-guide` `oiyo-kr-tax-research` `oiyo-sg-guide` `oiyo-small-business-vat-guide` `oiyo-tax-records-guide` `oiyo-tw-tax-guide` `oiyo-uk-tax-guide` `oiyo-us-tax-guide` `oiyo-world-company-calendar` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-home-purchase-guide` `oiyo-world-inheritance-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-take-home-guide` `oiyo-world-tax-residency-guide` `oiyo-world-tax-season-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-labor` | 노동·급여·육아 | 15 | `/mcp/lite` | `oiyo-au-guide` `oiyo-ca-guide` `oiyo-de-guide` `oiyo-korea-expat-guide` `oiyo-kr-benefits-navigator` `oiyo-kr-law-guide` `oiyo-kr-life-desk` `oiyo-labor-practice-guide` `oiyo-sg-guide` `oiyo-world-employer-cost-guide` `oiyo-world-labor-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-parental-pay-guide` `oiyo-world-take-home-guide` |
+| `open-oiyo-life-law` | 집·소비자·상속·소송 | 12 | `/mcp/lite` | `oiyo-court-fee-guide` `oiyo-de-everyday-law-guide` `oiyo-fresh-start-guide` `oiyo-kr-benefits-navigator` `oiyo-kr-law-guide` `oiyo-kr-life-desk` `oiyo-world-claims-guide` `oiyo-world-consumer-guide` `oiyo-world-inheritance-guide` `oiyo-world-law-intake` `oiyo-world-local-rules-guide` `oiyo-world-tenancy-guide` |
+| `open-oiyo-money` | 재무설계·집 살 때 | 3 | `/mcp/lite` | `oiyo-financial-planning-guide` `oiyo-world-abroad-money-guide` `oiyo-world-home-purchase-guide` |
+| `open-oiyo-abroad` | 해외 살이·이민 | 5 | `/mcp/lite` | `oiyo-korea-expat-guide` `oiyo-world-abroad-money-guide` `oiyo-world-immigration-points-guide` `oiyo-world-tax-residency-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-business` | 경영·사업자 | 12 | `/mcp/lite` | `kr-tax-advisor` `oiyo-ai-company-builder` `oiyo-business-strategist` `oiyo-kr-law-guide` `oiyo-small-business-vat-guide` `oiyo-tax-records-guide` `oiyo-world-company-calendar` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-employer-cost-guide` `oiyo-world-late-payment-guide` `oiyo-world-withholding-guide` |
+| `open-oiyo-make` | 만들기 도구 | 2 | 없음 | `oiyo-motion-studio` `oiyo-second-brain-setup` |
+<!-- bundles:end -->
+
+묶음은 `scripts/bundles.json`(스킬마다 분야·나라)에서 `node scripts/build-bundles.mjs`로 만들어요. 각 묶음의 `skills/`는 `skills/` 원본을 가리키는 링크라서 스킬 원본은 하나예요. 새 스킬을 더하면 `bundles.json`에 한 줄 넣고 다시 돌려요(CI가 빠진 스킬을 잡아요). 묶음 이름은 바꾸지 않아요(설치한 사람이 끊겨요).
 
 ## 분야 늘리기
 

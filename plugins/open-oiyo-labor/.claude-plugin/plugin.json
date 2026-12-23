@@ -1,0 +1,23 @@
+{
+  "name": "open-oiyo-labor",
+  "description": "Open OIYO Skills, Work, payroll & parental pay: 15 skills. Minimum wage, take-home pay, severance and notice, overtime caps, employer cost and parental leave pay. Uses the read-only OIYO calculator MCP server.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)",
+    "url": "https://github.com/yuli3"
+  },
+  "homepage": "https://tools.oiyo.net",
+  "repository": "https://github.com/yuli3/oiyo-skills",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "labor",
+    "tax",
+    "law",
+    "calculator"
+  ],
+  "mcpServers": {
+    "oiyo-lite": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+    }
+  }
+}

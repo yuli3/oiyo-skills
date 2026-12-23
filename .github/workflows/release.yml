@@ -3,7 +3,7 @@ name: Release skill zips
 on:
   push:
     branches: [main]
-    paths: ["skills/**", "COMPETENCIES.md", ".github/workflows/release.yml"]
+    paths: ["skills/**", "scripts/bundles.json", "COMPETENCIES.md", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,11 @@ jobs:
           done
           cd ..
           zip -r -X dist/oiyo-skills-all.zip skills COMPETENCIES.md README.md LICENSE > /dev/null
+          # Field and country bundles (plugins/open-oiyo-*/skills are links to skills/; zip follows them).
+          for b in plugins/open-oiyo-*/; do
+            name="$(basename "$b")"
+            (cd "$b" && zip -r -X "../../dist/${name}-skills.zip" skills > /dev/null)
+          done
           ls -l dist
       - name: Publish release
         env:
@@ -38,5 +43,5 @@ jobs:
           tag="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
           gh release create "$tag" dist/*.zip \
             --title "OIYO Skills ${tag}" \
-            --notes "스킬별 zip과 전체 묶음이에요. Claude 앱은 스킬별 zip을 설정 → 기능 → 스킬에 올리고, Claude Code는 압축을 풀어 ~/.claude/skills/에 두세요. 원본 커밋: ${GITHUB_SHA}" \
+            --notes "스킬별 zip, 나라·분야 묶음(open-oiyo-*-skills.zip)과 전체 묶음이에요. Claude 앱은 스킬별 zip을 설정 → 기능 → 스킬에 올리고, Claude Code는 압축을 풀어 ~/.claude/skills/에 두세요. 원본 커밋: ${GITHUB_SHA}" \
             --latest
