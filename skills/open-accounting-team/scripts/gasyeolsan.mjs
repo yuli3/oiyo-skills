@@ -7,7 +7,6 @@
 // 사용: node scripts/gasyeolsan.mjs '<JSON>'   (예시: node scripts/gasyeolsan.mjs help)
 
 import { corpTax, CORP_TAX_AS_OF } from "./kr-corp-tax-2026.mjs";
-import { corporateTax2026 } from "./kr-incorporation-2026.mjs";
 import { basicIncomeTax, PERSONAL_DEDUCTION_PER_PERSON } from "./kr-payroll-2026.mjs";
 
 export const GASYEOLSAN_AS_OF = "2026-12-24";
@@ -61,10 +60,12 @@ function taxFor(x, profit) {
       credits: num(c.credits),
       creditsOutside: num(c.creditsOutside),
       prepaid: num(c.prepaid),
+      localCredits: num(c.localCredits),
       smallRealEstate: !!c.smallRealEstate,
     });
-    // 법인지방소득세는 국세와 따로 매기는 독립세: 과세표준 × 지방세율(국세 세율의 1/10). 국세 세액공제는 빠지지 않는다(지방세법 제103조의19·20).
-    const local = floor10(corporateTax2026(r.base, !!c.smallRealEstate) / 10);
+    // 법인지방소득세는 국세와 따로 매기는 독립세: 과세표준 × 법인세율의 1/10(지방세법 제103조의19·20).
+    // 조특법 공제는 빠지지 않고 지방세특례제한법 공제(localCredits)만 빠진다(제103조의22). corpTax가 계산한다.
+    const local = r.local;
     return { national: r.determined, local, total: r.determined + local, due: r.due, base: r.base, detail: { minTax: r.minTax, creditsCut: r.creditsCut, entertainmentDisallowed: r.entertainment.disallowed, nextInterim: r.interim } };
   }
   const p = x.individual || {};
@@ -73,8 +74,9 @@ function taxFor(x, profit) {
   const computed = basicIncomeTax(base);
   const credits = p.credits === undefined ? STANDARD_CREDIT_BUSINESS : num(p.credits);
   const national = floor10(Math.max(0, computed - credits));
-  // 개인지방소득세도 과세표준 × 지방세율(국세 세율의 1/10)로 따로 매긴다(지방세법 제92조). 국세 세액공제는 빠지지 않는다.
-  const local = floor10(computed / 10);
+  // 개인지방소득세는 과세표준 × 소득세율의 1/10(지방세법 제92조)인데, 소득세 세액공제·감면은 지방세특례제한법이
+  // 대부분 10%만큼 그대로 빼 줘서 실무 신고값은 결정세액의 10%와 거의 같다. 법인(공제 안 빠짐)과 다르니 섞지 말 것.
+  const local = floor10(national * 0.1);
   return { national, local, total: national + local, due: floor10(national - num(p.prepaid)), base, detail: { computed, creditsUsed: Math.min(credits, computed), standardCreditAssumed: p.credits === undefined } };
 }
 
