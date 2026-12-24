@@ -7,6 +7,7 @@
 // 사용: node scripts/gasyeolsan.mjs '<JSON>'   (예시: node scripts/gasyeolsan.mjs help)
 
 import { corpTax, CORP_TAX_AS_OF } from "./kr-corp-tax-2026.mjs";
+import { corporateTax2026 } from "./kr-incorporation-2026.mjs";
 import { basicIncomeTax, PERSONAL_DEDUCTION_PER_PERSON } from "./kr-payroll-2026.mjs";
 
 export const GASYEOLSAN_AS_OF = "2026-12-24";
@@ -62,7 +63,9 @@ function taxFor(x, profit) {
       prepaid: num(c.prepaid),
       smallRealEstate: !!c.smallRealEstate,
     });
-    return { national: r.determined, local: r.local, total: r.determined + r.local, due: r.due, base: r.base, detail: { minTax: r.minTax, creditsCut: r.creditsCut, entertainmentDisallowed: r.entertainment.disallowed, nextInterim: r.interim } };
+    // 법인지방소득세는 국세와 따로 매기는 독립세: 과세표준 × 지방세율(국세 세율의 1/10). 국세 세액공제는 빠지지 않는다(지방세법 제103조의19·20).
+    const local = floor10(corporateTax2026(r.base, !!c.smallRealEstate) / 10);
+    return { national: r.determined, local, total: r.determined + local, due: r.due, base: r.base, detail: { minTax: r.minTax, creditsCut: r.creditsCut, entertainmentDisallowed: r.entertainment.disallowed, nextInterim: r.interim } };
   }
   const p = x.individual || {};
   const people = Math.max(1, num(p.people) || 1);
@@ -70,7 +73,8 @@ function taxFor(x, profit) {
   const computed = basicIncomeTax(base);
   const credits = p.credits === undefined ? STANDARD_CREDIT_BUSINESS : num(p.credits);
   const national = floor10(Math.max(0, computed - credits));
-  const local = floor10(national * 0.1);
+  // 개인지방소득세도 과세표준 × 지방세율(국세 세율의 1/10)로 따로 매긴다(지방세법 제92조). 국세 세액공제는 빠지지 않는다.
+  const local = floor10(computed / 10);
   return { national, local, total: national + local, due: floor10(national - num(p.prepaid)), base, detail: { computed, creditsUsed: Math.min(credits, computed), standardCreditAssumed: p.credits === undefined } };
 }
 
@@ -97,7 +101,7 @@ export function gasyeolsan(x) {
   });
   const warnings = [];
   if (months < 3) warnings.push("누계가 3개월 미만이라 1년 치로 늘린 숫자가 많이 흔들려요. 남은 달 예상(remaining)을 직접 넣는 게 나아요.");
-  if (x.entity === "corp" && base.detail.creditsCut > 0) warnings.push(`최저한세 때문에 세액공제·감면 ${base.detail.creditsCut.toLocaleString("ko-KR")}원이 이번에 못 쓰여요. 이월 가능한지 확인해요.`);
+  if (x.entity === "corp" && base.detail.creditsCut > 0) warnings.push(`최저한세 때문에 세액공제·감면 ${base.detail.creditsCut.toLocaleString("ko-KR")}원이 이번에 못 쓰여요. 최저한세로 못 쓴 세액공제는 10년 동안 이월돼요(조세특례제한법 제144조). 감면은 이월되지 않으니 어느 쪽인지 확인해요.`);
   if (profit < 0) warnings.push("결손이에요. 이월결손금으로 다음 해 이후 공제할 수 있는지(법인 15년, 개인 15년) 기록해 둬요.");
   if (levers.some((l) => l.cashAfterTax < 0)) warnings.push("절세 시험 항목은 세금이 줄어도 현금은 그보다 더 나가요(cashAfterTax). 원래 필요한 지출만 앞당겨요.");
   return {

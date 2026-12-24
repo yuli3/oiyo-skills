@@ -12,6 +12,7 @@ const DAY = 86_400_000;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const utc = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const nextBiz = (t) => krTaxDeadlineUTC(new Date(t)).getTime(); // 주말·공휴일이면 다음 영업일(은행 입출금 기준)
 const roll = (y, m, d) => {
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
   return krTaxDeadlineUTC(new Date(Date.UTC(y, m - 1, Math.min(d, last)))).getTime();
@@ -64,10 +65,14 @@ function events(x, t0, t1) {
       }
     }
   }
-  for (const o of x.oneOff || []) out.push({ t: utc(o.date), label: o.label, amount: num(o.amount), kind: "한 번" });
+  for (const o of x.oneOff || []) {
+    const t = nextBiz(utc(o.date));
+    out.push({ t, label: o.label + (t !== utc(o.date) ? ` (${o.date} 휴일 → 다음 영업일)` : ""), amount: num(o.amount), kind: "한 번" });
+  }
   for (const r of x.receivables || []) {
     const rate = r.collectRate === undefined ? 1 : Math.max(0, Math.min(1, num(r.collectRate)));
-    out.push({ t: utc(r.due), label: `${r.label} 회수(${Math.round(rate * 100)}%)`, amount: Math.round(num(r.amount) * rate), kind: "받을 돈" });
+    const t = nextBiz(utc(r.due));
+    out.push({ t, label: `${r.label} 회수(${Math.round(rate * 100)}%)` + (t !== utc(r.due) ? ` (${r.due} 휴일 → 다음 영업일)` : ""), amount: Math.round(num(r.amount) * rate), kind: "받을 돈" });
   }
   const st = x.statutory || {};
   for (const s of STATUTORY) {

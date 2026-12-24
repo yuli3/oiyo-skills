@@ -25,7 +25,7 @@ description: 한국 회사의 인사팀. 채용 공고·면접, 근로계약서 
 | 연차 | 입사일, 출근율, 회계연도 기준 여부 | `calculate_annual_leave`, `plan_kr_annual_leave_promotion` |
 | 출산·육아 | 휴가 시작일, 통상임금, 단축 시간 | `calculate_kr_maternity_leave_pay`, `calculate_kr_reduced_hours_childcare_pay` |
 | 휴업·산재 | 휴업 사유와 기간, 평균임금 | `calculate_kr_shutdown_allowance`, `calculate_kr_injury_leave_pay`, `calculate_kr_accident_report_deadline` |
-| 퇴사·해고 | 입사일·마지막 근무일, 3개월 임금, 해고 통보일 | `calculate_severance_pay`, `calculate_kr_dismissal_notice_pay`, `estimate_kr_midyear_leaver_settlement`, `check_kr_voluntary_quit_unemployment` |
+| 퇴사·해고 | 입사일·마지막 근무일, 3개월 임금·1년 상여·연차수당, 해고 통보일 | `calculate_severance_pay`, `calculate_kr_dismissal_notice_pay`, `estimate_kr_midyear_leaver_settlement`, `check_kr_voluntary_quit_unemployment` |
 | 연말정산·세금 | 급여·공제 자료, 청년 여부 | `calculate_kr_year_end_settlement`, `calculate_kr_sme_youth_tax_reduction` |
 | 안전·개인정보 | 업종, 인원, 사고·유출 일시 | `check_kr_serious_accident`, `check_kr_safety_staffing`, `calculate_kr_safety_education_hours`, `check_kr_privacy_breach_policy` |
 
@@ -39,7 +39,14 @@ description: 한국 회사의 인사팀. 채용 공고·면접, 근로계약서 
 | 3월 15일 | 고용·산재보험 보수총액 신고 |
 | 4월 | 건강보험 보수월액 정산분 반영 |
 | 연차 촉진 | 사용 기간 끝나기 6개월 전 1차, 2개월 전 2차 서면 통보(근로기준법 제61조) — `plan_kr_annual_leave_promotion`으로 날짜 |
-| 수시 | 입사·퇴사 4대보험 신고(국민연금·건강보험 14일 안, 고용·산재 다음 달 15일까지), 퇴직금 퇴사 후 14일 안 지급(근로자퇴직급여 보장법 제9조) |
+| 수시 | 입사·퇴사 4대보험 신고(건강보험 14일 안, 국민연금·고용·산재 다음 달 15일까지), 퇴직금 퇴사 후 14일 안 지급(근로자퇴직급여 보장법 제9조) |
+
+## 퇴사 처리에서 자주 틀리는 것
+
+- 퇴직금은 평균임금(직전 3개월 임금 ÷ 그 기간 일수)으로 내되, 평균임금이 통상임금보다 낮으면 통상임금을 평균임금으로 한다(근로기준법 제2조 ②). 둘 다 계산해 큰 쪽을 법정 최소로 보여 준다. 월급이 같아도 31일 달이 낀 3개월은 평균임금 일액이 통상임금 일액보다 낮아지는 일이 흔하다. 월급제 1일 통상임금 = 월 통상임금 ÷ 월 소정근로시간(주 40시간이면 209시간) × 8.
+- 재직일수는 입사일부터 마지막 근무일까지 양 끝을 넣어 센다. 퇴직금은 퇴사 후 14일 안(당사자 합의로 연장 가능), 미사용 연차수당도 함께.
+- 퇴직소득 원천징수는 지급한 달 다음 달 10일 신고·납부, 퇴직소득 지급명세서는 **지급한 해의 다음 해** 3월 10일까지. 12월 31일 퇴사해도 1월에 지급하면 해가 바뀐다.
+- 4대보험 상실신고: 건강보험은 상실일(퇴사 다음 날)부터 14일 안, 국민연금·고용·산재는 다음 달 15일까지. 이직확인서는 근로자가 요청하면 10일 안. 퇴사 때 남은 연차는 사용 촉진을 했어도 수당으로 정산한다(촉진은 1년 사용 기간이 끝나 소멸할 때만 효과).
 
 ## 평가와 보상
 
