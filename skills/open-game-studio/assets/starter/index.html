@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Keeper</title>
+<style>
+  html, body { margin: 0; height: 100dvh; overflow: hidden; background: #14202b; touch-action: none; overscroll-behavior: none; }
+  canvas { display: block; }
+  #tune { position: fixed; right: 8px; bottom: 8px; max-width: 320px; padding: 10px; background: rgba(0,0,0,.75); color: #eee; font: 13px system-ui, sans-serif; border-radius: 8px; }
+  #tune label { display: flex; gap: 6px; align-items: center; justify-content: space-between; margin: 4px 0; }
+  #tune input { width: 120px; }
+  #tune button { min-height: 44px; width: 100%; margin-top: 6px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lantern Keeper game" role="img"></canvas>
+<script src="config.js"></script>
+<script src="sfx.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

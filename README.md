@@ -63,6 +63,7 @@
 | 스킬 | 누가 | 하는 일 |
 | --- | --- | --- |
 | [`oiyo-motion-studio`](skills/oiyo-motion-studio/SKILL.md) | 마케터·1인 사업자·개발자 | 영상 편집기 없이 HTML 한 장으로 세로 광고·숏폼·로고 모션 만들기. 화면 = 시간의 함수(frame = f(t))라서 같은 파일이 웹 데모·썸네일·mp4가 돼요. 뼈대 생성(`new-motion.mjs`), mp4·정지 화면 렌더(`render.cjs`), 작품 17편의 기법 수치 카탈로그. 예시: https://show.oiyo.net/motion/ |
+| [`open-game-studio`](skills/open-game-studio/SKILL.md) | 게임 만드는 사람·1인 개발자 | 브라우저 게임 스튜디오. 질문 한 번 → 한 장짜리 브리프(장르 시트 68개) → 직접 빌드(훅 계약을 지킨 스타터) → 자동 점검(`check.mjs`: 오류·입력 반응·375px 폰·이모지·소리 감사) → 인디 수준 기준과 눈 가린 비평 → "아직 사람이 안 해 봄"까지 적는 넘김 카드, 그 뒤 바꾸기·키우기. Claude Code Game Studios 등 공개 스킬 셋에서 골라 합침(MIT, `SOURCES.md`) |
 | [`oiyo-financial-planning-guide`](skills/oiyo-financial-planning-guide/SKILL.md) | 🌐 12곳 (KR·US·UK·JP·CN·FR·ES·TW·DE·AU·SG·CA, 각국 언어) | 재무설계 길잡이: 401(k)·IRA·Roth, Social Security 수령 나이, PMI, UK 연금 세액공제·LISA·학자금, 新NISA·iDeCo·住宅ローン控除, 个人养老金·公积金组合贷, PER, plan de pensiones, CPF 환급, 캐나다 스트레스 테스트, 국민연금 예상액·조기·연기, 퇴사 원스톱, ふるさと納税 상한, Marriage Allowance, 勞退自提 6%, Riester·Rürup, 호주 super 한도·Division 293. 상품 추천 없음, 일반 정보 |
 | [`oiyo-world-local-rules-guide`](skills/oiyo-world-local-rules-guide/SKILL.md) | 🌐 10곳 (독일·중국·대만·프랑스·스페인·영국·미국·캐나다·호주·싱가포르) | 현지 계산 35종(2026-12-02 기준): 독일 Steuerkalender·Grunderwerbsteuer·Minijob·AfA, 중국 연말 보너스·연간 정산, 대만 2대 건보 보충보험료·房地合一, 프랑스 frais de notaire·ARE, 스페인 paro·plusvalía, 영국 MTD, 미국 sales tax nexus, 캐나다 RRSP·TFSA·FHSA·CPP·EI, 호주 HELP·transfer duty·redundancy, 싱가포르 BSD·ABSD·TDSR. 원문 미확인 항목은 계산하지 않음 |
 | [`oiyo-world-immigration-points-guide`](skills/oiyo-world-immigration-points-guide/SKILL.md) | 🌐 4곳 (캐나다·호주·일본·영국) | 이민·체류 점수(2026-12-02 기준): 캐나다 Express Entry CRS(2026-11-03 개편 점수), 호주 기술이민 189 점수, 일본 고도전문직 70점, 영국 Skilled Worker 연봉 기준. 확인하지 못한 항목은 계산하지 않고 알려요. |
@@ -132,7 +133,7 @@
 | `open-oiyo-money` | 재무설계·집 살 때 | 3 | `/mcp/lite` | `oiyo-financial-planning-guide` `oiyo-world-abroad-money-guide` `oiyo-world-home-purchase-guide` |
 | `open-oiyo-abroad` | 해외 살이·이민 | 5 | `/mcp/lite` | `oiyo-korea-expat-guide` `oiyo-world-abroad-money-guide` `oiyo-world-immigration-points-guide` `oiyo-world-tax-residency-guide` `oiyo-world-withholding-guide` |
 | `open-oiyo-business` | 경영·사업자 | 12 | `/mcp/lite` | `kr-tax-advisor` `oiyo-ai-company-builder` `oiyo-business-strategist` `oiyo-kr-law-guide` `oiyo-small-business-vat-guide` `oiyo-tax-records-guide` `oiyo-world-company-calendar` `oiyo-world-corporate-tax-guide` `oiyo-world-einvoice-guide` `oiyo-world-employer-cost-guide` `oiyo-world-late-payment-guide` `oiyo-world-withholding-guide` |
-| `open-oiyo-make` | 만들기 도구 | 2 | 없음 | `oiyo-motion-studio` `oiyo-second-brain-setup` |
+| `open-oiyo-make` | 만들기 도구 | 3 | 없음 | `oiyo-motion-studio` `oiyo-second-brain-setup` `open-game-studio` |
 <!-- bundles:end -->
 
 묶음은 `scripts/bundles.json`(스킬마다 분야·나라)에서 `node scripts/build-bundles.mjs`로 만들어요. 각 묶음의 `skills/`는 `skills/` 원본을 가리키는 링크라서 스킬 원본은 하나예요. 새 스킬을 더하면 `bundles.json`에 한 줄 넣고 다시 돌려요(CI가 빠진 스킬을 잡아요). 묶음 이름은 바꾸지 않아요(설치한 사람이 끊겨요).

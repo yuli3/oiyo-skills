@@ -24,6 +24,7 @@ const LIMIT = 500 * 1024;
 // Skills that can't work without running code on the user's machine stay out of this edition.
 const EXCLUDED = {
   "oiyo-motion-studio": "renders video with Playwright and ffmpeg",
+  "open-game-studio": "builds and checks games with Playwright and local scripts",
   "oiyo-second-brain-setup": "writes a folder kit with a local script",
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
 };
