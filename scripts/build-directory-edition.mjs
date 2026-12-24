@@ -27,6 +27,11 @@ const EXCLUDED = {
   "open-game-studio": "builds and checks games with Playwright and local scripts",
   "oiyo-second-brain-setup": "writes a folder kit with a local script",
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
+  "open-accounting-team": "team skill; full edition first (gasyeolsan script)",
+  "open-finance-team": "team skill; full edition first (cash-forecast script)",
+  "open-sales-team": "team skill; full edition first (pipeline script)",
+  "open-hr-team": "team skill; full edition first",
+  "open-management-team": "team skill; full edition first",
 };
 
 // Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.

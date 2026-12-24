@@ -6,7 +6,7 @@
     "life-law": { "title": "집·소비자·상속·소송", "en": "Home, consumer, inheritance & claims", "description": "Rental deposits, cooling-off and refunds, inheritance deadlines, limitation periods, court fees and debt relief." },
     "money": { "title": "재무설계·집 살 때", "en": "Personal finance & buying a home", "description": "Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home." },
     "abroad": { "title": "해외 살이·이민", "en": "Living abroad & immigration", "description": "Tax residency, money rules when moving countries, immigration points and a guide for foreigners in Korea." },
-    "business": { "title": "경영·사업자", "en": "Running a business", "description": "Strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops." },
+    "business": { "title": "경영·사업자", "en": "Running a business", "description": "Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops." },
     "make": { "title": "만들기 도구", "en": "Making things", "description": "Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, and a second-brain kit for Obsidian, Notion or Google Sheets." }
   },
   "countries": {
@@ -45,7 +45,12 @@
     "oiyo-kr-tax-research": { "domains": ["tax"], "countries": ["kr"] },
     "oiyo-labor-practice-guide": { "domains": ["labor"], "countries": ["jp", "uk"] },
     "oiyo-motion-studio": { "domains": ["make"], "countries": [] },
+    "open-accounting-team": { "domains": ["tax", "business"], "countries": ["kr"] },
+    "open-finance-team": { "domains": ["business", "money"], "countries": ["kr"] },
     "open-game-studio": { "domains": ["make"], "countries": [] },
+    "open-hr-team": { "domains": ["labor", "business"], "countries": ["kr"] },
+    "open-management-team": { "domains": ["business"], "countries": ["kr"] },
+    "open-sales-team": { "domains": ["business"], "countries": ["kr"] },
     "oiyo-second-brain-setup": { "domains": ["make"], "countries": [] },
     "oiyo-sg-guide": { "domains": ["tax", "labor"], "countries": ["sg"] },
     "oiyo-small-business-vat-guide": { "domains": ["tax", "business"], "countries": ["de", "sg"] },
