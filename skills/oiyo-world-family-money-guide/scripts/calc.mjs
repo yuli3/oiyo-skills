@@ -9,7 +9,7 @@ import { MEDICAL3_AS_OF, frFranchises, esCopagoFarmaceutico } from "./world-medi
 import { ENERGY_AS_OF, ukEnergyPriceCap, ontarioRpp, sgElectricityTariff, auDefaultMarketOffer } from "./world-energy-2026.mjs";
 import { VACCINES_AS_OF, ukVaccinationSchedule, auVaccinationSchedule, sgVaccinationSchedule, frVaccinationSchedule } from "./world-vaccines-2026.mjs";
 import { CAR_TAX_AS_OF, ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax } from "./world-car-tax-2026.mjs";
-import { CHILD_SUPPORT_AS_OF, ukChildMaintenance } from "./world-child-support-2026.mjs";
+import { CHILD_SUPPORT_AS_OF, ukChildMaintenance, auChildSupport } from "./world-child-support-2026.mjs";
 import { STUDENT_LOAN2_AS_OF, cnStudentAidLoan, twStudentLoan, caStudentLoan, frStudentLoan, sgTuitionFeeLoan } from "./world-student-loan-2-2026.mjs";
 
 const FN = {
@@ -19,7 +19,7 @@ const FN = {
   energy: { uk: ukEnergyPriceCap, ca: ontarioRpp, sg: sgElectricityTariff, au: auDefaultMarketOffer },
   vaccines: { uk: ukVaccinationSchedule, au: auVaccinationSchedule, sg: sgVaccinationSchedule, fr: frVaccinationSchedule },
   vehicleTax: { uk: ukVehicleTax, de: deKfzSteuer, jp: jpAutomobileTax, sg: sgRoadTax },
-  childSupport: { uk: ukChildMaintenance },
+  childSupport: { uk: ukChildMaintenance, au: auChildSupport },
   legalAid: { jp: jpHouterasu, fr: frAideJuridictionnelle, uk: ukCivilLegalAid, de: dePkhRate, us: usLscEligibility },
 };
 const [json] = process.argv.slice(2);
