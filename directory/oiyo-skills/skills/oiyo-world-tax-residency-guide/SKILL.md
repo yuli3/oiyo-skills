@@ -5,7 +5,7 @@ description: Use for general questions about whether an individual is a tax resi
 
 # World tax residency guide (OIYO)
 
-Helps people see **whether they are likely a tax resident** in six countries. Every verdict and day count comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/en/us-substantial-presence-test-calculator/, /en/uk-statutory-residence-test-calculator/, /es/residencia-fiscal-espana-183-dias/, /zh/taiwan-tax-resident-183-31-days/.
+Helps people see **whether they are likely a tax resident** in six countries. Every verdict and day count comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -35,7 +35,7 @@ The field names here are hints from the web tools; the MCP tool's own input sche
 
 ## Sources
 
-IRS substantial presence test; gov.uk tax on foreign income: residence, HMRC RDR3; AEAT persona física residente en España; 財政部稅務入口網 居住者判定 (所得稅法第7條); 国税庁 タックスアンサー No.2875, No.2012; impots.gouv.fr « Suis-je bien non-résident ? ».
+IRS substantial presence test; GOV UK tax on foreign income: residence, HMRC RDR3; AEAT persona física residente en España; 財政部稅務入口網 居住者判定 (所得稅法第7條); 国税庁 タックスアンサー No.2875, No.2012; DGFiP (impots) « Suis-je bien non-résident ? ».
 
 ## OIYO MCP tools
 
@@ -51,4 +51,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_us_residency` | US substantial presence test: resident if at least 31 days this year and at least 183 weighted days (all days this year + 1/3 of last… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

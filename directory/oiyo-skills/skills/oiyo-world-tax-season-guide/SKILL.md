@@ -7,7 +7,7 @@ description: Use when someone asks about the 2027 filing season for tax year 202
 
 Estimates for the 2027 filing season. Every amount comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives.
 
-Pages: tools.oiyo.net/en/us-tax-refund-estimator-2026/, /ja/kakutei-shinkoku-2027-calculator/, /en/canada-take-home-pay-calculator-2026/, /en/australia-take-home-pay-calculator-2026-27/.
+Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -54,4 +54,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `estimate_us_tax_refund_2026` | US federal refund estimate for tax year 2026 (filed Jan-Apr 2027): W-2 federal withholding minus tax after the 2026 standard deduction… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

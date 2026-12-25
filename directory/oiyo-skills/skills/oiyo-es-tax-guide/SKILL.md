@@ -5,7 +5,7 @@ description: Úsala para preguntas generales de impuestos y contabilidad de aut�
 
 # Guía fiscal y contable España (OIYO)
 
-Ayuda a quien trabaja en España a saber **qué hay que hacer y cuándo**, y **qué resulta de las normas publicadas** con sus cifras. Todos los importes y fechas salen de las herramientas de **Herramientas MCP de OIYO**; nunca calcules de memoria. Fecha de referencia: la que indica la respuesta de cada herramienta. Páginas web: https://tools.oiyo.net/es/calendario-fiscal-autonomos-2026/ y las herramientas relacionadas.
+Ayuda a quien trabaja en España a saber **qué hay que hacer y cuándo**, y **qué resulta de las normas publicadas** con sus cifras. Todos los importes y fechas salen de las herramientas de **Herramientas MCP de OIYO**; nunca calcules de memoria. Fecha de referencia: la que indica la respuesta de cada herramienta. Páginas web: OIYO Tools y las herramientas relacionadas.
 
 ## Límites (siempre)
 
@@ -64,4 +64,4 @@ Este plugin conecta el servidor MCP de cálculo de OIYO, de solo lectura (`oiyo-
 | `get_es_tax_calendar` | Spanish tax dates from the AEAT 2026 taxpayer calendar: quarterly VAT (303), IRPF instalments (130/131) and withholdings (111/115) on 20… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-Si ninguna encaja, llama a `find_oiyo_tools` con la pregunta del usuario. Si sigue sin haber herramienta o el servidor no responde, no calcules de memoria; da la página de tools.oiyo.net que corresponda.
+Si ninguna encaja, llama a `find_oiyo_tools` con la pregunta del usuario. Si sigue sin haber herramienta o el servidor no responde, no calcules de memoria; da la página de OIYO Tools que corresponda.

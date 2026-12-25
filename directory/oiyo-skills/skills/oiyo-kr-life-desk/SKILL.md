@@ -1,6 +1,6 @@
 ---
 name: oiyo-kr-life-desk
-description: Use when someone in Korea asks what to do for their job (유튜버·크리에이터, 배달 라이더·플랫폼 노동자, 카페·음식점 사장, 온라인 쇼핑몰, 프리랜서 개발자, 학원·과외 강사, 집주인) or a life event (결혼, 출산, 이사·전월세, 집 사기, 교통사고, 이직·퇴사, 은퇴, 가족 사망, 해고, 임금체불, 직장 내 괴롭힘, 빌려준 돈, 전세보증금 못 받음, 세금 고지서, 영업정지 처분, 보험금 거절, 이혼, 창업, 폐업, 산재, 온라인 구매 환불, 보이스피싱·사기, 상가 임대차·권리금), or is about to visit a tax, labor, accounting, court-filing, administrative, real-estate or financial-planning professional and wants to prepare. Lists the steps with legal deadlines, the tools.oiyo.net calculators to try first, papers to bring and free official help; drafts a 내용증명 skeleton or a one-page consultation memo from the user's facts; runs a simple household money checkup (rules of thumb, no tax).
+description: Use when someone in Korea asks what to do for their job (유튜버·크리에이터, 배달 라이더·플랫폼 노동자, 카페·음식점 사장, 온라인 쇼핑몰, 프리랜서 개발자, 학원·과외 강사, 집주인) or a life event (결혼, 출산, 이사·전월세, 집 사기, 교통사고, 이직·퇴사, 은퇴, 가족 사망, 해고, 임금체불, 직장 내 괴롭힘, 빌려준 돈, 전세보증금 못 받음, 세금 고지서, 영업정지 처분, 보험금 거절, 이혼, 창업, 폐업, 산재, 온라인 구매 환불, 보이스피싱·사기, 상가 임대차·권리금), or is about to visit a tax, labor, accounting, court-filing, administrative, real-estate or financial-planning professional and wants to prepare. Lists the steps with legal deadlines, the OIYO Tools calculators to try first, papers to bring and free official help; drafts a 내용증명 skeleton or a one-page consultation memo from the user's facts; runs a simple household money checkup (rules of thumb, no tax).
 ---
 
 # 직업별 창구·인생 사건 내비 (OIYO)
@@ -10,7 +10,7 @@ description: Use when someone in Korea asks what to do for their job (유튜버�
 ## 지킬 것
 
 - 일반 정보만 줘요. 신고 대리, 세무·법률 자문, 소송 대리는 하지 않아요. 세무사·노무사·변호사 같은 자격사 이름을 쓰지 않고 "생활 길잡이"라고 소개해요.
-- 금액은 계산하지 않아요. 결과의 `tools` 링크(tools.oiyo.net)나 해당 계산 스킬로 넘겨요.
+- 금액은 계산하지 않아요. 결과의 `tools` 링크(OIYO Tools)나 해당 계산 스킬로 넘겨요.
 - 마지막 줄에 "일반 정보이며 개별 사안은 무료 공식 창구에 확인하세요"를 붙여요.
 
 ## 진행
@@ -42,7 +42,7 @@ description: Use when someone in Korea asks what to do for their job (유튜버�
 
 ## 출처
 
-tools.oiyo.net/ko/job-desk/ · /ko/life-event-navigator/ (같은 데이터). 부가가치세법 제8·48·49조, 소득세법 제70·78·128조, 주민등록법 제16조, 가족관계등록법 제44·84·85조, 민법 제1019조, 상속세 및 증여세법 제67조, 근로자퇴직급여 보장법 제9조, 근로기준법 제26~28·36·37·76조의3, 민법 제162·174조, 주택임대차보호법 제3조의3·3조의7·6조, 국세기본법 제45조의2·61·66·68·81조의15, 행정심판법 제27조, 행정소송법 제20조, 상법 제662조, 민법 제836조의2·839조의2, 가족관계등록법 제75조, 부가가치세법 제5·8·49·67조, 산업재해보상보험법 제41·112조, 근로기준법 제17·23조, 전자상거래법 제17·18조, 방문판매법 제8조, 전기통신금융사기 피해금 환급법 제3조, 민법 제766조, 상가건물 임대차보호법 제3·5·10·10조의4·11조. /ko/before-expert-visit/ · /ko/demand-letter-builder/ · /ko/household-money-checkup/ · /ko/consult-memo-builder/.
+OIYO Tools (같은 데이터). 부가가치세법 제8·48·49조, 소득세법 제70·78·128조, 주민등록법 제16조, 가족관계등록법 제44·84·85조, 민법 제1019조, 상속세 및 증여세법 제67조, 근로자퇴직급여 보장법 제9조, 근로기준법 제26~28·36·37·76조의3, 민법 제162·174조, 주택임대차보호법 제3조의3·3조의7·6조, 국세기본법 제45조의2·61·66·68·81조의15, 행정심판법 제27조, 행정소송법 제20조, 상법 제662조, 민법 제836조의2·839조의2, 가족관계등록법 제75조, 부가가치세법 제5·8·49·67조, 산업재해보상보험법 제41·112조, 근로기준법 제17·23조, 전자상거래법 제17·18조, 방문판매법 제8조, 전기통신금융사기 피해금 환급법 제3조, 민법 제766조, 상가건물 임대차보호법 제3·5·10·10조의4·11조. /ko/before-expert-visit/ · /ko/demand-letter-builder/ · /ko/household-money-checkup/ · /ko/consult-memo-builder/.
 
 ## OIYO MCP 도구
 
@@ -60,4 +60,4 @@ tools.oiyo.net/ko/job-desk/ · /ko/life-event-navigator/ (같은 데이터). 부
 | `prepare_kr_expert_visit` | Before a Korean resident visits a 세무사, 노무사, 회계사, 법무사, 행정사, 공인중개사 or financial planner: from the question, returns which profession… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 tools.oiyo.net의 해당 페이지를 안내해요.
+맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 OIYO Tools의 해당 페이지를 안내해요.

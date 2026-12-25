@@ -5,7 +5,7 @@ description: Use for general questions about renting a home in Japan, England, C
 
 # World tenancy guide (OIYO)
 
-Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in eight places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/ja/japan-rental-deposit-notice-checker/, /en/england-tenancy-deposit-notice-checker/, /en/california-new-york-security-deposit-notice/, /fr/depot-de-garantie-preavis-irl/, /es/fianza-alquiler-preaviso-actualizacion/, /zh/china-rental-contract-deposit-check/, /zh/taiwan-rental-deposit-termination/.
+Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in eight places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -38,7 +38,7 @@ Dates are `YYYY-MM-DD`.
 
 ## Sources
 
-e-Gov 民法 622条の2・617条, 借地借家法 26〜28条・32条・38条; legislation.gov.uk Tenant Fees Act 2019, Housing Act 2004 s.213–214, Renters' Rights Act 2025, gov.uk deposit protection; CA Civil Code §1946, §1950.5, §1947.12 and the CA Attorney General rent cap notice; NY GOL §7-108, RPL §226-c, NYC Rent Guidelines Board; Loi n° 89-462 (art. 15, 17-1, 22, 25-6, 25-8), service-public.gouv.fr, INSEE IRL; BOE Ley de Arrendamientos Urbanos, INE IRAV; 住房租赁条例, 民法典; 租賃住宅市場發展及管理條例 (law.moj.gov.tw).
+e-Gov 民法 622条の2・617条, 借地借家法 26〜28条・32条・38条; UK legislation Tenant Fees Act 2019, Housing Act 2004 s.213–214, Renters' Rights Act 2025, GOV UK deposit protection; CA Civil Code §1946, §1950.5, §1947.12 and the CA Attorney General rent cap notice; NY GOL §7-108, RPL §226-c, NYC Rent Guidelines Board; Loi n° 89-462 (art. 15, 17-1, 22, 25-6, 25-8), Service-Public, INSEE IRL; BOE Ley de Arrendamientos Urbanos, INE IRAV; 住房租赁条例, 民法典; 租賃住宅市場發展及管理條例.
 
 ## OIYO MCP tools
 
@@ -55,4 +55,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_us_security_deposit_notice` | California and New York residential lease check: security deposit cap of 1 month's rent (CA Civ. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

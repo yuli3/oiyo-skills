@@ -5,7 +5,7 @@ description: Use when someone asks how much tax they pay when buying a home in E
 
 # Taxes when you buy a home (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/en/uk-stamp-duty-calculator-2026/ (UK) and tools.oiyo.net/{ja,fr,es,zh}/acquisition-tax-calculator/.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools (UK) and OIYO Tools{ja,fr,es,zh}/acquisition-tax-calculator/.
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-GOV.UK SDLT residential rates and higher rates; NTA No.7191, No.7108; 地方税法 第73条の15; impots.gouv.fr frais d'achat (17/07/2026); RDLeg 1/1993 and regional rules; 财政部公告2024年第16号. Facts: home-purchase-facts-2026-11-22.md.
+GOV UK SDLT residential rates and higher rates; NTA No.7191, No.7108; 地方税法 第73条の15; DGFiP (impots) frais d'achat (17/07/2026); RDLeg 1/1993 and regional rules; 财政部公告2024年第16号. Facts: home-purchase-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -34,7 +34,7 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_es_home_purchase_tax` | Taxes when you buy a home: Spain ITP for used homes or IVA + AJD for new homes by comunidad. |
 | `calculate_fr_home_purchase_tax` | Taxes when you buy a home: France droits de mutation (taxe départementale, communale, frais d'assiette) and contribution de sécurité… |
 | `calculate_jp_home_purchase_tax` | Taxes when you buy a home: Japan 不動産取得税, 登録免許税 and the reduced contract 印紙税 (固定資産税評価額 basis). |
-| `calculate_uk_home_purchase_tax` | Taxes when you buy a home: England and Northern Ireland Stamp Duty Land Tax (GOV.UK bands, first-time buyer relief, 5% higher rates, 2%… |
+| `calculate_uk_home_purchase_tax` | Taxes when you buy a home: England and Northern Ireland Stamp Duty Land Tax (GOV UK bands, first-time buyer relief, 5% higher rates, 2%… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

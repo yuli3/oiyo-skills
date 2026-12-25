@@ -5,7 +5,7 @@ description: Use when a company owner, bookkeeper or adviser asks how much natio
 
 # Corporate tax 2026 (OIYO)
 
-Gives national corporate income tax on a taxable profit the user supplies. Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/corporate-tax-calculator-2026/.
+Gives national corporate income tax on a taxable profit the user supplies. Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Gives national corporate income tax on a taxable profit the user supplies. Every
 
 ## Sources
 
-NTA タックスアンサー No.5759; 財務省 法人課税資料; GOV.UK Corporation Tax rates and allowances, HMRC CTM03925; IRS Publication 542 (Rev. 01/2024); service-public F23575; AEAT tipos de gravamen IS; § 23 KStG, § 11 GewStG. Facts: corporate-tax-facts-2026-11-22.md.
+NTA タックスアンサー No.5759; 財務省 法人課税資料; GOV UK Corporation Tax rates and allowances, HMRC CTM03925; IRS Publication 542 (Rev. 01/2024); service-public F23575; AEAT tipos de gravamen IS; § 23 KStG, § 11 GewStG. Facts: corporate-tax-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -38,4 +38,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_us_corporate_tax` | National corporate income tax on a taxable profit in the US (federal 21%, IRS Pub 542), 2026 statutory rates. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

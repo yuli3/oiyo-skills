@@ -5,7 +5,7 @@ description: 日本の個人事業主・フリーランス・小規模事業者�
 
 # 日本の税務・会計ガイド（OIYO）
 
-日本で事業をしている人が「いつまでに何をするか」「制度ではいくらになるか」を知るためのガイドです。計算はすべて下の OIYO MCP ツールで行い、記憶で数字や日付を出しません。基準日は各ツールの回答に出る日付です。ウェブ版: https://tools.oiyo.net/ja/jp-tax-calendar/ ほか。
+日本で事業をしている人が「いつまでに何をするか」「制度ではいくらになるか」を知るためのガイドです。計算はすべて下の OIYO MCP ツールで行い、記憶で数字や日付を出しません。基準日は各ツールの回答に出る日付です。ウェブ版: OIYO Tools ほか。
 
 ## 必ず守る境界（税理士法）
 
@@ -47,9 +47,9 @@ description: 日本の個人事業主・フリーランス・小規模事業者�
 
 ## 出典
 
-- e-Gov 法令検索: 国税通則法 https://laws.e-gov.go.jp/law/337AC0000000066 / 税理士法 https://laws.e-gov.go.jp/law/326AC1000000237 / 耐用年数省令 https://laws.e-gov.go.jp/law/340M50000040015
+- e-Gov 法令検索: 国税通則法 / 税理士法 / 耐用年数省令
 - 国税庁タックスアンサー: No.2020・2040・2070・2072・2024・2026・2100（所得税）、No.6501・6498・6505・6601（消費税）、No.9205（延滞税）
-- 国税庁 税理士法基本通達 https://www.nta.go.jp/law/tsutatsu/kihon/zeirishi/02.htm
+- 国税庁 税理士法基本通達
 
 ## OIYO MCP ツール
 
@@ -66,4 +66,4 @@ description: 日本の個人事業主・フリーランス・小規模事業者�
 | `get_jp_tax_calendar` | Japanese sole proprietor tax deadlines for a year: income tax return and payment for the previous year (3/15, filing from 2/16, NTA… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-合うものがなければ、ユーザーの質問をそのまま `find_oiyo_tools` に入れて探します。それでも見つからないかサーバーにつながらないときは、記憶で計算せず tools.oiyo.net の該当ページを案内します。
+合うものがなければ、ユーザーの質問をそのまま `find_oiyo_tools` に入れて探します。それでも見つからないかサーバーにつながらないときは、記憶で計算せず OIYO Tools の該当ページを案内します。

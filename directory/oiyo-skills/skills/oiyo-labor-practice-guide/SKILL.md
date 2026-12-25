@@ -5,7 +5,7 @@ description: Use when HR staff, a 社会保険労務士 or an employer asks whet
 
 # Overtime caps and holiday accrual (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a cap from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/overtime-cap-holiday-accrual-check/.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a cap from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -21,7 +21,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-MHLW「時間外労働の上限規制 わかりやすい解説」and 業種別上限規制 page; GOV.UK calculate leave entitlement and holiday pay reforms from 1 January 2024. Facts: labor-practice-facts-2026-11-22.md.
+MHLW「時間外労働の上限規制 わかりやすい解説」and 業種別上限規制 page; GOV UK calculate leave entitlement and holiday pay reforms from 1 January 2024. Facts: labor-practice-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -33,4 +33,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_uk_irregular_hours_holiday` | UK irregular-hours and part-year workers: holiday accrues at 12.07% of hours worked in each pay period (leave years from 1 April 2024). |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

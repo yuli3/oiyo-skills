@@ -5,7 +5,7 @@ description: Use for general questions about German income tax 2026 (Einkommenst
 
 # Deutschland-Leitfaden (OIYO)
 
-Hilft bei **Einkommensteuer, Kündigungsfrist, Mindestlohn und E-Rechnung** in Deutschland. Jeder Betrag und jedes Datum kommt aus den Werkzeugen unter **OIYO-MCP-Werkzeuge**; nie aus dem Gedächtnis rechnen. Stichtag: das Datum in der Antwort des jeweiligen Werkzeugs. Seiten: tools.oiyo.net/de/einkommensteuer-rechner-2026/, /de/kuendigungsfrist-rechner/, /de/e-rechnung-pflicht-ab-wann/.
+Hilft bei **Einkommensteuer, Kündigungsfrist, Mindestlohn und E-Rechnung** in Deutschland. Jeder Betrag und jedes Datum kommt aus den Werkzeugen unter **OIYO-MCP-Werkzeuge**; nie aus dem Gedächtnis rechnen. Stichtag: das Datum in der Antwort des jeweiligen Werkzeugs. Seiten: OIYO Tools.
 
 ## Grenzen (immer)
 
@@ -33,7 +33,7 @@ Die Feldnamen sind Hinweise aus den Webrechnern; maßgeblich ist das Eingabesche
 
 ## Quellen
 
-§ 32a EStG, §§ 3, 4, 6 SolZG und § 622 BGB (gesetze-im-internet.de); bundesregierung.de Mindestlohn (21.09.2026); IHK Stuttgart E-Rechnung (15.10.2026).
+§ 32a EStG, §§ 3, 4, 6 SolZG und § 622 BGB; Bundesregierung Mindestlohn (21.09.2026); IHK Stuttgart E-Rechnung (15.10.2026).
 
 ## OIYO-MCP-Werkzeuge
 
@@ -47,4 +47,4 @@ Dieses Plugin verbindet den schreibgeschützten OIYO-Rechen-MCP-Server (`oiyo-ca
 | `check_de_minimum_wage` | Germany Mindestlohn (13.90 EUR per hour from 1 January 2026, 14.60 EUR in 2027) and Minijob limit (603 EUR a month in 2026, 633 EUR in… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-Passt keines, `find_oiyo_tools` mit der Frage der Nutzerin oder des Nutzers aufrufen. Gibt es dann immer noch keins oder ist der Server nicht erreichbar, nicht aus dem Gedächtnis rechnen, sondern die passende Seite auf tools.oiyo.net nennen.
+Passt keines, `find_oiyo_tools` mit der Frage der Nutzerin oder des Nutzers aufrufen. Gibt es dann immer noch keins oder ist der Server nicht erreichbar, nicht aus dem Gedächtnis rechnen, sondern die passende Seite auf OIYO Tools nennen.

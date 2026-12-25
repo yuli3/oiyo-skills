@@ -69,7 +69,7 @@ Quebec, provincial employment law, Victoria's stamp duty, NSW rental bonds, othe
 
 ## Sources
 
-gesetze-im-internet.de; 国家税务总局 announcements; 健保署 and 勞保局 tables; impots.gouv.fr, service-public.gouv.fr, France Travail, CLEISS; SEPE, Agencia Tributaria; gov.uk; canada.ca (CRA, ESDC, Labour Program); ato.gov.au, fairwork.gov.au, Revenue NSW, Queensland Revenue Office, RTA Queensland, Consumer Affairs Victoria; iras.gov.sg, mas.gov.sg. Pages: tools.oiyo.net (each tool has its own page with links to the sources).
+Gesetze im Internet; 国家税务总局 announcements; 健保署 and 勞保局 tables; DGFiP (impots), Service-Public, France Travail, CLEISS; SEPE, Agencia Tributaria; GOV UK; Government of Canada (CRA, ESDC, Labour Program); ATO, Fair Work, Revenue NSW, Queensland Revenue Office, RTA Queensland, Consumer Affairs Victoria; IRAS, MAS. Pages: OIYO Tools (each tool has its own page with links to the sources).
 
 ## OIYO MCP tools
 
@@ -113,4 +113,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_de_tax_calendar` | Germany tax calendar 2026: next due dates for Umsatzsteuer-Voranmeldung, Lohnsteuer-Anmeldung, income and trade tax prepayments and the… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

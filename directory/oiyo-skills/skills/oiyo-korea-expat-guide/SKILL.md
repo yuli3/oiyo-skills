@@ -24,7 +24,7 @@ Help foreign residents of South Korea know what to do, by when, and whom to call
 
 ## Web tool
 
-https://tools.oiyo.net/en/korea-foreign-resident-guide/ (easy and expert views, same code). Korean-language details: https://tools.oiyo.net/ko/visa-stay-status-guide/ and the `oiyo-kr-law-guide` skill (labor, administrative and court topics in Korean).
+OIYO Tools (easy and expert views, same code). Korean-language details: OIYO Tools and the `oiyo-kr-law-guide` skill (labor, administrative and court topics in Korean).
 
 ## Deadline rules
 
@@ -50,7 +50,7 @@ If you stay longer than 90 days, register within 90 days of entry. After that, r
 - When you move, report the new address at the community center (주민센터) or immigration office within 15 days.
 - This address report also counts as a move-in report, so add a fixed date (확정일자) to your lease to protect your deposit.
 
-Law: Immigration Act Art. 31, 35, 36, 88-2. Help: Immigration Contact Center, call 1345 (many languages) · hikorea.go.kr.
+Law: Immigration Act Art. 31, 35, 36, 88-2. Help: Immigration Contact Center, call 1345 (many languages).
 
 ### Extend your stay or change your visa status (`extend`)
 
@@ -60,7 +60,7 @@ Apply before your period of stay ends. Extensions usually open 4 months before e
 - Apply online on HiKorea or book a visit, with documents showing why you need to stay (school, job, marriage).
 - Working without permission for your status can lead to fines or removal, so ask before taking a new job.
 
-Law: Immigration Act Art. 18, 20, 24, 25. Help: Immigration Contact Center, call 1345 (many languages) · hikorea.go.kr.
+Law: Immigration Act Art. 18, 20, 24, 25. Help: Immigration Contact Center, call 1345 (many languages).
 
 ### Unpaid wages, minimum wage and severance pay (`wages`)
 
@@ -70,7 +70,7 @@ Your employer must pay everything within 14 days after you leave. The 2026 minim
 - File a wage complaint (진정) with the Ministry of Employment and Labor online or at a local labor office; interpreters are available.
 - If the company cannot pay, ask about the government wage guarantee (대지급금) through the labor office.
 
-Law: Labor Standards Act Art. 36, 43, 49; Minimum Wage Act Art. 6; Employee Retirement Benefit Security Act Art. 8. Help: Ministry of Employment and Labor, call 1350 (interpreters available) · moel.go.kr; Foreign Workforce Counseling Center, call 1577-0071 (many languages); Korea Legal Aid Corporation, call 132 · free legal advice.
+Law: Labor Standards Act Art. 36, 43, 49; Minimum Wage Act Art. 6; Employee Retirement Benefit Security Act Art. 8. Help: Ministry of Employment and Labor, call 1350 (interpreters available); Foreign Workforce Counseling Center, call 1577-0071 (many languages); Korea Legal Aid Corporation, call 132 · free legal advice.
 
 ### Injured at work (`injury`)
 
@@ -80,7 +80,7 @@ Workplace accidents and work-related illness are covered by industrial accident 
 - Apply to the Korea Workers' Compensation & Welfare Service; the hospital can help with the form.
 - If treatment needs 4 days or more, the insurance pays medical costs and 70% of average wages while you cannot work.
 
-Law: Industrial Accident Compensation Insurance Act Art. 40, 52, 112. Help: Korea Workers' Compensation & Welfare Service, call 1588-0075 · comwel.or.kr; Foreign Workforce Counseling Center, call 1577-0071 (many languages).
+Law: Industrial Accident Compensation Insurance Act Art. 40, 52, 112. Help: Korea Workers' Compensation & Welfare Service, call 1588-0075; Foreign Workforce Counseling Center, call 1577-0071 (many languages).
 
 ### Health insurance (`health`)
 
@@ -90,7 +90,7 @@ If you work for a company with health insurance, you join through work. Otherwis
 - If you are self-covered, premiums start automatically after 6 months; unpaid premiums can affect visa extensions.
 - Students (D-2) and some others have special rules, so ask NHIS if unsure.
 
-Law: National Health Insurance Act Art. 109. Help: National Health Insurance Service, call 1577-1000 (foreign language line available) · nhis.or.kr.
+Law: National Health Insurance Act Art. 109. Help: National Health Insurance Service, call 1577-1000 (foreign language line available).
 
 ### Income tax: year-end settlement and tax refunds (`tax`)
 
@@ -100,7 +100,7 @@ Employers withhold tax monthly and settle it in February. Other income is filed 
 - If you leave Korea, ask your employer to settle tax when you leave, or file yourself.
 - Compare the flat 19% rate with the normal calculation; the flat rate gives no deductions.
 
-Law: Income Tax Act Art. 70, 137; Restriction of Special Taxation Act Art. 18-2. Help: National Tax Service, call 126 (foreign language service) · hometax.go.kr (English menu).
+Law: Income Tax Act Art. 70, 137; Restriction of Special Taxation Act Art. 18-2. Help: National Tax Service, call 126 (foreign language service) (English menu).
 
 ### National Pension refund when you leave (`pension`)
 
@@ -110,7 +110,7 @@ Many foreign workers pay into the National Pension. Whether you can get a lump-s
 - Apply before leaving or from abroad with your passport, residence card and bank details.
 - E-9 and H-2 workers also have departure guarantee insurance (출국만기보험) paid by the employer; ask the insurer.
 
-Law: National Pension Act Art. 77, 126. Help: National Pension Service, call 1355 · nps.or.kr.
+Law: National Pension Act Art. 77, 126. Help: National Pension Service, call 1355.
 
 ## OIYO MCP tools
 
@@ -129,4 +129,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_kr_minimum_wage` | Verified Korean minimum wage by year, effective dates and 8/209-hour examples. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

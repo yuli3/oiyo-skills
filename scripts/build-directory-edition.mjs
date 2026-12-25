@@ -404,7 +404,7 @@ function stripAddresses(text) {
   let s = text;
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1");           // [text](url) → text
   // Our own calculator pages, alone or as a list of paths ("tools.oiyo.net/en/a/, /en/b/"): name the site.
-  s = s.replace(/(https?:\/\/)?tools\.oiyo\.net(\/[\w\-\/]*)?(,\s*(https?:\/\/tools\.oiyo\.net)?\/[a-z]{2}\/[\w\-\/]*)*/g, "OIYO Tools");
+  s = s.replace(/(https?:\/\/)?tools\.oiyo\.net(\/[\w\-\/]*)?(\s*[,·]\s*(https?:\/\/tools\.oiyo\.net)?\/[a-z]{2}\/[\w\-\/]*)*/g, "OIYO Tools");
   s = s.replace(/<https?:\/\/[^>]+>/g, "");
   s = s.replace(URL_RE, "");
   // "(gov.uk)", " · nhis.or.kr" and "ATO (ato.gov.au, myGov)": a host right after the body's own name adds nothing.
@@ -528,7 +528,19 @@ function checkEdition(dir, { noAddresses = false } = {}) {
   if (bad.length) console.log(`${label} not allowed:`, bad);
   if (total > LIMIT || bad.length || flagged.length || addresses.length) failed = true;
 }
-checkEdition(OUT);
+// 2026-12-25 (세운 카드 「Oiyo Skills부터 고치기」): the oiyo-skills listing's refused versions block every plugin
+// from this repository, so this edition follows the same no-address rule: skill text is rewritten in place.
+// plugin.json, README and LICENSE are hand-written without addresses (link fields of plugin.json excepted).
+const stripTree = d => {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) stripTree(p);
+    else if (e.name.endsWith(".md")) fs.writeFileSync(p, stripAddresses(fs.readFileSync(p, "utf8")));
+    else if (e.name.endsWith(".json")) fs.writeFileSync(p, JSON.stringify(stripJson(JSON.parse(fs.readFileSync(p, "utf8"))), null, 2) + "\n");
+  }
+};
+stripTree(path.join(OUT, "skills"));
+checkEdition(OUT, { noAddresses: true });
 for (const dir of editions) checkEdition(dir, { noAddresses: true });
 if (unknownHosts.size) { console.log("Hosts with no name in HOSTS:", [...unknownHosts].join(", ")); failed = true; }
 if (leftovers.length) console.log("Script mentions left:\n  " + leftovers.join("\n  "));

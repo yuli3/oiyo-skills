@@ -5,7 +5,7 @@ description: Use when someone asks how many points they have for Canada Express 
 
 # Immigration points and salary checks (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a score or a threshold from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/en/canada-express-entry-crs-calculator/, /en/australia-skilled-visa-points-calculator/, /en/japan-highly-skilled-professional-points-calculator/, /en/uk-skilled-worker-visa-salary-check/.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a score or a threshold from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -30,7 +30,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-IRCC, Comprehensive Ranking System criteria (table in force 3 November 2026); Australian Department of Home Affairs, subclass 189 points table; Japan e-Gov, 平成26年法務省令第37号 第1条第1項第2号; GOV.UK, Skilled Worker visa: your job and when you can be paid less.
+IRCC, Comprehensive Ranking System criteria (table in force 3 November 2026); Australian Department of Home Affairs, subclass 189 points table; Japan e-Gov, 平成26年法務省令第37号 第1条第1項第2号; GOV UK, Skilled Worker visa: your job and when you can be paid less.
 
 ## OIYO MCP tools
 
@@ -44,4 +44,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_uk_skilled_worker_salary` | UK Skilled Worker visa salary rule: the higher of the fixed minimum and a share of the occupation's going rate, for the standard route… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

@@ -28,4 +28,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_us_tax_calendar` | US federal tax deadlines for a tax year: Form 1040 (April 15 of the next year), Form 4868 extension (October 15), 1040-ES estimated tax… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

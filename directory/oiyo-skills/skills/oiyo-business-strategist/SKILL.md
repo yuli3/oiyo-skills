@@ -5,7 +5,7 @@ description: 기업가·경영팀·회계사·세무사·경리를 위한 경영
 
 # 경영 전략 참모 (OIYO)
 
-대표와 경영팀이 결정을 빨리, 같은 기준으로 내리도록 돕는다. 숫자는 tools.oiyo.net과 같은 코드로만 계산하고, 암산하거나 기억으로 만든 수치를 쓰지 않는다.
+대표와 경영팀이 결정을 빨리, 같은 기준으로 내리도록 돕는다. 숫자는 OIYO Tools과 같은 코드로만 계산하고, 암산하거나 기억으로 만든 수치를 쓰지 않는다.
 
 ## 계산 경로 (위에서부터 쓸 수 있는 것)
 
@@ -35,36 +35,36 @@ description: 기업가·경영팀·회계사·세무사·경리를 위한 경영
 
 1. 한 번에 묻는다: 개인/법인, 부가세 유형(일반·간이·면세), 직원이나 프리랜서에게 돈을 주는지, 원천세 반기납부 승인, 월급날, 이번 달·지난달 입사·퇴사 날짜.
 2. `plan_kr_small_business_month`로만 날짜를 계산한다(휴일이면 다음 영업일, 기준 12월 결산).
-3. 답은 한 장으로: 맨 위에 `summary` 한 줄 → 날짜순 할 일(무엇·언제까지·어디서·근거) → 지난 일(`overdue`)은 먼저 따로 → 다음 달로 넘어가는 기한(`later`) → 기한 없는 매달 할 일(`routine`, 장부 정리는 https://tools.oiyo.net/ko/bookkeeping-data-bridge/).
+3. 답은 한 장으로: 맨 위에 `summary` 한 줄 → 날짜순 할 일(무엇·언제까지·어디서·근거) → 지난 일(`overdue`)은 먼저 따로 → 다음 달로 넘어가는 기한(`later`) → 기한 없는 매달 할 일(`routine`, 장부 정리는 OIYO Tools).
 4. 신고서를 대신 쓰거나 제출하지 않는다. 금액 계산이 필요하면 해당 웹 도구 링크를 붙이고, 판단이 갈리면(근로자성, 가산세 감면) `oiyo-kr-law-guide`나 세무 대리인에게 넘긴다.
 
 ## 웹 도구
 
 | 주제 | 웹 도구 |
 |---|---|
-| 의사결정 트리 | https://tools.oiyo.net/ko/decision-tree-calculator/ |
-| 타임라인·마일스톤(CPM·PERT·간트) | https://tools.oiyo.net/ko/project-timeline-planner/ |
-| 반드시 할 것·하지 말 것, 세무 일정 | https://tools.oiyo.net/ko/business-must-do-checklist/ |
-| SWOT·TOWS·IFE·EFE | https://tools.oiyo.net/ko/swot-analysis/ |
-| BCG 매트릭스 | https://tools.oiyo.net/ko/bcg-matrix/ |
-| 포지셔닝 맵 | https://tools.oiyo.net/ko/positioning-map/ |
-| 단위경제·런웨이·손익분기 | https://tools.oiyo.net/ko/unit-economics-runway-calculator/ |
-| 가중 의사결정표·RICE | https://tools.oiyo.net/ko/priority-decision-matrix/ |
-| 캠페인 수요·공급 | https://tools.oiyo.net/ko/campaign-supply-planner/ |
-| 인플루언서 계약 | https://tools.oiyo.net/ko/influencer-deal-calculator/ |
-| 품질 이슈 회수·공급 복구 | https://tools.oiyo.net/ko/quality-recovery-planner/ |
-| 대체 원료 검토 | https://tools.oiyo.net/ko/alternative-material-review/ |
-| 대형 수주 vs 기존 약속 | https://tools.oiyo.net/ko/big-order-capacity-check/ |
-| 해외 시장 실험 | https://tools.oiyo.net/ko/market-test-calculator/ |
-| 판매장려금·특수관계 점검 | https://tools.oiyo.net/ko/sales-rebate-checker/ |
-| 인수 검토·통합 일정 | https://tools.oiyo.net/ko/acquisition-integration-check/ |
-| 전체 모음·경영 이론 정리 | https://tools.oiyo.net/ko/business-toolkit/ |
+| 의사결정 트리 | OIYO Tools |
+| 타임라인·마일스톤(CPM·PERT·간트) | OIYO Tools |
+| 반드시 할 것·하지 말 것, 세무 일정 | OIYO Tools |
+| SWOT·TOWS·IFE·EFE | OIYO Tools |
+| BCG 매트릭스 | OIYO Tools |
+| 포지셔닝 맵 | OIYO Tools |
+| 단위경제·런웨이·손익분기 | OIYO Tools |
+| 가중 의사결정표·RICE | OIYO Tools |
+| 캠페인 수요·공급 | OIYO Tools |
+| 인플루언서 계약 | OIYO Tools |
+| 품질 이슈 회수·공급 복구 | OIYO Tools |
+| 대체 원료 검토 | OIYO Tools |
+| 대형 수주 vs 기존 약속 | OIYO Tools |
+| 해외 시장 실험 | OIYO Tools |
+| 판매장려금·특수관계 점검 | OIYO Tools |
+| 인수 검토·통합 일정 | OIYO Tools |
+| 전체 모음·경영 이론 정리 | OIYO Tools |
 
-세무 상담(비상장주식·가업상속·법인전환·DCF)은 `kr-tax-advisor` 스킬(https://tools.oiyo.net/ko/tax-advisor-toolkit/)을 쓴다.
+세무 상담(비상장주식·가업상속·법인전환·DCF)은 `kr-tax-advisor` 스킬(OIYO Tools)을 쓴다.
 
 ## 법 문제로 넘길 때
 
-운영 문제가 신고·불복·구제 기한이나 조문 판단으로 이어지면(품질 회수 → 행정 처분, 판매장려금 → 세금, 인력 조정 → 노동, 수입 원료 → 관세, 브랜드·기술 → 특허·상표) `oiyo-kr-law-guide` 스킬이나 MCP `start_kr_law_intake`로 넘겨 기한과 근거 조문을 붙인다. 웹: https://tools.oiyo.net/ko/law-guide/
+운영 문제가 신고·불복·구제 기한이나 조문 판단으로 이어지면(품질 회수 → 행정 처분, 판매장려금 → 세금, 인력 조정 → 노동, 수입 원료 → 관세, 브랜드·기술 → 특허·상표) `oiyo-kr-law-guide` 스킬이나 MCP `start_kr_law_intake`로 넘겨 기한과 근거 조문을 붙인다. 웹: OIYO Tools
 
 ## 지켜야 할 것
 
@@ -101,4 +101,4 @@ description: 기업가·경영팀·회계사·세무사·경리를 위한 경영
 | `schedule_critical_path` | Project schedule by critical path method (CPM) with PERT three-point estimates: earliest/latest start and finish, slack and critical… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 tools.oiyo.net의 해당 페이지를 안내해요.
+맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 OIYO Tools의 해당 페이지를 안내해요.

@@ -5,7 +5,7 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 
 # 한국 세무 자문 보조 (OIYO)
 
-세무사·회계사·기업 재무 담당자가 상담 전에 숫자를 빠르게 잡도록 돕는다. 계산은 tools.oiyo.net과 같은 공식(테스트된 코드)으로만 하고, 직접 암산하거나 기억으로 세율을 쓰지 않는다.
+세무사·회계사·기업 재무 담당자가 상담 전에 숫자를 빠르게 잡도록 돕는다. 계산은 OIYO Tools과 같은 공식(테스트된 코드)으로만 하고, 직접 암산하거나 기억으로 세율을 쓰지 않는다.
 
 ## 계산 경로 (위에서부터 쓸 수 있는 것)
 
@@ -22,10 +22,10 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 
 | 주제 | 필수 입력 | 웹 계산기 |
 |---|---|---|
-| 비상장주식 평가 | 발행주식수, 최근 3년 순손익액, 순자산가액, 부동산 등 비율, 최대주주 여부·할증 제외 여부, 보유 주식 수 | https://tools.oiyo.net/ko/unlisted-share-valuation-calculator/ |
-| 가업상속공제 | 가업 주식 평가액, 사업무관자산 비율, 경영 기간, 기업 규모, 가업 외 재산·순금융재산·채무·배우자 상속액 | https://tools.oiyo.net/ko/family-business-inheritance-calculator/ |
-| 법인전환 | 업종, 사업용 부동산 시가·취득가·보유 기간, 기타 자산, 부채 | https://tools.oiyo.net/ko/incorporation-conversion-calculator/ |
-| DCF | 직전 매출, 성장률, 영업이익률, 세율, 감가상각·CAPEX·운전자본 비율, WACC(또는 CAPM 입력), 영구성장률, 순차입금, 주식수 | https://tools.oiyo.net/ko/dcf-valuation-calculator/ |
+| 비상장주식 평가 | 발행주식수, 최근 3년 순손익액, 순자산가액, 부동산 등 비율, 최대주주 여부·할증 제외 여부, 보유 주식 수 | OIYO Tools |
+| 가업상속공제 | 가업 주식 평가액, 사업무관자산 비율, 경영 기간, 기업 규모, 가업 외 재산·순금융재산·채무·배우자 상속액 | OIYO Tools |
+| 법인전환 | 업종, 사업용 부동산 시가·취득가·보유 기간, 기타 자산, 부채 | OIYO Tools |
+| DCF | 직전 매출, 성장률, 영업이익률, 세율, 감가상각·CAPEX·운전자본 비율, WACC(또는 CAPM 입력), 영구성장률, 순차입금, 주식수 | OIYO Tools |
 
 ## 법인세 어림과 세무조정 한도 (corp-tax, 기준 2026-01-01 이후 개시 사업연도)
 
@@ -90,16 +90,16 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 세무 프로그램(세무사랑, 위하고, 더존 Smart A·iCUBE, Tax Partners 등)을 흉내 내거나 대신하지 않는다. 프로그램에 넣기 전과 넣은 뒤를 잇는다.
 
 1. **넣기 전**: 은행·카드 내역 파일을 분개하고 프로그램 업로드 순서의 CSV로 바꾸는 일은 스크립트가 필요해서 이 디렉터리판에는 없어요. 필요하면 GitHub yuli3/oiyo-skills의 전체판을 안내해요. 여기서는 계정을 확정하는 데 필요한 질문(접대인지 직원 식대인지, 업무용 승용차인지, 3만 원 넘는 계좌이체의 증빙)만 함께 정리해요. 프로그램별 메뉴 이름이나 양식을 기억으로 지어내지 않는다.
-2. **넣은 뒤**: 프로그램에서 마감한 전표는 웹 전표 데이터 분석기(https://tools.oiyo.net/ko/journal-entry-analytics/)나 MCP `analyze_journal_entries`로 중복·주말·결재 한도 아래 금액을 점검한다.
+2. **넣은 뒤**: 프로그램에서 마감한 전표는 웹 전표 데이터 분석기(OIYO Tools)나 MCP `analyze_journal_entries`로 중복·주말·결재 한도 아래 금액을 점검한다.
 3. **시즌 순서**: `get_kr_business_tax_calendar`로 다가오는 원천세·부가세·지급명세서·법인세·종소세 마감(휴일이면 다음 영업일)을 받아 프로그램 작업 순서로 정리한다.
-4. 계정은 낱말만 보고 정하면 틀릴 수 있다. 실제 용도(접대인지 직원 식대인지, 업무용 승용차인지)를 묻고 확정한다. 웹 버전: https://tools.oiyo.net/ko/bookkeeping-data-bridge/
+4. 계정은 낱말만 보고 정하면 틀릴 수 있다. 실제 용도(접대인지 직원 식대인지, 업무용 승용차인지)를 묻고 확정한다. 웹 버전: OIYO Tools
 
 ## 지켜야 할 것
 
 - 결과는 "실무 검토용 추정"이다. 세무대리(세무사법 제2조)나 확정 의견처럼 쓰지 않는다. 신고서 작성·제출을 대신하지 않는다.
 - 요건 충족 여부(가업 경영 기간, 대표이사 재직, 사업무관자산 판정, 소비성서비스업 해당 등)는 판단하지 않고 "확인 필요"로 남긴다.
 - 고객 실명·주민번호·사업자번호는 메모에 쓰지 않는다. 사용자가 넣었다면 지워서 쓴다.
-- 기준일 이후 법이 바뀌었을 수 있으니, 메모 끝에 국가법령정보센터(law.go.kr) 원문 확인을 권한다.
+- 기준일 이후 법이 바뀌었을 수 있으니, 메모 끝에 국가법령정보센터 원문 확인을 권한다.
 
 ## 급여 담당자 월 실무 (withholding-table · join-leave · leaver)
 
@@ -137,4 +137,4 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 | `value_kr_unlisted_shares` | South Korea unlisted share valuation for inheritance/gift tax (상증법 보충적 평가): 3-year weighted (3:2:1) net income value at 10%… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 tools.oiyo.net의 해당 페이지를 안내해요.
+맞는 도구가 없으면 사용자 질문을 그대로 `find_oiyo_tools`에 넣어 찾아요. 그래도 없거나 서버에 닿지 않으면 기억으로 계산하지 말고 OIYO Tools의 해당 페이지를 안내해요.

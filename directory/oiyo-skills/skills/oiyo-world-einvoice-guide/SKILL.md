@@ -5,7 +5,7 @@ description: "Use for general questions about e-invoicing and invoice-system tim
 
 # World e-invoicing timeline guide (OIYO)
 
-Helps businesses see **when e-invoicing or invoice rules apply to them** in three countries. Every date and amount comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/fr/facturation-electronique-calendrier-entreprise/, /ja/japan-invoice-keika-sochi-70/, /es/verifactu-plazo-obligatorio-2027/.
+Helps businesses see **when e-invoicing or invoice rules apply to them** in three countries. Every date and amount comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -32,7 +32,7 @@ The field names here are hints from the web tools; the MCP tool's own input sche
 
 ## Sources
 
-entreprendre.service-public.gouv.fr A18953 (2 sept. 2026), impots.gouv.fr FAQ facturation électronique (01/09/2026); 国税庁 インボイスQ&A 問113-3（令和8年4月追加）, 2割特例のご案内; AEAT folleto VERI*FACTU.
+Service-Public Entreprendre A18953 (2 sept. 2026), DGFiP (impots) FAQ facturation électronique (01/09/2026); 国税庁 インボイスQ&A 問113-3（令和8年4月追加）, 2割特例のご案内; AEAT folleto VERI*FACTU.
 
 ## OIYO MCP tools
 
@@ -45,4 +45,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_fr_einvoicing` | France e-invoicing reform by company size: every business must be able to receive e-invoices from 1 September 2026; issuing and… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

@@ -5,7 +5,7 @@ description: Use when a business or adviser asks what tax to withhold when payin
 
 # Withholding on payments to non-residents (OIYO)
 
-Gives the **domestic** withholding rate and amount for a payment to a non-resident. Every rate comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the `asOf` in each result (`WHT_AS_OF` or `WHT2_AS_OF`). Pages: tools.oiyo.net/en/withholding-tax-non-resident-payments/, /ko/nonresident-withholding-tax-calculator/, /en/uk-non-resident-withholding-tax-calculator/, /zh/china-non-resident-enterprise-withholding-tax/, /en/singapore-non-resident-withholding-tax-calculator/, /en/canada-part-xiii-non-resident-tax-calculator/, /en/australia-non-resident-withholding-tax-calculator/.
+Gives the **domestic** withholding rate and amount for a payment to a non-resident. Every rate comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the `asOf` in each result (`WHT_AS_OF` or `WHT2_AS_OF`). Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -44,4 +44,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_us_withholding` | Domestic withholding tax on a payment to a non-resident from United States (IRS NRA withholding, 30% on FDAP income not effectively… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

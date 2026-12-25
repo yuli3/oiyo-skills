@@ -5,7 +5,7 @@ description: Use for general questions about a company's yearly filing deadlines
 
 # World company annual calendar (OIYO)
 
-Helps company owners and bookkeepers **line up the year's filing deadlines from the year end** in four countries. Every date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/ja/japan-hojin-shinkoku-kigen-calendar/, /en/uk-company-accounts-ct600-deadlines/, /en/us-business-tax-return-due-dates/, /fr/delai-approbation-depot-comptes-annuels/.
+Helps company owners and bookkeepers **line up the year's filing deadlines from the year end** in four countries. Every date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -33,7 +33,7 @@ The field names here are hints from the web tools; the MCP tool's own input sche
 
 ## Sources
 
-国税庁 法人税の申告・あらまし2026・タックスアンサー No.6610; gov.uk accounts and tax returns deadlines, Company Tax Returns, late filing penalties; IRS Form 7004 due date chart PY2026; entreprendre.service-public.gouv.fr, justice.fr dépôt des comptes annuels.
+国税庁 法人税の申告・あらまし2026・タックスアンサー No.6610; GOV UK accounts and tax returns deadlines, Company Tax Returns, late filing penalties; IRS Form 7004 due date chart PY2026; Service-Public Entreprendre, le portail Justice dépôt des comptes annuels.
 
 ## OIYO MCP tools
 
@@ -47,4 +47,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_us_company_calendar` | US federal business return due dates from the tax year end: Form 1120 15th day of the 4th month (June year end: 3rd month) with a 6-month… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

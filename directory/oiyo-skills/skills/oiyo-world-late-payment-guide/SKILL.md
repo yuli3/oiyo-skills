@@ -5,7 +5,7 @@ description: Use when a business, bookkeeper or adviser asks how much statutory 
 
 # Late payment interest between businesses (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/b2b-late-payment-interest-calculator/.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a rate from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-§ 288 BGB, Bundesbank and IHK Stuttgart (Basiszinssatz 1.7.2026); service-public F23211 and A15398; BOE 1-7-2026 (Resolución 30-6-2026); Small Business Commissioner guidance, GOV.UK debt recovery costs, SI 2002/1674. Facts: late-payment-facts-2026-11-22.md.
+§ 288 BGB, Bundesbank and IHK Stuttgart (Basiszinssatz 1.7.2026); service-public F23211 and A15398; BOE 1-7-2026 (Resolución 30-6-2026); Small Business Commissioner guidance, GOV UK debt recovery costs, SI 2002/1674. Facts: late-payment-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -36,4 +36,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_uk_late_payment_b2b` | Statutory interest and fixed compensation on a late invoice between businesses in the UK (Late Payment of Commercial Debts (Interest) Act… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

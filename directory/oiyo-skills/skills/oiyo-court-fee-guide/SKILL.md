@@ -5,7 +5,7 @@ description: Use when someone asks how much the court fee is to file a civil cla
 
 # Court fees (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a fee from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/court-fee-calculator-japan-germany/. For UK money claim fees use the oiyo-world-limitation guide (check_uk_limitation_small_claims).
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a fee from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools. For UK money claim fees use the oiyo-world-limitation guide (check_uk_limitation_small_claims).
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-民事訴訟費用等に関する法律 別表第一 and 裁判所「手数料」/手数料額早見表 (courts.go.jp); § 34 GKG, Anlage 1 (KV 1100, 1210, 1211) and Anlage 2 (gesetze-im-internet.de). Facts: court-fees-facts-2026-11-22.md.
+民事訴訟費用等に関する法律 別表第一 and 裁判所「手数料」/手数料額早見表; § 34 GKG, Anlage 1 (KV 1100, 1210, 1211) and Anlage 2. Facts: court-fees-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -35,4 +35,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_uk_limitation_small_claims` | England and Wales limitation (Limitation Act 1980: contract s.5 and tort s.2 six years, personal injury s.11 three years from accrual or… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

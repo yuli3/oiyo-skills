@@ -5,7 +5,7 @@ description: Use for general questions about inheritance and gift tax allowances
 
 # World inheritance and gift guide (OIYO)
 
-Helps families see **whether inheritance or gift tax may apply and by when to file or pay**, in five places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/ja/japan-inheritance-gift-tax-deadline/, /en/uk-inheritance-tax-threshold-deadline/, /en/us-estate-gift-tax-exclusion-2026/, /fr/droits-succession-abattement-delai/, /zh/taiwan-estate-tax-filing-deadline/.
+Helps families see **whether inheritance or gift tax may apply and by when to file or pay**, in five places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -41,7 +41,7 @@ Dates are `YYYY-MM-DD`.
 
 ## Sources
 
-国税庁タックスアンサー No.4102・4152・4155・4402・4408; gov.uk Inheritance Tax, thresholds publication, Paying Inheritance Tax, Gifts; irs.gov What's new — estate and gift tax, Filing estate and gift tax returns, estate tax FAQ; service-public.gouv.fr F35794, impots.gouv.fr déclaration de succession; 全國法規資料庫 修正遺產及贈與稅法條文 (115-09-11); 民法典 第1127·1128·1130条; Intestate Succession Act 1967 s7; canada.ca filing due dates for someone who died; ATO Inherited property and CGT.
+国税庁タックスアンサー No.4102・4152・4155・4402・4408; GOV UK Inheritance Tax, thresholds publication, Paying Inheritance Tax, Gifts; IRS What's new — estate and gift tax, Filing estate and gift tax returns, estate tax FAQ; Service-Public F35794, DGFiP (impots) déclaration de succession; 全國法規資料庫 修正遺產及贈與稅法條文 (115-09-11); 民法典 第1127·1128·1130条; Intestate Succession Act 1967 s7; Government of Canada filing due dates for someone who died; ATO Inherited property and CGT.
 
 ## OIYO MCP tools
 
@@ -60,4 +60,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_ca_estate_return_deadlines` | Canada CRA due dates after a death: final return April 30 next year (death Jan 1-Oct 31) or 6 months after death (Nov 1-Dec 31); with… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

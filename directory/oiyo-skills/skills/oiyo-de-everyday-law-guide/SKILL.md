@@ -5,7 +5,7 @@ description: Use when someone in Germany asks about everyday legal numbers - the
 
 # Alltagsrecht Deutschland (OIYO)
 
-Every figure and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/de/erbschaftsteuer-rechner-2026/, /de/pfaendungsfreigrenze-rechner-2026/, /de/widerruf-kaution-verjaehrung-rechner/.
+Every figure and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -27,7 +27,7 @@ Every figure and date comes from the OIYO MCP tools listed under **OIYO MCP tool
 
 ## Sources
 
-§§ 195, 199, 355, 356, 357, 551 BGB; § 850c ZPO and Pfändungsfreigrenzenbekanntmachung 2026; §§ 15, 16, 19 ErbStG (gesetze-im-internet.de). Facts: de-life-law-facts-2026-11-22.md.
+§§ 195, 199, 355, 356, 357, 551 BGB; § 850c ZPO and Pfändungsfreigrenzenbekanntmachung 2026; §§ 15, 16, 19 ErbStG. Facts: de-life-law-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -42,4 +42,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_de_withdrawal_deadline` | German 14-day consumer withdrawal (Widerruf) deadline for online and doorstep contracts (§§ 355-357 BGB), with the 12 months + 14 days… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.
