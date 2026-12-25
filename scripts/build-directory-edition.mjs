@@ -102,6 +102,7 @@ const TOOL_MAP = {
   "kr-tax-advisor": /^(value_kr_unlisted_shares|calculate_kr_family_business_deduction|calculate_kr_incorporation_conversion|calculate_dcf_valuation|calculate_kr_corporate_tax|calculate_kr_depreciation|calculate_kr_tax_penalty|build_accounting_schedule|calculate_kr_deferred_tax|plan_kr_audit_materiality_sample|calculate_kr_vat_credits|check_kr_withholding_statement|calculate_kr_student_loan_repayment|compare_kr_bookkeeping_vs_estimate|check_kr_exempt_business_report|compare_kr_private_pension_tax|calculate_kr_simplified_withholding_tax|calculate_kr_join_leave_month_insurance|estimate_kr_midyear_leaver_settlement|analyze_journal_entries|get_kr_business_tax_calendar|check_kr_business_day|draft_kr_consult_memo)$/,
   "oiyo-business-strategist": /^(analyze_market_test|analyze_swot|calculate_unit_economics_runway|check_big_order_capacity|check_sales_rebates|classify_bcg_portfolio|compare_alternative_materials|evaluate_acquisition|evaluate_decision_tree|evaluate_influencer_deal|map_brand_positioning|plan_campaign_supply|plan_quality_recovery|rank_priorities|schedule_critical_path|calculate_cagr|plan_kr_small_business_month|get_kr_business_tax_calendar|check_kr_business_day)$/,
   "oiyo-kr-benefits-navigator": null, // already names its tools in the text
+  "open-contract-writer": /^(draft_kr_property_contract|draft_kr_demand_letter|check_kr_business_day)$/,
   "oiyo-kr-life-desk": /^(find_kr_life_desk|prepare_kr_expert_visit|draft_kr_consult_memo|draft_kr_demand_letter|check_kr_household_finance|plan_kr_after_death_tasks|find_kr_appeal_deadlines|check_kr_business_day)$/,
   "oiyo-korea-expat-guide": /^(check_kr_business_day|get_kr_holidays|get_kr_minimum_wage|calculate_kr_wage_guarantee|calculate_severance_pay|calculate_kr_injury_leave_pay|calculate_health_insurance|calculate_kr_f27_points|calculate_unemployment_benefits)$/,
   "oiyo-tax-records-guide": /^(get_us_tax_calendar|get_jp_tax_calendar|get_uk_tax_calendar|check_uk_making_tax_digital)$/,
@@ -236,7 +237,7 @@ const LANG = {
   "oiyo-jp-tax-guide": "ja", "oiyo-cn-tax-guide": "zh", "oiyo-tw-tax-guide": "zht",
   "oiyo-es-tax-guide": "es", "oiyo-fr-tax-guide": "fr", "oiyo-de-guide": "de",
   "kr-tax-advisor": "ko", "oiyo-business-strategist": "ko", "oiyo-kr-benefits-navigator": "ko",
-  "oiyo-kr-life-desk": "ko", "oiyo-kr-law-guide": "ko",
+  "oiyo-kr-life-desk": "ko", "oiyo-kr-law-guide": "ko", "open-contract-writer": "ko",
 };
 
 function shortDesc(name) {
