@@ -465,14 +465,18 @@ for (const [cc, info] of Object.entries(BUNDLES.countries)) {
   const name = `open-oiyo-${cc}`;
   const dir = path.join(ROOT, "directory", name);
   fs.rmSync(dir, { recursive: true, force: true });
-  const lite = info.mcp === "lite";
-  const server = `oiyo-${info.mcp}`;
-  const filter = lite ? () => true : n => n.includes(`_${cc}_`) || n.includes("_world_");
+  // Korea's bundle server (/mcp/lite) runs tools by name through run_oiyo_tool. The directory's policy check
+  // read that as "runs script text returned by a server" (12-25 refusal), so the Korea edition uses the full
+  // /mcp server the live Oiyo Skills listing uses, with the finder.
+  const full = info.mcp === "lite";
+  const lite = false;
+  const server = full ? "oiyo-calculations" : `oiyo-${info.mcp}`;
+  const filter = full ? () => true : n => n.includes(`_${cc}_`) || n.includes("_world_");
   const skills = Object.entries(BUNDLES.skills).filter(([s, v]) => (v.countries || []).includes(cc) && parts[s]).map(([s]) => s).sort();
   for (const skill of skills) {
     const p = parts[skill];
     let text = p.body;
-    if (!p.override) text += toolSection(skill, { filter, server, finder: lite, lite });
+    if (!p.override) text += toolSection(skill, { filter, server, finder: full, lite });
     const dest = path.join(dir, "skills", skill);
     fs.mkdirSync(dest, { recursive: true });
     fs.writeFileSync(path.join(dest, "SKILL.md"), stripAddresses(text));
@@ -493,7 +497,7 @@ for (const [cc, info] of Object.entries(BUNDLES.countries)) {
     keywords: [cc, info.en.toLowerCase(), "tax", "law", "labor", "calculator"],
     icon: ".claude-plugin/icon.png",
     privacyPolicyUrl: PRIVACY,
-    mcpServers: { [server]: { type: "http", url: `${MCP_BASE}/${info.mcp}` } },
+    mcpServers: { [server]: { type: "http", url: full ? MCP_BASE : `${MCP_BASE}/${info.mcp}` } },
   };
   fs.writeFileSync(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify(manifest, null, 2) + "\n");
   fs.writeFileSync(path.join(dir, "README.md"), countryReadme(info, skills, server));

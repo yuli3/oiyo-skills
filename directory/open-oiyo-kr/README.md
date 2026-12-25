@@ -7,7 +7,7 @@ These skills give general information and estimates. They are not legal, tax, la
 ## What this plugin runs, sends and fetches
 
 - **Runs:** nothing on your computer. This plugin contains Markdown and JSON files only.
-- **Connects to:** one remote MCP server, `oiyo-lite`, operated by Oiyo Tech. It needs no account or key and has read-only calculator tools.
+- **Connects to:** one remote MCP server, `oiyo-calculations`, operated by Oiyo Tech. It needs no account or key and has read-only calculator tools.
 - **Sends:** only the figures and dates a skill passes to a calculator tool, such as a salary, a date of leaving a job or a purchase price. The server returns the result and does not store tool inputs. It keeps aggregate request counts (path, time, client software name) for up to 90 days. The privacy policy is linked from this plugin's listing.
 - **Fetches:** nothing. Answers name the official body to check with.
 
