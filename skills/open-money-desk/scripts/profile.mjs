@@ -105,11 +105,11 @@ export function profile(x) {
   // 지난 기간에 놓쳤을 수 있는 감면: 경정청구는 법정 신고기한부터 5년(국세기본법 제45조의2)
   const fiveYearsAgo = Number(asOf.slice(0, 4)) - 6; // 귀속연도 기준: 다음 해 5월이 신고기한
   for (const w of work.filter((q) => !q.current && q.type === "employee" && q.sme)) {
-    if (Number(w.to.slice(0, 4)) > fiveYearsAgo) facts.push({ topic: "놓친 감면", text: `지난 중소기업 근무(${w.from}~${w.to})에 청년 소득세 감면(15~34세, 5년, 90%·연 200만 원 한도)을 받았는지 확인하세요. 안 받았으면 ${fiveYearsAgo + 1}년 귀속분부터 경정청구로 돌려받을 수 있어요.`, cite: "조세특례제한법 제30조, 국세기본법 제45조의2" });
+    if (Number(w.to.slice(0, 4)) > fiveYearsAgo) facts.push({ topic: "놓친 감면", text: `지난 중소기업 근무(${w.from}~${w.to})에 청년 소득세 감면(15~34세, 5년, 90%, 연 한도 2022년 귀속까지 150만 원·2023년부터 200만 원)을 받았는지 확인하세요. 안 받았으면 ${fiveYearsAgo + 1}년 귀속분부터 경정청구로 돌려받을 수 있어요.`, cite: "조세특례제한법 제30조, 국세기본법 제45조의2" });
   }
   for (const w of current.filter((q) => q.type === "business")) {
     const ageAtStart = Number(w.from.slice(0, 4)) - birthYear;
-    facts.push({ topic: "놓친 감면", text: `창업 ${w.from} (그때 약 ${ageAtStart}세): 창업중소기업 세액감면(5년, 청년 창업이면 수도권 과밀억제권역 밖 100%·안 50%, 업종 제한)을 받는지 확인하세요. 안 받았으면 경정청구.`, cite: "조세특례제한법 제6조" });
+    facts.push({ topic: "놓친 감면", text: `창업 ${w.from} (그때 약 ${ageAtStart}세): 창업중소기업 세액감면(5년, 청년 창업이면 수도권 과밀억제권역 밖 100%·안 50%, 업종 제한)을 받는지 확인하세요. 안 받았으면 경정청구. 감면이 크면 낼 세금이 거의 없어 연금저축·IRP 세액공제·노란우산 소득공제의 효과가 줄어요(돈을 넣기 전에 감면 뒤 세액부터 확인).`, cite: "조세특례제한법 제6조" });
   }
 
   runs.push({ tool: "compare_kr_private_pension_tax", why: "연금저축·IRP를 받을 때 분리 vs 종합", args: { privatePension: 12_000_000, age: startAge, note: "받을 계획 금액으로 바꿔요" } });
