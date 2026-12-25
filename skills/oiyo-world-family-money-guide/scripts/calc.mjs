@@ -6,7 +6,7 @@ import { AID_AS_OF, jpHouterasu, frAideJuridictionnelle, ukCivilLegalAid, dePkhR
 import { LOANS_MEDICAL_AS_OF, usRapPayment, jpJassoIncomeLinked, deBafoegRepayment, usAcaOutOfPocket, jpKogakuLimit, deBelastungsgrenze } from "./world-loans-medical-2026.mjs";
 import { MEDICAL2_AS_OF, auMedicareSafetyNet, ukPrescriptionCost } from "./world-medical-2-2026.mjs";
 import { MEDICAL3_AS_OF, frFranchises, esCopagoFarmaceutico } from "./world-medical-3-2026.mjs";
-import { ENERGY_AS_OF, ukEnergyPriceCap, ontarioRpp } from "./world-energy-2026.mjs";
+import { ENERGY_AS_OF, ukEnergyPriceCap, ontarioRpp, sgElectricityTariff, auDefaultMarketOffer } from "./world-energy-2026.mjs";
 import { VACCINES_AS_OF, ukVaccinationSchedule, auVaccinationSchedule, sgVaccinationSchedule, frVaccinationSchedule } from "./world-vaccines-2026.mjs";
 import { CAR_TAX_AS_OF, ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax } from "./world-car-tax-2026.mjs";
 import { CHILD_SUPPORT_AS_OF, ukChildMaintenance } from "./world-child-support-2026.mjs";
@@ -16,7 +16,7 @@ const FN = {
   child: { us: usChildTaxCredit, de: deKindergeld, ca: caChildBenefit, au: auFtbA, fr: frAllocationsFamiliales, es: esCapi, cn: cnChildcareSubsidy, tw: twChildAllowance, sg: sgChildSupport },
   studentLoan: { us: usRapPayment, jp: jpJassoIncomeLinked, de: deBafoegRepayment, cn: cnStudentAidLoan, tw: twStudentLoan, ca: caStudentLoan, fr: frStudentLoan, sg: sgTuitionFeeLoan },
   medical: { us: usAcaOutOfPocket, jp: jpKogakuLimit, de: deBelastungsgrenze, au: auMedicareSafetyNet, uk: ukPrescriptionCost, fr: frFranchises, es: esCopagoFarmaceutico },
-  energy: { uk: ukEnergyPriceCap, ca: ontarioRpp },
+  energy: { uk: ukEnergyPriceCap, ca: ontarioRpp, sg: sgElectricityTariff, au: auDefaultMarketOffer },
   vaccines: { uk: ukVaccinationSchedule, au: auVaccinationSchedule, sg: sgVaccinationSchedule, fr: frVaccinationSchedule },
   vehicleTax: { uk: ukVehicleTax, de: deKfzSteuer, jp: jpAutomobileTax, sg: sgRoadTax },
   childSupport: { uk: ukChildMaintenance },
