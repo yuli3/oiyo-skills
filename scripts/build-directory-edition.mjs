@@ -273,16 +273,56 @@ function transform(skill, text) {
   return s;
 }
 
-function toolSection(skill) {
+// The tool table under each skill. opts (country editions): filter = which tool names the plugin's server
+// serves, server = its name in plugin.json, finder = whether find_oiyo_tools is there, lite = tools run through
+// run_oiyo_tool. Returns "" when the skill names its tools in its own text.
+function toolSection(skill, opts = {}) {
   const re = TOOL_MAP[skill];
   if (re === null) return "";
+  const { filter = () => true, server = "oiyo-calculations", finder = true, lite = false } = opts;
   const l = L[LANG[skill] || "en"];
-  const names = re ? Object.keys(TOOLS).filter(n => re.test(n)).sort() : [];
-  const rows = [...names, "find_oiyo_tools"].map(n => `| \`${n}\` | ${shortDesc(n).replace(/\|/g, "/")} |`);
-  return `\n${l.head}\n\n${l.intro}\n\n${l.col}\n| --- | --- |\n${rows.join("\n")}\n\n${l.fallback}\n`;
+  const names = re ? Object.keys(TOOLS).filter(n => re.test(n) && filter(n)).sort() : [];
+  if (finder) names.push("find_oiyo_tools");
+  if (!names.length) return `\n${l.head}\n\n${NO_TOOL[LANG[skill] || "en"]}\n`;
+  const rows = names.map(n => `| \`${n}\` | ${shortDesc(n).replace(/\|/g, "/")} |`);
+  let intro = l.intro.replace("`oiyo-calculations`", `\`${server}\``);
+  if (lite) {
+    if (!LITE[LANG[skill] || "en"]) throw new Error(`${skill}: no lite sentence for ${LANG[skill]}`);
+    intro += ` ${LITE[LANG[skill] || "en"]}`;
+  }
+  return `\n${l.head}\n\n${intro}\n\n${l.col}\n| --- | --- |\n${rows.join("\n")}\n\n${finder ? l.fallback : NO_FINDER[LANG[skill] || "en"]}\n`;
 }
 
+// Country editions whose server is /mcp/lite list only the finder and two gateway tools.
+const LITE = {
+  en: "The tools below run through `run_oiyo_tool` (tool name plus its arguments); read the input schema first with `describe_oiyo_tool`.",
+  ko: "아래 도구는 `run_oiyo_tool`에 도구 이름과 입력을 넣어 실행하고, 입력 형식은 먼저 `describe_oiyo_tool`로 확인해요.",
+};
+// Country servers (/mcp/<cc>) have no finder.
+const NO_FINDER = {
+  en: "If none of them fits or the server can't be reached, don't calculate from memory; say which official office or OIYO Tools calculator to use instead.",
+  ko: "맞는 도구가 없거나 서버에 닿지 않으면 기억으로 계산하지 말고, 확인할 공식 기관이나 OIYO Tools 계산기를 안내해요.",
+  ja: "合うツールがないかサーバーにつながらないときは、記憶で計算せず、確認先の公的機関か OIYO Tools の計算機を案内します。",
+  zh: "没有合适的工具或无法连接服务器时，不要凭记忆计算，改为告知应向哪个官方机构确认或使用 OIYO Tools 计算器。",
+  zht: "沒有合適的工具或無法連上伺服器時，不要憑記憶計算，改為告知應向哪個官方機關確認或使用 OIYO Tools 計算器。",
+  es: "Si ninguna encaja o el servidor no responde, no calcules de memoria; indica qué organismo oficial o qué calculadora de OIYO Tools usar.",
+  fr: "Si aucun ne convient ou si le serveur ne répond pas, ne rien calculer de mémoire ; indiquer l’organisme officiel ou la calculatrice OIYO Tools à utiliser.",
+  de: "Passt keines oder ist der Server nicht erreichbar, nicht aus dem Gedächtnis rechnen, sondern die zuständige Behörde oder den passenden OIYO-Tools-Rechner nennen.",
+};
+const NO_TOOL = {
+  en: "This plugin's server has no calculator for this skill's questions in this country. Don't calculate from memory; give the rules and the official office to confirm with.",
+  ko: "이 플러그인의 서버에는 이 나라에서 이 스킬에 맞는 계산 도구가 없어요. 기억으로 계산하지 말고 규칙과 확인할 공식 기관을 안내해요.",
+  ja: "このプラグインのサーバーには、この国でこのスキルに合う計算ツールがありません。記憶で計算せず、ルールと確認先の公的機関を案内します。",
+  zh: "本插件的服务器没有适合本技能在该国使用的计算工具。不要凭记忆计算，改为说明规则和应确认的官方机构。",
+  zht: "本外掛的伺服器沒有適合本技能在該國使用的計算工具。不要憑記憶計算，改為說明規則與應確認的官方機關。",
+  es: "El servidor de este plugin no tiene calculadora para estas preguntas en este país. No calcules de memoria; da las reglas y el organismo oficial que lo confirma.",
+  fr: "Le serveur de ce plugin n’a pas de calculatrice pour ces questions dans ce pays. Ne rien calculer de mémoire ; donner les règles et l’organisme officiel à consulter.",
+  de: "Der Server dieses Plugins hat für diese Fragen in diesem Land keinen Rechner. Nicht aus dem Gedächtnis rechnen, sondern die Regeln und die zuständige Behörde nennen.",
+};
+
 const leftovers = [];
+// What each skill is made of, for the country editions below: SKILL.md without the tool table, and extra files.
+const parts = {};
 fs.rmSync(path.join(OUT, "skills"), { recursive: true, force: true });
 for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
   const src = path.join(ROOT, "skills", skill, "SKILL.md");
@@ -297,8 +337,10 @@ for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
     if (!(skill in TOOL_MAP)) throw new Error(`No MCP tool map for ${skill}: add it to TOOL_MAP or EXCLUDED`);
     out = transform(skill, fs.readFileSync(src, "utf8")).trimEnd() + "\n";
     if (GENERATED[skill]) out += await GENERATED[skill]();
+    parts[skill] = { body: out, extras: [] };
     out += toolSection(skill);
   }
+  parts[skill] ??= { body: out, extras: [], override: true };
   fs.writeFileSync(path.join(dest, "SKILL.md"), out);
   for (const entry of EXTRA_FILES[skill] || []) {
     // An entry is a path, or [source path, path in this edition] when the name has to change.
@@ -309,46 +351,184 @@ for (const skill of fs.readdirSync(path.join(ROOT, "skills")).sort()) {
     if (extra.endsWith(".md")) body = body.replace(/scripts\/calc\.mjs 또는 웹 도구로/g, "OIYO MCP 도구나 웹 도구로");
     if (/scripts\/|node /.test(body) && extra.endsWith(".md")) leftovers.push(`${skill}/${extra}: mentions a script`);
     fs.writeFileSync(to, body);
+    parts[skill].extras.push([renamed, body]);
   }
   for (const m of out.matchAll(/[^\n]*(scripts\/|node |python|\.mjs|\.py\b|references\/)[^\n]*/g)) {
     if (!(EXTRA_FILES[skill] || []).flat().some(f => m[0].includes(f))) leftovers.push(`${skill}: ${m[0].trim().slice(0, 120)}`);
   }
 }
 
-// Check what the directory checks: only Markdown/JSON/YAML/images, 500 KiB in all.
-let total = 0;
-const bad = [];
-const walk = dir => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p);
-    else {
-      total += fs.statSync(p).size;
-      if (!/\.(md|json|ya?ml|png|jpe?g|gif|webp)$/i.test(e.name) && e.name !== "LICENSE") bad.push(path.relative(OUT, p));
+// ---------------------------------------------------------------------------------------------------------
+// Country editions (2026-12-25, 세운 카드 「12개 나라 한꺼번에」): directory/open-oiyo-<cc>/, one plugin per
+// country, each its own directory listing. Same skills as the country bundles in plugins/ (scripts/bundles.json)
+// minus the ones EXCLUDED above, and the same MCP server as that bundle (/mcp/<cc>, Korea /mcp/lite).
+//
+// Rules from the 12-23 refusals of the oiyo-skills listing: once a plugin is live, an update is refused when
+// changed text contains a web address ("Text changed in a plugin with commands", plugin.json, LICENSE and
+// README included). So these editions carry no web address anywhere except the fixed link fields of
+// plugin.json, and plugin.json has no version: it never has to change, and skill text can be updated freely.
+// Official sources stay named (body, act, article); only the addresses go.
+const BUNDLES = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "bundles.json"), "utf8"));
+const MCP_BASE = "https://api-oiyo.861106.workers.dev/mcp";
+const PRIVACY = "https://api.oiyo.net/privacy";
+
+// Hosts named in skill text, and what to say instead. A host not listed here fails the build.
+const HOSTS = {
+  "tools.oiyo.net": "OIYO Tools", "api.oiyo.net": "OIYO",
+  "gov.uk": "GOV UK", "www.gov.uk": "GOV UK", "legislation.gov.uk": "UK legislation",
+  "impots.gouv.fr": "DGFiP (impots)", "service-public.gouv.fr": "Service-Public", "service-public.fr": "Service-Public",
+  "entreprendre.service-public.gouv.fr": "Service-Public Entreprendre", "justice.fr": "le portail Justice",
+  "canada.ca": "Government of Canada", "www.canada.ca": "Government of Canada",
+  "nts.go.kr": "국세청", "www.nts.go.kr": "국세청", "s.nts.go.kr": "국세청", "hometax.go.kr": "홈택스", "mob.tbht.hometax.go.kr": "모바일 홈택스",
+  "law.go.kr": "국가법령정보센터", "www.law.go.kr": "국가법령정보센터",
+  "hikorea.go.kr": "HiKorea", "moel.go.kr": "MOEL", "comwel.or.kr": "COMWEL", "nhis.or.kr": "NHIS", "nps.or.kr": "NPS",
+  "www.nta.go.jp": "国税庁", "nta.go.jp": "国税庁", "www.e-tax.nta.go.jp": "e-Tax", "laws.e-gov.go.jp": "e-Gov 法令検索", "courts.go.jp": "裁判所",
+  "www.irs.gov": "IRS", "irs.gov": "IRS", "consumer.ftc.gov": "FTC", "reportfraud.ftc.gov": "ReportFraud",
+  "gesetze-im-internet.de": "Gesetze im Internet", "bundesregierung.de": "Bundesregierung",
+  "gov.cn": "中国政府网", "law.moj.gov.tw": "全國法規資料庫",
+  "ato.gov.au": "ATO", "fairwork.gov.au": "Fair Work", "mom.gov.sg": "MOM", "cpf.gov.sg": "CPF Board", "mas.gov.sg": "MAS", "iras.gov.sg": "IRAS",
+  "consumoresponde.es": "Consumo Responde",
+};
+const URL_RE = /https?:\/\/[^\s)>\]"'`|,;]+/g;
+const HOST_RE = /(?<![\w@.\/-])((?:[a-z0-9-]+\.)+(?:net|com|org|kr|uk|jp|cn|tw|sg|ca|au|de|fr|es|gov|io|ai|dev|app))(?![\w-])(\/[^\s)\]"'`|,;]*)?/gi;
+const unknownHosts = new Set();
+
+function hostName(host) {
+  const h = host.toLowerCase().replace(/\.$/, "");
+  if (HOSTS[h]) return HOSTS[h];
+  unknownHosts.add(h);
+  return h;
+}
+
+function stripAddresses(text) {
+  let s = text;
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1");           // [text](url) → text
+  // Our own calculator pages, alone or as a list of paths ("tools.oiyo.net/en/a/, /en/b/"): name the site.
+  s = s.replace(/(https?:\/\/)?tools\.oiyo\.net(\/[\w\-\/]*)?(,\s*(https?:\/\/tools\.oiyo\.net)?\/[a-z]{2}\/[\w\-\/]*)*/g, "OIYO Tools");
+  s = s.replace(/<https?:\/\/[^>]+>/g, "");
+  s = s.replace(URL_RE, "");
+  // "(gov.uk)", " · nhis.or.kr" and "ATO (ato.gov.au, myGov)": a host right after the body's own name adds nothing.
+  s = s.replace(/ ?\((?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?\)/gi, m => (/\.(net|com|org|kr|uk|jp|cn|tw|sg|ca|au|de|fr|es|gov)\b/i.test(m) ? "" : m));
+  s = s.replace(/ · (?:[a-z0-9-]+\.)+[a-z]{2,}(?=[.\s;,]|$)/gim, "");
+  s = s.replace(HOST_RE, (m, host) => hostName(host));
+  // Tidy what the removals left: empty ": " lists, doubled spaces, " / " runs.
+  return s.replace(/[ \t]+\//g, " /").replace(/(\/ ?){2,}/g, "/ ").replace(/(?<=\S)[ \t]{2,}/g, " ").replace(/ +([,.;:])(?=\s|$)/g, "$1").replace(/[ \t]+$/gm, "");
+}
+
+// JSON references: drop strings that are only an address; strip addresses inside other strings.
+function stripJson(value) {
+  if (Array.isArray(value)) return value.filter(v => !(typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim()))).map(stripJson);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value)
+      .filter(([, v]) => !(typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim())))
+      .map(([k, v]) => [k, stripJson(v)]));
+  }
+  return typeof value === "string" ? stripAddresses(value) : value;
+}
+
+
+function countryReadme(info, skills, server) {
+  const list = skills.map(s => `- \`${s}\``).join("\n");
+  return `# Open OIYO Skills: ${info.en}
+
+Guide skills for law, tax, labor and everyday-life questions in ${info.en}. Each skill asks the questions that change the answer first, then gives deadlines, statute citations, estimates and the free official help line. Numbers and dates come only from the read-only OIYO calculator MCP server, never from the model's memory.
+
+These skills give general information and estimates. They are not legal, tax, labor or immigration advice, and they never file, sign or submit anything for the user.
+
+## What this plugin runs, sends and fetches
+
+- **Runs:** nothing on your computer. This plugin contains Markdown and JSON files only.
+- **Connects to:** one remote MCP server, \`${server}\`, operated by Oiyo Tech. It needs no account or key and has read-only calculator tools.
+- **Sends:** only the figures and dates a skill passes to a calculator tool, such as a salary, a date of leaving a job or a purchase price. The server returns the result and does not store tool inputs. It keeps aggregate request counts (path, time, client software name) for up to 90 days. The privacy policy is linked from this plugin's listing.
+- **Fetches:** nothing. Answers name the official body to check with.
+
+## Skills (${skills.length})
+
+${list}
+
+Other countries have their own Open OIYO Skills plugin.
+
+## License
+
+CC BY 4.0, Oiyo Tech.
+`;
+}
+
+const editions = [];
+for (const [cc, info] of Object.entries(BUNDLES.countries)) {
+  const name = `open-oiyo-${cc}`;
+  const dir = path.join(ROOT, "directory", name);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const lite = info.mcp === "lite";
+  const server = `oiyo-${info.mcp}`;
+  const filter = lite ? () => true : n => n.includes(`_${cc}_`) || n.includes("_world_");
+  const skills = Object.entries(BUNDLES.skills).filter(([s, v]) => (v.countries || []).includes(cc) && parts[s]).map(([s]) => s).sort();
+  for (const skill of skills) {
+    const p = parts[skill];
+    let text = p.body;
+    if (!p.override) text += toolSection(skill, { filter, server, finder: lite, lite });
+    const dest = path.join(dir, "skills", skill);
+    fs.mkdirSync(dest, { recursive: true });
+    fs.writeFileSync(path.join(dest, "SKILL.md"), stripAddresses(text));
+    for (const [rel, body] of p.extras) {
+      fs.mkdirSync(path.dirname(path.join(dest, rel)), { recursive: true });
+      const out = rel.endsWith(".json") ? JSON.stringify(stripJson(JSON.parse(body)), null, 2) + "\n" : stripAddresses(body);
+      fs.writeFileSync(path.join(dest, rel), out);
     }
   }
-};
-walk(OUT);
+  fs.mkdirSync(path.join(dir, ".claude-plugin"), { recursive: true });
+  fs.copyFileSync(path.join(OUT, ".claude-plugin", "icon.png"), path.join(dir, ".claude-plugin", "icon.png"));
+  const manifest = {
+    name,
+    description: `Open OIYO Skills for ${info.en}: ${skills.length} tax, work and everyday-law guide skills with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.`,
+    author: { name: "Seun Cho (Oiyo Tech)" },
+    license: "CC-BY-4.0",
+    keywords: [cc, info.en.toLowerCase(), "tax", "law", "labor", "calculator"],
+    icon: ".claude-plugin/icon.png",
+    privacyPolicyUrl: PRIVACY,
+    mcpServers: { [server]: { type: "http", url: `${MCP_BASE}/${info.mcp}` } },
+  };
+  fs.writeFileSync(path.join(dir, ".claude-plugin", "plugin.json"), JSON.stringify(manifest, null, 2) + "\n");
+  fs.writeFileSync(path.join(dir, "README.md"), countryReadme(info, skills, server));
+  editions.push(dir);
+}
+
+// Check what the directory checks: only Markdown/JSON/YAML/images, 500 KiB in all, and no command-like words.
 // The directory's policy check refuses text that looks like commands (install steps, package managers,
 // shell tools, $VARIABLES, settings-file names, hook names, agent files, CLI flags). It matches words,
 // so keep every file (README and plugin.json included) free of them.
 const POLICY = /\binstall(ation|ing|s|ed)?\b|\bdownload|\b(npm|npx|pnpm|yarn|pip3?|brew|uvx?|curl|wget|sudo|chmod)\b|git clone|\$[A-Z_]{2,}|\$\{|\.mcp\.json|CLAUDE\.md|AGENTS\.md|SessionStart|PreToolUse|PostToolUse|--[a-z][a-zA-Z-]+|&#\d+;|window\.(top|location)|\/plugin |marketplace add/i;
-const flagged = [];
-const scan = dir => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) scan(p);
-    else if (/\.(md|json|ya?ml)$/i.test(e.name) || e.name === "LICENSE") {
+let failed = false;
+function checkEdition(dir, { noAddresses = false } = {}) {
+  let total = 0;
+  const bad = [], flagged = [], addresses = [];
+  const walk = d => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      total += fs.statSync(p).size;
+      if (!/\.(md|json|ya?ml|png|jpe?g|gif|webp)$/i.test(e.name) && e.name !== "LICENSE") bad.push(path.relative(dir, p));
+      if (!/\.(md|json|ya?ml)$/i.test(e.name) && e.name !== "LICENSE") continue;
+      const isManifest = path.relative(dir, p) === path.join(".claude-plugin", "plugin.json");
       fs.readFileSync(p, "utf8").split("\n").forEach((line, i) => {
+        const where = `${path.relative(dir, p)}:${i + 1}`;
         const m = line.match(POLICY);
-        if (m) flagged.push(`${path.relative(OUT, p)}:${i + 1}: "${m[0]}" in ${line.trim().slice(0, 100)}`);
+        if (m) flagged.push(`${where}: "${m[0]}" in ${line.trim().slice(0, 100)}`);
+        // plugin.json's link fields are the only place an address may sit.
+        if (noAddresses && !isManifest && (/https?:\/\//.test(line) || new RegExp(HOST_RE.source, "i").test(line))) addresses.push(`${where}: ${line.trim().slice(0, 100)}`);
       });
     }
-  }
-};
-scan(OUT);
-console.log(`directory/oiyo-skills: ${(total / 1024).toFixed(1)} KiB`);
-if (flagged.length) console.log("Directory policy words:\n  " + flagged.join("\n  "));
-if (bad.length) console.log("Not allowed:", bad);
+  };
+  walk(dir);
+  const label = path.relative(ROOT, dir);
+  console.log(`${label}: ${(total / 1024).toFixed(1)} KiB`);
+  if (flagged.length) console.log(`${label} directory policy words:\n  ` + flagged.join("\n  "));
+  if (addresses.length) console.log(`${label} web addresses:\n  ` + addresses.join("\n  "));
+  if (bad.length) console.log(`${label} not allowed:`, bad);
+  if (total > LIMIT || bad.length || flagged.length || addresses.length) failed = true;
+}
+checkEdition(OUT);
+for (const dir of editions) checkEdition(dir, { noAddresses: true });
+if (unknownHosts.size) { console.log("Hosts with no name in HOSTS:", [...unknownHosts].join(", ")); failed = true; }
 if (leftovers.length) console.log("Script mentions left:\n  " + leftovers.join("\n  "));
-if (total > LIMIT || bad.length || leftovers.length || flagged.length) process.exitCode = 1;
+if (failed || leftovers.length) process.exitCode = 1;
