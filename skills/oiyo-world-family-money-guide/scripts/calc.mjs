@@ -5,13 +5,13 @@ import { CHILD_BENEFIT_AS_OF, usChildTaxCredit, deKindergeld, caChildBenefit, au
 import { AID_AS_OF, jpHouterasu, frAideJuridictionnelle, ukCivilLegalAid, dePkhRate, usLscEligibility } from "./world-legal-aid-2026.mjs";
 import { LOANS_MEDICAL_AS_OF, usRapPayment, jpJassoIncomeLinked, deBafoegRepayment, usAcaOutOfPocket, jpKogakuLimit, deBelastungsgrenze } from "./world-loans-medical-2026.mjs";
 import { MEDICAL2_AS_OF, auMedicareSafetyNet, ukPrescriptionCost } from "./world-medical-2-2026.mjs";
-import { MEDICAL3_AS_OF, frFranchises } from "./world-medical-3-2026.mjs";
+import { MEDICAL3_AS_OF, frFranchises, esCopagoFarmaceutico } from "./world-medical-3-2026.mjs";
 import { STUDENT_LOAN2_AS_OF, cnStudentAidLoan, twStudentLoan, caStudentLoan, frStudentLoan, sgTuitionFeeLoan } from "./world-student-loan-2-2026.mjs";
 
 const FN = {
   child: { us: usChildTaxCredit, de: deKindergeld, ca: caChildBenefit, au: auFtbA, fr: frAllocationsFamiliales, es: esCapi, cn: cnChildcareSubsidy, tw: twChildAllowance, sg: sgChildSupport },
   studentLoan: { us: usRapPayment, jp: jpJassoIncomeLinked, de: deBafoegRepayment, cn: cnStudentAidLoan, tw: twStudentLoan, ca: caStudentLoan, fr: frStudentLoan, sg: sgTuitionFeeLoan },
-  medical: { us: usAcaOutOfPocket, jp: jpKogakuLimit, de: deBelastungsgrenze, au: auMedicareSafetyNet, uk: ukPrescriptionCost, fr: frFranchises },
+  medical: { us: usAcaOutOfPocket, jp: jpKogakuLimit, de: deBelastungsgrenze, au: auMedicareSafetyNet, uk: ukPrescriptionCost, fr: frFranchises, es: esCopagoFarmaceutico },
   legalAid: { jp: jpHouterasu, fr: frAideJuridictionnelle, uk: ukCivilLegalAid, de: dePkhRate, us: usLscEligibility },
 };
 const [json] = process.argv.slice(2);
@@ -25,4 +25,4 @@ if (!f) {
   console.error(`not covered: topic ${topic}, country ${country}. Covered: ${Object.entries(FN).map(([t, m]) => `${t} ${Object.keys(m).join("/")}`).join("; ")}`);
   process.exit(1);
 }
-console.log(JSON.stringify({ asOf: topic === "child" ? CHILD_BENEFIT_AS_OF : topic === "legalAid" ? AID_AS_OF : topic === "studentLoan" && ["cn", "tw", "ca", "fr", "sg"].includes(String(country).toLowerCase()) ? STUDENT_LOAN2_AS_OF : topic === "medical" && String(country).toLowerCase() === "fr" ? MEDICAL3_AS_OF : topic === "medical" && ["au", "uk"].includes(String(country).toLowerCase()) ? MEDICAL2_AS_OF : LOANS_MEDICAL_AS_OF, result: f(input) }, null, 2));
+console.log(JSON.stringify({ asOf: topic === "child" ? CHILD_BENEFIT_AS_OF : topic === "legalAid" ? AID_AS_OF : topic === "studentLoan" && ["cn", "tw", "ca", "fr", "sg"].includes(String(country).toLowerCase()) ? STUDENT_LOAN2_AS_OF : topic === "medical" && ["fr", "es"].includes(String(country).toLowerCase()) ? MEDICAL3_AS_OF : topic === "medical" && ["au", "uk"].includes(String(country).toLowerCase()) ? MEDICAL2_AS_OF : LOANS_MEDICAL_AS_OF, result: f(input) }, null, 2));
