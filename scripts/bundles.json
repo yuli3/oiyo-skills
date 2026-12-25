@@ -80,7 +80,7 @@
     "oiyo-world-take-home-guide": { "domains": ["labor", "tax"], "countries": ["jp", "uk", "us", "fr", "es"] },
     "oiyo-world-tax-residency-guide": { "domains": ["tax", "abroad"], "countries": ["us", "uk", "es", "tw", "jp", "fr", "de", "cn", "sg"] },
     "oiyo-world-tax-season-guide": { "domains": ["tax"], "countries": ["us", "jp", "ca", "au"] },
-    "oiyo-world-tenancy-guide": { "domains": ["life-law"], "countries": ["jp", "uk", "us", "fr", "es", "cn", "tw"] },
+    "oiyo-world-tenancy-guide": { "domains": ["life-law"], "countries": ["jp", "uk", "us", "fr", "es", "cn", "tw", "ca"] },
     "oiyo-world-withholding-guide": { "domains": ["tax", "abroad", "business"], "countries": ["jp", "us", "fr", "es", "tw", "de", "kr", "uk", "cn", "sg", "ca", "au"] }
   }
 }

@@ -1,11 +1,11 @@
 ---
 name: oiyo-sg-guide
-description: Use for general questions about Singapore income tax (IRAS resident rates from YA 2024, rebate, non-resident 15% or 24%), CPF contributions from 1 January 2026 (employer and employee rates by age, $8,000 Ordinary Wage ceiling) and the Employment Act notice period by length of service (1 day, 1 week, 2 weeks, 4 weeks). Answers in the user's language from official CPF Board and MOM pages. Does not give tax, legal or financial advice.
+description: Use for general questions about Singapore income tax (IRAS resident rates from YA 2024, rebate, non-resident 15% or 24%), CPF contributions from 1 January 2026 (employer and employee rates by age, $8,000 Ordinary Wage ceiling) the Employment Act notice period by length of service (1 day, 1 week, 2 weeks, 4 weeks), paid annual leave (7 to 14 days by year of service), and overtime and rest-day pay for Part IV employees (1.5 times, S$13.60 hourly cap for non-workmen). Answers in the user's language from official CPF Board and MOM pages. Does not give tax, legal or financial advice.
 ---
 
 # Singapore guide (OIYO)
 
-Helps employees and small employers with **income tax, CPF contributions and notice periods** in Singapore. Every amount and date comes from `scripts/calc.mjs`; never compute from memory. As-of date: `DESG_AS_OF` in `scripts/world-de-sg-pack-2026.mjs`. Pages: tools.oiyo.net/en/singapore-income-tax-calculator/, /en/singapore-cpf-contribution-calculator-2026/, /en/singapore-notice-period-calculator/.
+Helps employees and small employers with **income tax, CPF contributions, notice periods, annual leave, overtime and rest-day pay** in Singapore. Every amount and date comes from `scripts/calc.mjs`; never compute from memory. As-of date: `DESG_AS_OF` in `scripts/world-de-sg-pack-2026.mjs`. Pages: tools.oiyo.net/en/singapore-income-tax-calculator/, /en/singapore-cpf-contribution-calculator-2026/, /en/singapore-notice-period-calculator/, /en/singapore-annual-leave-entitlement-calculator/, /en/singapore-overtime-calculator/, /en/singapore-rest-day-pay-calculator/. Leave, overtime and rest-day results carry their own `asOf`.
 
 ## Boundaries (always)
 

@@ -1,11 +1,11 @@
 ---
 name: oiyo-world-tenancy-guide
-description: Use for general questions about renting a home in Japan, England, California, New York, France, Spain, mainland China or Taiwan. Covers the legal deposit cap and return deadline (JP 敷金, England 5/6-week cap and 30-day protection, CA/NY 1 month, FR dépôt de garantie 1/2 mois, ES fianza, CN 押金, TW 押金 2個月), notice periods for tenant and landlord, and rent increase limits (CA AB 1482, NYC rent-stabilized, FR IRL, ES IRAV/2%), from official sources. Answers in the user's language. Does not give legal advice, represent anyone or file claims.
+description: Use for general questions about renting a home in Japan, England, California, New York, France, Spain, mainland China, Taiwan or Ontario. Covers the legal deposit cap and return deadline (JP 敷金, England 5/6-week cap and 30-day protection, CA/NY 1 month, FR dépôt de garantie 1/2 mois, ES fianza, CN 押金, TW 押金 2個月, Ontario one month for the last month only, with yearly interest), notice periods for tenant and landlord, and rent increase limits (CA AB 1482, NYC rent-stabilized, FR IRL, ES IRAV/2%, Ontario guideline 2.1 % in 2026 and 1.9 % in 2027), from official sources. Answers in the user's language. Does not give legal advice, represent anyone or file claims.
 ---
 
 # World tenancy guide (OIYO)
 
-Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in eight places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
+Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in nine places. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools. Ontario results carry their own `asOf`.
 
 ## Boundaries (always)
 
