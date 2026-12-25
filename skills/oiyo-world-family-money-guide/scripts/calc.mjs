@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Family money abroad — CLI. Logic: world-child-benefit-2026.mjs, world-loans-medical-2026.mjs, world-medical-2-2026.mjs, world-medical-3-2026.mjs, world-energy-2026.mjs, world-vaccines-2026.mjs, world-car-tax-2026.mjs, world-child-support-2026.mjs and world-student-loan-2-2026.mjs (same code as the tools.oiyo.net pages and the OIYO MCP tools).
+// Family money abroad — CLI. Logic: world-child-benefit-2026.mjs, world-loans-medical-2026.mjs, world-medical-2-2026.mjs, world-medical-3-2026.mjs, world-energy-2026.mjs, world-vaccines-2026.mjs, world-car-tax-2026.mjs, world-child-support-2026.mjs, world-child-support-ca-2026.mjs and world-student-loan-2-2026.mjs (same code as the tools.oiyo.net pages and the OIYO MCP tools).
 //   node scripts/calc.mjs '{"topic":"child","country":"de","children":2}'
 import { CHILD_BENEFIT_AS_OF, usChildTaxCredit, deKindergeld, caChildBenefit, auFtbA, frAllocationsFamiliales, esCapi, cnChildcareSubsidy, twChildAllowance, sgChildSupport } from "./world-child-benefit-2026.mjs";
 import { AID_AS_OF, jpHouterasu, frAideJuridictionnelle, ukCivilLegalAid, dePkhRate, usLscEligibility } from "./world-legal-aid-2026.mjs";
@@ -10,6 +10,7 @@ import { ENERGY_AS_OF, ukEnergyPriceCap, ontarioRpp, sgElectricityTariff, auDefa
 import { VACCINES_AS_OF, ukVaccinationSchedule, auVaccinationSchedule, sgVaccinationSchedule, frVaccinationSchedule } from "./world-vaccines-2026.mjs";
 import { CAR_TAX_AS_OF, ukVehicleTax, deKfzSteuer, jpAutomobileTax, sgRoadTax, twVehicleLicenseTax } from "./world-car-tax-2026.mjs";
 import { CHILD_SUPPORT_AS_OF, ukChildMaintenance, auChildSupport } from "./world-child-support-2026.mjs";
+import { onChildSupport } from "./world-child-support-ca-2026.mjs";
 import { STUDENT_LOAN2_AS_OF, cnStudentAidLoan, twStudentLoan, caStudentLoan, frStudentLoan, sgTuitionFeeLoan } from "./world-student-loan-2-2026.mjs";
 
 const FN = {
@@ -19,7 +20,7 @@ const FN = {
   energy: { uk: ukEnergyPriceCap, ca: ontarioRpp, sg: sgElectricityTariff, au: auDefaultMarketOffer },
   vaccines: { uk: ukVaccinationSchedule, au: auVaccinationSchedule, sg: sgVaccinationSchedule, fr: frVaccinationSchedule },
   vehicleTax: { uk: ukVehicleTax, de: deKfzSteuer, jp: jpAutomobileTax, sg: sgRoadTax, tw: twVehicleLicenseTax },
-  childSupport: { uk: ukChildMaintenance, au: auChildSupport },
+  childSupport: { uk: ukChildMaintenance, au: auChildSupport, ca: onChildSupport },
   legalAid: { jp: jpHouterasu, fr: frAideJuridictionnelle, uk: ukCivilLegalAid, de: dePkhRate, us: usLscEligibility },
 };
 const [json] = process.argv.slice(2);
