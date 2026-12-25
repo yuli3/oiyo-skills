@@ -66,3 +66,40 @@ test("gate: 계획에 없거나 위험이 커지면 NO_GO", () => {
   assert.equal(MODES.gate({ candidate: { inWrittenPlan: false, stopSet: true, plannedRisk: 1, actualRisk: 1, reason: "계획 밖 충동 매수" } }).decision, "NO_GO");
   assert.equal(MODES.gate({ candidate: { inWrittenPlan: true, stopSet: true, plannedRisk: 100, actualRisk: 200, reason: "계획서 1번 눌림목" } }).decision, "NO_GO");
 });
+
+import { profile, npsStartAge } from "./profile.mjs";
+
+test("npsStartAge: 국민연금법 부칙 제8조 출생 연도별", () => {
+  assert.deepEqual([1952, 1953, 1957, 1961, 1965, 1969, 1990].map(npsStartAge), [60, 61, 62, 63, 64, 65, 65]);
+});
+
+test("profile: 직장 66개월 + 쉼 6개월 + 사업 58개월 → 가입 124개월, 빈 달 6, 사업자 도구 연결", () => {
+  const r = profile({
+    asOf: "2026-12-25", birthYear: 1990,
+    work: [
+      { type: "employee", from: "2016-03", to: "2021-08", monthlyIncome: 3_000_000 },
+      { type: "none", from: "2021-09", to: "2022-02" },
+      { type: "business", from: "2022-03", to: null, sector: "retail", monthlyIncome: 4_000_000 },
+    ],
+    business: { annualSales: 150_000_000, purchases: 90_000_000 },
+  });
+  assert.match(r.facts[0].text, /124개월/);
+  assert.match(r.facts[1].text, /6개월/);
+  const tools = r.runs.map((q) => q.tool);
+  assert.ok(tools.includes("compare_kr_general_vs_simplified_vat"));
+  assert.ok(!tools.includes("plan_kr_quit"));
+});
+
+test("profile: 입사 11개월이면 퇴직금 대상 아님", () => {
+  const r = profile({ asOf: "2026-12-25", birthYear: 2000, work: [{ type: "employee", from: "2026-02", to: null, monthlyIncome: 2_500_000 }] });
+  assert.match(r.facts.find((f) => f.topic === "퇴직금").text, /대상이 아니에요/);
+});
+
+test("profile: 사업자 + 집 목표면 고용보험·노란우산·청약 줄이 들어가고, 상품 이름은 없음", () => {
+  const r = profile({ asOf: "2026-12-25", birthYear: 1991, goals: ["집 사기"], work: [{ type: "business", from: "2023-01", to: null, sector: "retail", monthlyIncome: 3_500_000 }] });
+  const items = r.checklist.map((c) => c.item).join(" ");
+  assert.match(items, /자영업자 고용보험/);
+  assert.match(items, /노란우산/);
+  assert.match(items, /주택청약/);
+  assert.doesNotMatch(items, /청년미래적금/); // 35세
+});
