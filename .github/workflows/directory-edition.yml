@@ -4,10 +4,10 @@ name: Directory edition
 # changed and the directory edition wasn't rebuilt, or when the edition breaks the directory's file rules.
 on:
   pull_request:
-    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**"]
+    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**", "scripts/bundles.json"]
   push:
     branches: [main]
-    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**"]
+    paths: ["skills/**", "directory/**", "scripts/build-directory-edition.mjs", "scripts/directory-tools.json", "scripts/directory-overrides/**", "scripts/bundles.json"]
 
 permissions:
   contents: read

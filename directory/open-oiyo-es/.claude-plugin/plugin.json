@@ -1,0 +1,24 @@
+{
+  "name": "open-oiyo-es",
+  "description": "Open OIYO Skills for Spain: 16 tax, work and everyday-law guide skills with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
+  "author": {
+    "name": "Seun Cho (Oiyo Tech)"
+  },
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "es",
+    "spain",
+    "tax",
+    "law",
+    "labor",
+    "calculator"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://api.oiyo.net/privacy",
+  "mcpServers": {
+    "oiyo-es": {
+      "type": "http",
+      "url": "https://api-oiyo.861106.workers.dev/mcp/es"
+    }
+  }
+}
