@@ -81,3 +81,50 @@ description: 한국 세금·회계·노동·행정·등기(법원 서류)·보�
 - 이기거나 질 가능성을 단정하지 않는다. "이 조문상 ~할 수 있어요"까지만 말한다.
 - 이름·주민번호·회사명 같은 개인정보를 메모에 옮기지 않는다.
 - 12월 세법 개정, 2027 최저임금·고시처럼 바뀔 수 있는 값은 기준일을 밝힌다.
+
+## 첫 상담 준비
+
+급여·지출·임대차 상담에 무엇을 챙길지 묻는 경우 다음 순서로 진행한다.
+
+1. 이 폴더에서 `node scripts/intake.mjs --schema`로 주제와 자료 코드를 읽는다. 요청만으로 구분할 수 없으면 주제 하나만 묻는다.
+2. 원본·이름·금액·주소는 요청하지 않는다. 보유가 명확한 자료 코드만 ready에 넣는다. 모르면 빈 배열을 쓴다.
+3. 예시로 `echo '{"topic":"lease","ready":["contract"]}' | node scripts/intake.mjs`를 실행할 수 있다. 실제 입력은 JSON 직렬화 후 표준 입력으로 전달한다. JS에서는 `import {prepare} from './scripts/intake.mjs'`로 같은 함수를 호출한다.
+4. ready는 보유, missing은 확인할 자료로 나눠 label과 question을 보여준다. missing은 제출 의무를 의미하지 않는다. 판정·신고·대리·외부 전송은 하지 않는다.
+
+반환값은 version, topic, ready와 missing(각각 id·label 목록), question이다. 입력 오류는 종료 코드 2와 error 코드로 반환한다. 입력 원문을 출력하지 않는다.
+
+## 기록 대조
+
+사용자가 보유 기록의 차이 또는 순서 정리를 요청하면 이 폴더에서 `node scripts/reconcile.mjs --schema`로 JSON Schema를 확인한다. 준비물 목록만 필요한 경우 intake.mjs를 쓴다.
+
+### 실행 방법
+
+가상 자료를 사용한 예제다. 한 번에 한 주제, 한 사람 또는 한 계약 범위에서만 처리한다. 이름·사업자번호·계좌·주소·원문은 넣지 않는다. id와 ref는 실제 문서번호 대신 임시 기호를 쓴다. 로컬에서 표준 입력으로 JSON을 전달한다. 외부 서버 호출은 없다. JS에서는 `import {reconcile, schema} from './scripts/reconcile.mjs'`로 같은 함수를 쓴다.
+
+```sh
+echo '{"topic":"pay","rows":[{"date":"2026-12-01","source":"log","minutes":480},{"date":"2026-12-01","source":"statement","minutes":450}]}' | node scripts/reconcile.mjs
+echo '{"topic":"expense","rows":[{"id":"P1","ref":"T1","kind":"payment","won":10000},{"id":"R1","ref":"T1","kind":"receipt","won":10000},{"id":"F1","ref":"T1","kind":"refund","won":2000}]}' | node scripts/reconcile.mjs
+echo '{"topic":"lease","rows":[{"id":"B","date":"2026-12-03","kind":"amended"},{"id":"A","date":"2026-12-01","kind":"signed"}]}' | node scripts/reconcile.mjs
+```
+
+### 해석과 중단 조건
+
+- pay는 동일 기준으로 정리한 날짜별 합계(분)를 받는다. differenceMinutes는 기록에서 명세를 뺀 값이다. 중복·누락이면 null이다. 일별 명세가 없으면 월 합계를 임의 배분하지 않는다.
+- expense는 같은 ref의 결제 1건과 환불 전 영수증 1건을 대조하고 서로 다른 id의 부분 환불을 합산한다. 연결 근거가 없는 자료는 고유 ref로 분리한다. 금액만으로 추측하지 않는다. 모든 금액은 양의 정수 원이다. netWon은 입력된 결제에서 환불을 뺀 값이고 결제가 불명확하거나 초과 환불이면 null이다. 증빙이 누락되면 금액이 있어도 확인이 필요하다.
+- lease는 기록 날짜별로 사건을 묶는다. 같은 날짜의 순서는 미확정이다. 효력·신고 기한은 판정하지 않는다.
+- version 1 결과의 results에서 issues가 있는 묶음부터 보여 준다. reviewGroups는 해당 묶음 수다. missing은 자료 확인, duplicate 또는 multiple은 중복·분할 확인, differ는 값 차이, refund_exceeds_payment는 환불 합계 초과, same_day_order_unknown은 같은 날의 순서 미확정이다. 검토 항목이 없어도 입력하지 않은 거래까지 확인한 것으로 해석하지 않는다.
+- 한 번에 1~1000행을 받는다. 같은 거래나 날짜를 여러 묶음으로 나누지 않는다. 입력 형식 오류는 INVALID_INPUT, 중복 id는 DUPLICATE_ID다. CLI는 JSON 오류와 종료 코드 2, JS는 같은 코드의 예외를 반환한다. 자료를 자동 수정하거나 신고·송금하지 않는다.
+
+## CSV 대조
+
+로컬 파일을 대조할 때는 Node.js 20 이상에서 이 스킬 디렉터리를 기준으로 실행한다. 지원 주제는 pay, expense, lease다. 원본을 덮어쓰지 말고 아래 예제의 열만 추려 UTF-8 CSV로 저장한다. XLSX 직접 입력이나 특정 회계 프로그램의 내보내기 형식 자동 추정은 지원하지 않는다. 실제 파일을 외부에 업로드하지 않는다.
+
+```sh
+node scripts/records-csv.mjs expense --example
+node scripts/records-csv.mjs expense < prepared.csv
+```
+
+- pay는 date,source,minutes를 쓴다. lease는 id,date,kind를 쓴다. expense는 id,ref,kind,won을 쓴다. 위 기록 대조의 값 규칙을 따른다. 열 순서는 자유다. 정수는 쉼표·통화 기호 없이 쓰고 날짜는 YYYY-MM-DD로 둔다.
+- id는 행마다 다른 임시 코드다. ref는 결제와 영수증 및 환불의 연결 근거가 있을 때만 같은 임시 코드를 부여한다. 근거가 없으면 비워 둔다. 빈 ref는 대조에서 분리하고 unlinked에 헤더를 포함한 원본 CSV 줄 번호를 반환한다. reviewGroups가 0이어도 needsReview와 unlinked를 먼저 확인한다.
+- UTF-8 BOM, 빈 줄과 큰따옴표는 지원한다. 여러 줄에 걸친 필드, 수식, 추가 열은 받지 않는다. 최대 1000행, 100만 자다. 오류는 종료 코드 2와 INVALID_HEADER, INVALID_CSV, INVALID_NUMBER, ROW_LIMIT, EMPTY_CSV 또는 기록 대조 오류 코드로 반환한다. 실패 시 원문을 다시 출력하지 않는다.
+- JS에서는 `import {auditCSV, templates} from './scripts/records-csv.mjs'` 후 `auditCSV('expense', templates.expense)`로 같은 예제를 실행한다. 검증 명령은 `node --test scripts/records-csv.test.mjs`다.
