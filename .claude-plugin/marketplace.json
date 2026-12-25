@@ -51,7 +51,7 @@
     {
       "name": "open-oiyo-us",
       "source": "./plugins/open-oiyo-us",
-      "description": "Open OIYO Skills for United States: 22 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for United States: 23 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "us",
