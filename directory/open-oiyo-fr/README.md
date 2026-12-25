@@ -11,7 +11,7 @@ These skills give general information and estimates. They are not legal, tax, la
 - **Sends:** only the figures and dates a skill passes to a calculator tool, such as a salary, a date of leaving a job or a purchase price. The server returns the result and does not store tool inputs. It keeps aggregate request counts (path, time, client software name) for up to 90 days. The privacy policy is linked from this plugin's listing.
 - **Fetches:** nothing. Answers name the official body to check with.
 
-## Skills (20)
+## Skills (21)
 
 - `oiyo-financial-planning-guide`
 - `oiyo-fr-tax-guide`
@@ -29,6 +29,7 @@ These skills give general information and estimates. They are not legal, tax, la
 - `oiyo-world-late-payment-guide`
 - `oiyo-world-law-intake`
 - `oiyo-world-local-rules-guide`
+- `oiyo-world-parcel-import-guide`
 - `oiyo-world-take-home-guide`
 - `oiyo-world-tax-residency-guide`
 - `oiyo-world-tenancy-guide`
