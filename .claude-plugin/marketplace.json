@@ -99,7 +99,7 @@
     {
       "name": "open-oiyo-de",
       "source": "./plugins/open-oiyo-de",
-      "description": "Open OIYO Skills for Germany: 14 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Germany: 15 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "de",
@@ -123,7 +123,7 @@
     {
       "name": "open-oiyo-tw",
       "source": "./plugins/open-oiyo-tw",
-      "description": "Open OIYO Skills for Taiwan: 15 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Taiwan: 16 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "tw",
@@ -135,7 +135,7 @@
     {
       "name": "open-oiyo-sg",
       "source": "./plugins/open-oiyo-sg",
-      "description": "Open OIYO Skills for Singapore: 12 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Singapore: 13 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "sg",
@@ -159,7 +159,7 @@
     {
       "name": "open-oiyo-au",
       "source": "./plugins/open-oiyo-au",
-      "description": "Open OIYO Skills for Australia: 13 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Australia: 14 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "au",
@@ -171,7 +171,7 @@
     {
       "name": "open-oiyo-tax",
       "source": "./plugins/open-oiyo-tax",
-      "description": "Open OIYO Skills, Tax & accounting: 30 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
+      "description": "Open OIYO Skills, Tax & accounting: 31 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "tax",
@@ -231,7 +231,7 @@
     {
       "name": "open-oiyo-business",
       "source": "./plugins/open-oiyo-business",
-      "description": "Open OIYO Skills, Running a business: 17 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
+      "description": "Open OIYO Skills, Running a business: 18 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "business",
