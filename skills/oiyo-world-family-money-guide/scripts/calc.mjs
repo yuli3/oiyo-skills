@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Family money abroad — CLI. Logic: world-child-benefit-2026.mjs and world-loans-medical-2026.mjs (same code as the tools.oiyo.net pages and the OIYO MCP tools).
+// Family money abroad — CLI. Logic: world-child-benefit-2026.mjs, world-loans-medical-2026.mjs and world-student-loan-2-2026.mjs (same code as the tools.oiyo.net pages and the OIYO MCP tools).
 //   node scripts/calc.mjs '{"topic":"child","country":"de","children":2}'
 import { CHILD_BENEFIT_AS_OF, usChildTaxCredit, deKindergeld, caChildBenefit, auFtbA, frAllocationsFamiliales, esCapi, cnChildcareSubsidy, twChildAllowance, sgChildSupport } from "./world-child-benefit-2026.mjs";
 import { AID_AS_OF, jpHouterasu, frAideJuridictionnelle, ukCivilLegalAid, dePkhRate, usLscEligibility } from "./world-legal-aid-2026.mjs";
 import { LOANS_MEDICAL_AS_OF, usRapPayment, jpJassoIncomeLinked, deBafoegRepayment, usAcaOutOfPocket, jpKogakuLimit, deBelastungsgrenze } from "./world-loans-medical-2026.mjs";
+import { STUDENT_LOAN2_AS_OF, cnStudentAidLoan, twStudentLoan, caStudentLoan } from "./world-student-loan-2-2026.mjs";
 
 const FN = {
   child: { us: usChildTaxCredit, de: deKindergeld, ca: caChildBenefit, au: auFtbA, fr: frAllocationsFamiliales, es: esCapi, cn: cnChildcareSubsidy, tw: twChildAllowance, sg: sgChildSupport },
-  studentLoan: { us: usRapPayment, jp: jpJassoIncomeLinked, de: deBafoegRepayment },
+  studentLoan: { us: usRapPayment, jp: jpJassoIncomeLinked, de: deBafoegRepayment, cn: cnStudentAidLoan, tw: twStudentLoan, ca: caStudentLoan },
   medical: { us: usAcaOutOfPocket, jp: jpKogakuLimit, de: deBelastungsgrenze },
   legalAid: { jp: jpHouterasu, fr: frAideJuridictionnelle, uk: ukCivilLegalAid, de: dePkhRate, us: usLscEligibility },
 };
@@ -22,4 +23,4 @@ if (!f) {
   console.error(`not covered: topic ${topic}, country ${country}. Covered: ${Object.entries(FN).map(([t, m]) => `${t} ${Object.keys(m).join("/")}`).join("; ")}`);
   process.exit(1);
 }
-console.log(JSON.stringify({ asOf: topic === "child" ? CHILD_BENEFIT_AS_OF : topic === "legalAid" ? AID_AS_OF : LOANS_MEDICAL_AS_OF, result: f(input) }, null, 2));
+console.log(JSON.stringify({ asOf: topic === "child" ? CHILD_BENEFIT_AS_OF : topic === "legalAid" ? AID_AS_OF : topic === "studentLoan" && ["cn", "tw", "ca"].includes(String(country).toLowerCase()) ? STUDENT_LOAN2_AS_OF : LOANS_MEDICAL_AS_OF, result: f(input) }, null, 2));

@@ -1,15 +1,15 @@
 ---
 name: oiyo-world-family-money-guide
-description: Use when someone asks about child benefit (US Child Tax Credit, German Kindergeld, Canada child benefit, Australian Family Tax Benefit A, French allocations familiales, Spanish complemento de ayuda para la infancia, China's 育儿补贴, Taiwan's 育兒津貼, Singapore's SG Child Support Package), student loan repayments (US RAP, Japan JASSO income-linked, German BAföG) caps on medical costs (US ACA out-of-pocket maximum, Japan 高額療養費 from Aug 2026, German Zuzahlung Belastungsgrenze) or legal aid eligibility (Japan 法テラス, French aide juridictionnelle, England and Wales civil legal aid, German Prozesskostenhilfe, US LSC income limits). Computes from official pages; does not check eligibility or file claims.
+description: Use when someone asks about child benefit (US Child Tax Credit, German Kindergeld, Canada child benefit, Australian Family Tax Benefit A, French allocations familiales, Spanish complemento de ayuda para la infancia, China's 育儿补贴, Taiwan's 育兒津貼, Singapore's SG Child Support Package), student loan repayments (US RAP, Japan JASSO income-linked, German BAföG, China's 国家助学贷款, Taiwan's 就學貸款, Canada Student Loans with the Repayment Assistance Plan), caps on medical costs (US ACA out-of-pocket maximum, Japan 高額療養費 from Aug 2026, German Zuzahlung Belastungsgrenze) or legal aid eligibility (Japan 法テラス, French aide juridictionnelle, England and Wales civil legal aid, German Prozesskostenhilfe, US LSC income limits). Computes from official pages; does not check eligibility or file claims.
 ---
 
 # Family money: child benefit, student loans, medical cost caps, legal aid (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer an amount from memory. As-of dates: `CHILD_BENEFIT_AS_OF`, `LOANS_MEDICAL_AS_OF` and `AID_AS_OF` in the three libs. Pages: OIYO Tools and their linked country pages.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer an amount from memory. As-of dates: `CHILD_BENEFIT_AS_OF`, `LOANS_MEDICAL_AS_OF`, `STUDENT_LOAN2_AS_OF` and `AID_AS_OF` in the four libs. Pages: OIYO Tools and their linked country pages.
 
 ## Boundaries (always)
 
-- General information. Do not apply, file or appeal for anyone; point to the IRS, Familienkasse, CRA, Services Australia, CAF, Seguridad Social, the local civil affairs office (China) or 公所 (Taiwan), LifeSG, the loan servicer, JASSO, the Bundesverwaltungsamt, the health insurer, 法テラス, the bureau d'aide juridictionnelle, a legal aid adviser (England and Wales), the court (Germany) or the local legal aid office (US).
+- General information. Do not apply, file or appeal for anyone; point to the IRS, Familienkasse, CRA, Services Australia, CAF, Seguridad Social, the local civil affairs office (China) or 公所 (Taiwan), LifeSG, the loan servicer, JASSO, the lending bank (China, Taiwan), the NSLSC (Canada), the Bundesverwaltungsamt, the health insurer, 法テラス, the bureau d'aide juridictionnelle, a legal aid adviser (England and Wales), the court (Germany) or the local legal aid office (US).
 - Eligibility is not checked: say so every time.
 - Not computed: Australian FTB taper (a range is returned), French majoration pour âge, provincial child benefits, Japanese 70+ bands and 世帯合算, German allowances for dependants (the user enters them from their Krankenkasse), Spanish CAPI asset test, Singapore Baby Gift top-ups for children born before April 2027, legal aid case-type and merits tests, German PKH assets.
 - UK and Korean student loans and UK/JP child benefit have their own OIYO tools; say so instead of guessing.
