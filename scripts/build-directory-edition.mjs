@@ -130,7 +130,7 @@ const TOOL_MAP = {
   "oiyo-world-employer-cost-guide": /^calculate_(jp|uk|us|es)_employer_cost$/,
   "oiyo-world-company-calendar": /^check_((jp|uk|us|fr)_company_calendar|world_company_calendar)$/,
   "oiyo-world-einvoice-guide": /^(check_fr_einvoicing|calculate_jp_invoice_transition|check_es_verifactu)$/,
-  "oiyo-world-tax-residency-guide": /^check_(us|uk|es|tw|jp|fr)_residency$/,
+  "oiyo-world-tax-residency-guide": /^check_((us|uk|es|tw|jp|fr)_residency|world_tax_residency)$/,
   "oiyo-world-take-home-guide": /^calculate_(uk|us|jp|fr|es)_take_home$/,
   "oiyo-world-withholding-guide": /^check_(jp|us|fr|es|tw|de|kr|uk|cn|sg|ca|au)_withholding$/,
   "oiyo-world-corporate-tax-guide": /^calculate_(jp|uk|us|fr|es|de)_corporate_tax$/,
