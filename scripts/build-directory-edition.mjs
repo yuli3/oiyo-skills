@@ -126,7 +126,7 @@ const TOOL_MAP = {
   "oiyo-world-tenancy-guide": /^(check_jp_rental_deposit_notice|check_uk_tenancy_deposit_notice|check_us_security_deposit_notice|check_fr_deposit_notice_irl|check_es_fianza_preaviso|check_cn_rental_contract_deposit|check_tw_rental_deposit_termination)$/,
   "oiyo-world-consumer-guide": /^(check_jp_cooling_off|check_uk_cancellation_period|check_fr_retractation|check_es_desistimiento|check_cn_7day_return|check_tw_7day_cancellation|check_us_cooling_off)$/,
   "oiyo-world-inheritance-guide": /^(calculate_jp_inheritance_gift_tax|calculate_uk_inheritance_tax|check_us_estate_gift_exclusion|calculate_fr_droits_succession|check_tw_estate_tax_deadline|calculate_cn_inheritance_shares|calculate_sg_intestate_succession|get_ca_estate_return_deadlines|check_au_inherited_house_cgt)$/,
-  "oiyo-world-claims-guide": /^(check_jp_limitation_small_claims|check_uk_limitation_small_claims|check_ca_limitation_small_claims|check_fr_prescription|check_tw_limitation_small_claims|check_cn_small_claims)$/,
+  "oiyo-world-claims-guide": /^(check_jp_limitation_small_claims|check_uk_limitation_small_claims|check_ca_limitation_small_claims|check_fr_prescription|check_tw_limitation_small_claims|check_cn_small_claims|check_world_limitation_small_claims)$/,
   "oiyo-world-employer-cost-guide": /^calculate_(jp|uk|us|es)_employer_cost$/,
   "oiyo-world-company-calendar": /^check_(jp|uk|us|fr)_company_calendar$/,
   "oiyo-world-einvoice-guide": /^(check_fr_einvoicing|calculate_jp_invoice_transition|check_es_verifactu)$/,
