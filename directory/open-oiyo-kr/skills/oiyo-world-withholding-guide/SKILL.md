@@ -26,7 +26,7 @@ NTA タックスアンサー No.2884 (令和8年4月1日現在); IRS Withholding
 
 ## OIYO MCP tools
 
-This plugin connects the read-only OIYO calculator MCP server (`oiyo-lite`). Take every number and date from these tools: The tools below run through `run_oiyo_tool` (tool name plus its arguments); read the input schema first with `describe_oiyo_tool`.
+This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculations`). Take every number and date from these tools:
 
 | Tool | What it does |
 | --- | --- |
