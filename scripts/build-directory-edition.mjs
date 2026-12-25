@@ -29,6 +29,7 @@ const EXCLUDED = {
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
   "open-accounting-team": "team skill; full edition first (gasyeolsan script)",
   "open-finance-team": "team skill; full edition first (cash-forecast script)",
+  "open-money-desk": "full edition first (backtest and risk scripts)",
   "open-sales-team": "team skill; full edition first (pipeline script)",
   "open-hr-team": "team skill; full edition first",
   "open-management-team": "team skill; full edition first",

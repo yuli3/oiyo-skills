@@ -50,6 +50,7 @@
     "open-game-studio": { "domains": ["make"], "countries": [] },
     "open-hr-team": { "domains": ["labor", "business"], "countries": ["kr"] },
     "open-management-team": { "domains": ["business"], "countries": ["kr"] },
+    "open-money-desk": { "domains": ["money", "tax"], "countries": ["kr", "us"] },
     "open-sales-team": { "domains": ["business"], "countries": ["kr"] },
     "oiyo-second-brain-setup": { "domains": ["make"], "countries": [] },
     "oiyo-sg-guide": { "domains": ["tax", "labor"], "countries": ["sg"] },

@@ -27,7 +27,7 @@
     {
       "name": "open-oiyo-kr",
       "source": "./plugins/open-oiyo-kr",
-      "description": "Open OIYO Skills for Korea: 15 tax, work and everyday-law guide skills that cover Korea, with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Korea: 16 tax, work and everyday-law guide skills that cover Korea, with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "kr",
@@ -51,7 +51,7 @@
     {
       "name": "open-oiyo-us",
       "source": "./plugins/open-oiyo-us",
-      "description": "Open OIYO Skills for United States: 19 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for United States: 20 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "us",
@@ -171,7 +171,7 @@
     {
       "name": "open-oiyo-tax",
       "source": "./plugins/open-oiyo-tax",
-      "description": "Open OIYO Skills, Tax & accounting: 28 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
+      "description": "Open OIYO Skills, Tax & accounting: 29 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "tax",
@@ -207,7 +207,7 @@
     {
       "name": "open-oiyo-money",
       "source": "./plugins/open-oiyo-money",
-      "description": "Open OIYO Skills, Personal finance & buying a home: 4 skills. Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home. Uses the read-only OIYO calculator MCP server.",
+      "description": "Open OIYO Skills, Personal finance & buying a home: 5 skills. Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "money",
