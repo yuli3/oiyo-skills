@@ -7,6 +7,7 @@ import { depreciation, leaseSchedule, bondSchedule, externalAuditCheck, ACCT_NOT
 import { deferredTax, materiality, musSample, attributeSample, AUDIT_DEFERRED_NOTE, AUDIT_DEFERRED_AS_OF } from "./kr-audit-deferred-2026.mjs";
 import { withholdingStatement, studentLoanRepayment, bookVsEstimate, exemptBusinessReport, pensionIncomeChoice, NTS_PACK_NOTE, NTS_PACK_AS_OF } from "./kr-nts-pack-2026.mjs";
 import { corpTax, entertainmentLimit, CORP_TAX_AS_OF, CORP_TAX_NOTE } from "./kr-corp-tax-2026.mjs";
+import { krDepreciation } from "./kr-tax-depreciation-2026.mjs";
 import { simplifiedWithholding, joinLeaveMonths, PAYROLL_MONTH_AS_OF } from "./kr-payroll-month-2026.mjs";
 import { midYearLeaver, LEAVER_AS_OF } from "./kr-midyear-leaver-2026.mjs";
 import { valueUnlistedShares, familyBusinessInheritance, incorporationConversion, dcfValuation, dcfSensitivity, wacc, ADVISORY_AS_OF } from "./kr-advisory-2026.mjs";
@@ -23,6 +24,7 @@ const EXAMPLES = {
   "card-credit": { cardSales: 300000000, priorYearSupply: 500000000, corp: false, usedThisYear: 0 },
   "bad-debt": { amount: 11000000, supplied: "2025-03-10", confirmed: "2026-11-20" },
   depreciation: { cost: 10000000, residual: 0, years: 5, method: "straight", firstMonths: 12 },
+  "tax-life": { basis: "industry", ksic: "62", cost: 10000000, method: "straight" },
   lease: { payment: 1000000, periods: 3, rate: 0.05, advance: false, directCost: 0 },
   bond: { face: 100000000, couponRate: 0.05, marketRate: 0.06, periods: 3 },
   audit: { listed: false, llc: false, assets: 13000000000, liabilities: 8000000000, revenue: 5000000000, employees: 20, members: 0 },
@@ -58,6 +60,7 @@ else if (tool === "penalty") result = { ...taxPenalty(input, new Date().toISOStr
 else if (tool === "deemed-input") result = { ...deemedInputCredit(input), note: VAT_CREDIT_NOTE, vatCreditAsOf: VAT_CREDIT_AS_OF };
 else if (tool === "card-credit") result = { ...cardSalesCredit(input), note: VAT_CREDIT_NOTE, vatCreditAsOf: VAT_CREDIT_AS_OF };
 else if (tool === "bad-debt") result = { ...badDebtCredit(input), note: VAT_CREDIT_NOTE, vatCreditAsOf: VAT_CREDIT_AS_OF };
+else if (tool === "tax-life") result = krDepreciation(input);
 else if (tool === "depreciation") result = { ...depreciation(input.cost, input.residual, input.years, input.method, input.firstMonths), note: ACCT_NOTE, acctAsOf: ACCT_AS_OF };
 else if (tool === "lease") result = { ...leaseSchedule(input.payment, input.periods, input.rate, input.advance, input.directCost), note: ACCT_NOTE, acctAsOf: ACCT_AS_OF };
 else if (tool === "bond") result = { ...bondSchedule(input.face, input.couponRate, input.marketRate, input.periods), note: ACCT_NOTE, acctAsOf: ACCT_AS_OF };

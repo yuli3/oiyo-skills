@@ -12,7 +12,7 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 1. MCP 서버 `https://api.oiyo.net/mcp`(Registry 이름 `io.github.yuli3/oiyo-calculations`)가 연결돼 있으면 그 도구를 쓴다.
    - `value_kr_unlisted_shares`, `calculate_kr_family_business_deduction`, `calculate_kr_incorporation_conversion`, `calculate_dcf_valuation`
 2. 코드 실행이 되면 이 스킬의 스크립트를 쓴다: `node scripts/calc.mjs <도구> '<JSON 입력>'` (Node 22 이상, 의존성 없음).
-   - 도구: `unlisted-shares`, `family-business`, `incorporation-conversion`, `dcf`, `wacc`, `corp-tax`(법인세 어림과 세무조정 한도), `entertainment`(기업업무추진비 한도), `penalty`(무신고·과소신고·납부지연·원천세 가산세와 감면), `depreciation`·`lease`·`bond`(결산 상각표), `audit`(다음 해 외부감사 대상 판정), `deferred-tax`(이연법인세), `materiality`·`sample`(감사 중요성·표본 크기), `deemed-input`·`card-credit`·`bad-debt`(부가세 공제), `withholding-statement`(지급명세서 기한·가산세), `student-loan`(학자금 의무상환), `book-vs-estimate`(장부 vs 추계), `exempt-report`(사업장현황신고), `pension-income`(사적연금 분리 vs 종합), `withholding-table`(근로소득 간이세액표 월 원천징수), `join-leave`(입사·퇴사 달 4대보험), `leaver`(중도퇴사 연말정산 vs 5월 신고). 입력 예시는 `node scripts/calc.mjs help`.
+   - 도구: `unlisted-shares`, `family-business`, `incorporation-conversion`, `dcf`, `wacc`, `corp-tax`(법인세 어림과 세무조정 한도), `entertainment`(기업업무추진비 한도), `penalty`(무신고·과소신고·납부지연·원천세 가산세와 감면), `depreciation`·`lease`·`bond`(결산 상각표), `tax-life`(법인세법 내용연수·상각률·첫해 상각범위액), `audit`(다음 해 외부감사 대상 판정), `deferred-tax`(이연법인세), `materiality`·`sample`(감사 중요성·표본 크기), `deemed-input`·`card-credit`·`bad-debt`(부가세 공제), `withholding-statement`(지급명세서 기한·가산세), `student-loan`(학자금 의무상환), `book-vs-estimate`(장부 vs 추계), `exempt-report`(사업장현황신고), `pension-income`(사적연금 분리 vs 종합), `withholding-table`(근로소득 간이세액표 월 원천징수), `join-leave`(입사·퇴사 달 4대보험), `leaver`(중도퇴사 연말정산 vs 5월 신고). 입력 예시는 `node scripts/calc.mjs help`.
 3. 둘 다 안 되면 계산하지 말고, 웹 계산기 링크(아래)를 주고 필요한 입력을 정리해 준다.
 
 ## 진행 순서
@@ -55,6 +55,7 @@ description: 한국 세무·회계 실무 상담 보조. 비상장주식 보충�
 - `bond`: 유효이자율법. 할인·할증 여부와 해마다 차금 상각액.
 - `audit`: 상장이면 대상, 자산 또는 매출 500억 원 이상이면 대상, 그 밖에는 자산 120억·부채 70억·매출 100억·종업원 100명 중 2개 이상(유한회사는 사원 50명을 더해 3개 이상)이면 대상.
 - 세무상 상각 한도(법인세법 제23조)와 회계 상각은 다를 수 있다고 말하고, 감사인 선임은 회사가 직접 한다.
+- `tax-life`: 세법 내용연수. 건물·차량·비품은 `basis: building`과 `row`(별표 5 제1~4호, 공장·창고 등은 `special`), 그 밖의 자산은 `basis: industry`와 한국표준산업분류 중분류 2자리 `ksic`(별표 6). 기준내용연수 ±25% 안에서 신고한 연수(`reportedYears`)가 없으면 기준내용연수를 쓴다(시행령 제28조). 업종 단서가 나오면 그대로 알려 주고, 월할·1년 미만 사업연도는 계산하지 않는다고 말한다.
 
 ## 이연법인세와 감사 계획 (deferred-tax · materiality · sample)
 
