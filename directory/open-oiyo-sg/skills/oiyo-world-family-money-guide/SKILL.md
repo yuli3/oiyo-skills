@@ -1,9 +1,9 @@
 ---
 name: oiyo-world-family-money-guide
-description: Use when someone asks about child benefit (US Child Tax Credit, German Kindergeld, Canada child benefit, Australian Family Tax Benefit A, French allocations familiales, Spanish complemento de ayuda para la infancia, China's 育儿补贴, Taiwan's 育兒津貼, Singapore's SG Child Support Package), student loan repayments (US RAP, Japan JASSO income-linked, German BAföG, China's 国家助学贷款, Taiwan's 就學貸款, Canada Student Loans with the Repayment Assistance Plan, France's prêt étudiant garanti par l'État, Singapore's MOE Tuition Fee Loan), caps on medical costs (US ACA out-of-pocket maximum, Japan 高額療養費 from Aug 2026, German Zuzahlung Belastungsgrenze, Australian Medicare Safety Nets 2026, England prescription charges and prepayment certificates 2026/27, French franchises médicales and participations forfaitaires, Spanish copago farmacéutico from May 2026) or legal aid eligibility (Japan 法テラス, French aide juridictionnelle, England and Wales civil legal aid, German Prozesskostenhilfe, US LSC income limits). Computes from official pages; does not check eligibility or file claims.
+description: Use when someone asks about child benefit (US Child Tax Credit, German Kindergeld, Canada child benefit, Australian Family Tax Benefit A, French allocations familiales, Spanish complemento de ayuda para la infancia, China's 育儿补贴, Taiwan's 育兒津貼, Singapore's SG Child Support Package), student loan repayments (US RAP, Japan JASSO income-linked, German BAföG, China's 国家助学贷款, Taiwan's 就學貸款, Canada Student Loans with the Repayment Assistance Plan, France's prêt étudiant garanti par l'État, Singapore's MOE Tuition Fee Loan), caps on medical costs (US ACA out-of-pocket maximum, Japan 高額療養費 from Aug 2026, German Zuzahlung Belastungsgrenze, Australian Medicare Safety Nets 2026, England prescription charges and prepayment certificates 2026/27, French franchises médicales and participations forfaitaires, Spanish copago farmacéutico from May 2026), household energy bills at regulated prices (Great Britain Ofgem price cap Oct 2026 to Mar 2027) or legal aid eligibility (Japan 法テラス, French aide juridictionnelle, England and Wales civil legal aid, German Prozesskostenhilfe, US LSC income limits). Computes from official pages; does not check eligibility or file claims.
 ---
 
-# Family money: child benefit, student loans, medical cost caps, legal aid (OIYO)
+# Family money: child benefit, student loans, medical cost caps, legal aid, energy bills (OIYO)
 
 Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer an amount from memory. As-of dates: `CHILD_BENEFIT_AS_OF`, `LOANS_MEDICAL_AS_OF`, `STUDENT_LOAN2_AS_OF` and `AID_AS_OF` in the four libs. Pages: OIYO Tools and their linked country pages.
 
@@ -16,13 +16,13 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Steps
 
-1. Identify the topic (`child`, `studentLoan`, `medical`, `legalAid`), the country and the inputs the lib names.
+1. Identify the topic (`child`, `studentLoan`, `medical`, `legalAid`, `energy`), the country and the inputs the lib names.
 2. Run the matching tool from **OIYO MCP tools** below, e.g. `{"topic":"studentLoan","country":"us","agi":60000,"dependents":1}` or `{"topic":"medical","country":"jp","band":"u","totalMedicalCost":1000000}`.
 3. Answer in the user's language: the amount, each item's `text` and `cite`, what was not checked, and a last line saying this is general information.
 
 ## Sources
 
-IRS Rev. Proc. 2025-32; BMBFSFJ Kindergeld; CRA CCB; DSS rates list 1 July 2026; CAF barème; Edfinancial and Illinois AG on RAP; JASSO 所得連動返還方式; Deutsches Studierendenwerk BAföG FAQ 01/2026; HealthCare (US Marketplace) out-of-pocket maximum; 港区 令和8年8月 高額療養費; BMG Belastungsgrenze; MBS Online Medicare Safety Net thresholds 1 January 2026; NHSBSA prescription prepayment certificates; Service-Public frais médicaux 16 septembre 2026; Real Decreto-ley 11/2026 (BOE); Ministerio de Inclusión CAPI 2026; 国务院 育儿补贴制度实施方案; 行政院 少子女化對策; LifeSG SG Child Support Package; 法テラス; Service-Public aide juridictionnelle; GOV UK civil legal aid means testing; PKHB 2026 and § 115 ZPO; LSC income guidelines 2026.
+IRS Rev. Proc. 2025-32; BMBFSFJ Kindergeld; CRA CCB; DSS rates list 1 July 2026; CAF barème; Edfinancial and Illinois AG on RAP; JASSO 所得連動返還方式; Deutsches Studierendenwerk BAföG FAQ 01/2026; HealthCare (US Marketplace) out-of-pocket maximum; 港区 令和8年8月 高額療養費; BMG Belastungsgrenze; MBS Online Medicare Safety Net thresholds 1 January 2026; NHSBSA prescription prepayment certificates; Service-Public frais médicaux 16 septembre 2026; Real Decreto-ley 11/2026 (BOE); Ofgem energy price cap announcements 26 Aug and 25 Nov 2026; Ministerio de Inclusión CAPI 2026; 国务院 育儿补贴制度实施方案; 行政院 少子女化對策; LifeSG SG Child Support Package; 法テラス; Service-Public aide juridictionnelle; GOV UK civil legal aid means testing; PKHB 2026 and § 115 ZPO; LSC income guidelines 2026.
 
 ## OIYO MCP tools
 
