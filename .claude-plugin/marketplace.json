@@ -111,7 +111,7 @@
     {
       "name": "open-oiyo-cn",
       "source": "./plugins/open-oiyo-cn",
-      "description": "Open OIYO Skills for Mainland China: 13 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Mainland China: 14 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "cn",
@@ -123,7 +123,7 @@
     {
       "name": "open-oiyo-tw",
       "source": "./plugins/open-oiyo-tw",
-      "description": "Open OIYO Skills for Taiwan: 14 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Taiwan: 15 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "tw",
@@ -135,7 +135,7 @@
     {
       "name": "open-oiyo-sg",
       "source": "./plugins/open-oiyo-sg",
-      "description": "Open OIYO Skills for Singapore: 10 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Singapore: 11 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "sg",
@@ -147,7 +147,7 @@
     {
       "name": "open-oiyo-ca",
       "source": "./plugins/open-oiyo-ca",
-      "description": "Open OIYO Skills for Canada: 12 tax, work and everyday-law guide skills that cover Canada, with the read-only Canada calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Canada: 13 tax, work and everyday-law guide skills that cover Canada, with the read-only Canada calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "ca",
@@ -159,7 +159,7 @@
     {
       "name": "open-oiyo-au",
       "source": "./plugins/open-oiyo-au",
-      "description": "Open OIYO Skills for Australia: 12 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Australia: 13 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "au",

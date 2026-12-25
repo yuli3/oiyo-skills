@@ -128,7 +128,7 @@ const TOOL_MAP = {
   "oiyo-world-inheritance-guide": /^(calculate_jp_inheritance_gift_tax|calculate_uk_inheritance_tax|check_us_estate_gift_exclusion|calculate_fr_droits_succession|check_tw_estate_tax_deadline|calculate_cn_inheritance_shares|calculate_sg_intestate_succession|get_ca_estate_return_deadlines|check_au_inherited_house_cgt)$/,
   "oiyo-world-claims-guide": /^(check_jp_limitation_small_claims|check_uk_limitation_small_claims|check_ca_limitation_small_claims|check_fr_prescription|check_tw_limitation_small_claims|check_cn_small_claims|check_world_limitation_small_claims)$/,
   "oiyo-world-employer-cost-guide": /^calculate_(jp|uk|us|es)_employer_cost$/,
-  "oiyo-world-company-calendar": /^check_(jp|uk|us|fr)_company_calendar$/,
+  "oiyo-world-company-calendar": /^check_((jp|uk|us|fr)_company_calendar|world_company_calendar)$/,
   "oiyo-world-einvoice-guide": /^(check_fr_einvoicing|calculate_jp_invoice_transition|check_es_verifactu)$/,
   "oiyo-world-tax-residency-guide": /^check_(us|uk|es|tw|jp|fr)_residency$/,
   "oiyo-world-take-home-guide": /^calculate_(uk|us|jp|fr|es)_take_home$/,
