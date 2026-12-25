@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Small check for a browser game: about a minute, no human needed.
-//   node check.mjs <game folder | http(s) URL> [--keys "Enter ArrowRight:1.5 Space wait:1"] [--out <dir>] [--no-sound]
+//   node check.mjs <game folder | http(s) URL> [--keys "Enter ArrowRight:1.5 Space wait:1"] [--root "<selector>"] [--out <dir>] [--no-sound]
+// --root: the game's own element, when it sits in a site page with a header, menus and an article. The phone and text rows
+//   then look only inside it, and every run waits for it (a lazy island mounts late).
 // Rows: boots · blank · responds · frozen · phone (375px fit, no scroll, 44px targets) · text (size, off-screen, overlap)
 //       · emoji (in source) · figures (?scene=figures shot) · sound (every cue rendered offline and measured).
 // Writes <out>/check.json and screenshots (default <game>/evidence). Exit code 1 when a row fails.
@@ -11,10 +13,11 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
-const target = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--keys' && args[args.indexOf(a) - 1] !== '--out');
-if (!target) { console.error('usage: node check.mjs <game folder | URL> [--keys "..."] [--out dir] [--no-sound]'); process.exit(2); }
+const target = args.find((a) => !a.startsWith('--') && !['--keys', '--root'].includes(args[args.indexOf(a) - 1]) && args[args.indexOf(a) - 1] !== '--out');
+if (!target) { console.error('usage: node check.mjs <game folder | URL> [--keys "..."] [--root sel] [--out dir] [--no-sound]'); process.exit(2); }
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const keys = opt('--keys', 'Enter ArrowRight:1 ArrowDown:1 Space wait:1');
+const rootSel = opt('--root', null);
 const isUrl = /^https?:\/\//.test(target);
 const out = path.resolve(opt('--out', isUrl ? 'evidence' : path.join(target, 'evidence')));
 const rows = [];
@@ -172,20 +175,32 @@ if (!pw) { console.error('not_assessed: Playwright not found. Install it: npm i 
 await mkdir(out, { recursive: true });
 const srv = isUrl ? null : await serve(target);
 const base = isUrl ? target : srv.url;
-const launch = { headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox'] };
+const launch = { headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--enable-unsafe-swiftshader'] }; // WebGL without a GPU
 let browser;
 try { browser = await pw.chromium.launch(launch); }
 catch { browser = await pw.chromium.launch({ ...launch, executablePath: process.env.CHROME_PATH || '/opt/pw-browsers/chromium' }).catch(() => null); }
 if (!browser) { row('boots', 'not_assessed', 'no headless Chromium: npx playwright install chromium'); await writeFile(path.join(out, 'check.json'), JSON.stringify({ rows }, null, 2)); process.exit(3); }
+
+// Open the page and, inside a site, wait until the game itself is drawn.
+async function open(page, url, settle) {
+  await page.goto(url, { waitUntil: 'load' });
+  if (rootSel) {
+    await page.locator(rootSel).first().scrollIntoViewIfNeeded({ timeout: 15000 }).catch(() => {});
+    await page.locator(`${rootSel} canvas, ${rootSel} button`).first().waitFor({ timeout: 15000 }).catch(() => {});
+  }
+  await page.waitForTimeout(settle);
+}
 
 try {
   // Desktop run
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push('uncaught: ' + e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  await page.goto(base, { waitUntil: 'load' });
-  await page.waitForTimeout(1200);
+  page.on('console', (m) => { if (m.type() !== 'error') return;
+    // A blocked advert or tracker on the host page is not the game's fault.
+    const from = m.location()?.url; if (/^https?:/.test(from || '') && new URL(from).origin !== new URL(base).origin) return;
+    errors.push('console: ' + m.text()); });
+  await open(page, base, 1200);
   await page.screenshot({ path: path.join(out, 'title.png') });
   const s0 = await snap(page);
   const hasHooks = await page.evaluate(() => !!(window.game && typeof window.game.press === 'function'));
@@ -197,11 +212,11 @@ try {
   const bad = errors.filter((e) => !/favicon/.test(e));
   row('boots', bad.length ? 'fail' : 'pass', bad.length ? bad.slice(0, 3).join(' | ') : 'no errors');
   if (s1.canvas === 'unreadable' || (s1.canvas === null && !s1.dom)) row('blank', 'not_assessed', 'canvas not readable (WebGL without preserveDrawingBuffer?): look at play.png');
+  else if (s1.variance === 0 && s1.dom) row('blank', 'look', 'the canvas reads back as one flat colour (WebGL does this without preserveDrawingBuffer): look at play.png');
   else row('blank', s1.canvas !== null && s1.variance < 4 && !s1.dom ? 'fail' : 'pass', s1.variance !== null ? `screen variance ${s1.variance.toFixed(0)}` : 'DOM page');
 
   // Responds: the same wait with no input should give a different picture than the keyed run.
-  await page.goto(base, { waitUntil: 'load' });
-  await page.waitForTimeout(1200);
+  await open(page, base, 1200);
   const c0 = await snap(page);
   const waitOnly = keys.split(/\s+/).reduce((t, k) => t + (k.startsWith('wait:') ? +k.slice(5) : k.includes(':') ? +k.split(':')[1] : 0.08), 0);
   await page.waitForTimeout(waitOnly * 1000);
@@ -215,8 +230,7 @@ try {
 
   // Figures
   const sep = base.includes('?') ? '&' : '?';
-  await page.goto(base + sep + 'scene=figures', { waitUntil: 'load' });
-  await page.waitForTimeout(800);
+  await open(page, base + sep + 'scene=figures', 800);
   await page.screenshot({ path: path.join(out, 'figures.png') });
   const figScene = await page.evaluate(() => window.game?.scene ?? null);
   row('figures', figScene === 'figures' ? 'look' : 'not_assessed', figScene === 'figures' ? 'figures.png: look at it, every kind needs its own outline' : 'no ?scene=figures support');
@@ -228,22 +242,23 @@ try {
   // Phone run
   const ctx = await browser.newContext({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   const ph = await ctx.newPage();
-  await ph.goto(base, { waitUntil: 'load' });
-  await ph.waitForTimeout(1000);
+  await open(ph, base, 1000);
   await ph.screenshot({ path: path.join(out, 'phone.png') });
-  const fit = await ph.evaluate(() => {
+  if (rootSel && !(await ph.locator(rootSel).count())) row('root', 'fail', `nothing matches ${rootSel}`);
+  const fit = await ph.evaluate((sel) => {
+    const root = (sel && document.querySelector(sel)) || document;
     const vw = innerWidth, vh = innerHeight, issues = [];
     if (document.documentElement.scrollWidth > vw + 1) issues.push(`sideways scroll (${document.documentElement.scrollWidth}px wide)`);
-    const big = [...document.querySelectorAll('canvas')].sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0];
+    const big = [...root.querySelectorAll('canvas')].sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0];
     if (big) { const r = big.getBoundingClientRect(); if (r.bottom > vh + 1 || r.right > vw + 1) issues.push(`playfield runs off the first screen (${Math.round(r.width)}x${Math.round(r.height)} at ${Math.round(r.top)})`); }
-    const small = [...document.querySelectorAll('button, a, [role=button], input, select')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.width < 44 || r.height < 44) && getComputedStyle(e).visibility !== 'hidden'; });
+    const small = [...root.querySelectorAll('button, a, [role=button], input, select')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.width < 44 || r.height < 44) && getComputedStyle(e).visibility !== 'hidden'; });
     if (small.length) issues.push(`${small.length} touch targets under 44px (${small.slice(0, 3).map((e) => e.textContent.trim().slice(0, 12) || e.tagName).join(', ')})`);
     return issues;
-  });
+  }, rootSel);
   row('phone', fit.length ? 'fail' : 'pass', fit.length ? fit.join(' · ') : '375px: fits, no sideways scroll, targets 44px+ (canvas-drawn buttons: check phone.png)');
-  const txt = await ph.evaluate(() => {
+  const txt = await ph.evaluate((sel) => {
     const vw = innerWidth, vh = innerHeight, boxes = [], issues = [];
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker((sel && document.querySelector(sel)) || document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const n = walker.currentNode; if (!n.textContent.trim()) continue;
       const el = n.parentElement, cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
@@ -257,7 +272,7 @@ try {
       if (w > 0 && h > 0 && w * h > 0.25 * Math.min(a.width * a.height, b.width * b.height)) { issues.push('two texts overlap'); i = boxes.length; break; }
     }
     return { issues, count: boxes.length };
-  });
+  }, rootSel);
   row('text', txt.issues.length ? 'fail' : txt.count ? 'pass' : 'look', txt.count ? (txt.issues.slice(0, 4).join(' · ') || `${txt.count} DOM texts ok at 375px`) : 'text is drawn on canvas: check phone.png for size (12px+), clipping and overlap');
   await ctx.close();
 
