@@ -62,6 +62,7 @@
     "oiyo-world-abroad-money-guide": { "domains": ["abroad", "money"], "countries": ["au", "ca", "us", "jp", "uk"] },
     "oiyo-world-claims-guide": { "domains": ["life-law"], "countries": ["jp", "uk", "us", "fr", "tw", "cn", "sg", "ca", "au"] },
     "oiyo-world-self-employed-guide": { "domains": ["business", "tax"], "countries": ["de", "tw", "sg", "au"] },
+    "oiyo-world-parcel-import-guide": { "domains": ["money"], "countries": ["jp", "uk", "ca", "de", "fr", "es", "au", "sg", "cn", "tw"] },
     "oiyo-world-company-calendar": { "domains": ["business", "tax"], "countries": ["jp", "uk", "us", "fr", "cn", "tw", "sg", "ca", "au"] },
     "oiyo-world-consumer-guide": { "domains": ["life-law"], "countries": ["jp", "uk", "fr", "es", "cn", "tw", "us"] },
     "oiyo-world-corporate-tax-guide": { "domains": ["tax", "business"], "countries": ["jp", "uk", "us", "fr", "es", "de"] },

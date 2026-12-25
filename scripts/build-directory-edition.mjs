@@ -129,6 +129,7 @@ const TOOL_MAP = {
   "oiyo-world-claims-guide": /^(check_jp_limitation_small_claims|check_uk_limitation_small_claims|check_ca_limitation_small_claims|check_fr_prescription|check_tw_limitation_small_claims|check_cn_small_claims|check_world_limitation_small_claims)$/,
   "oiyo-world-employer-cost-guide": /^calculate_(jp|uk|us|es)_employer_cost$/,
   "oiyo-world-self-employed-guide": /^calculate_world_self_employed_tax$/,
+  "oiyo-world-parcel-import-guide": /^calculate_world_parcel_import_duty$/,
   "oiyo-world-company-calendar": /^check_((jp|uk|us|fr)_company_calendar|world_company_calendar)$/,
   "oiyo-world-einvoice-guide": /^(check_fr_einvoicing|calculate_jp_invoice_transition|check_es_verifactu)$/,
   "oiyo-world-tax-residency-guide": /^check_((us|uk|es|tw|jp|fr)_residency|world_tax_residency)$/,
