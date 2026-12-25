@@ -99,7 +99,7 @@
     {
       "name": "open-oiyo-de",
       "source": "./plugins/open-oiyo-de",
-      "description": "Open OIYO Skills for Germany: 13 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Germany: 14 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "de",
@@ -111,7 +111,7 @@
     {
       "name": "open-oiyo-cn",
       "source": "./plugins/open-oiyo-cn",
-      "description": "Open OIYO Skills for Mainland China: 14 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Mainland China: 15 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "cn",
@@ -135,7 +135,7 @@
     {
       "name": "open-oiyo-sg",
       "source": "./plugins/open-oiyo-sg",
-      "description": "Open OIYO Skills for Singapore: 11 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "description": "Open OIYO Skills for Singapore: 12 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "sg",

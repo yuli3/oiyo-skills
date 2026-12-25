@@ -77,7 +77,7 @@
     "oiyo-world-local-rules-guide": { "domains": ["tax", "labor", "life-law"], "countries": ["de", "cn", "tw", "fr", "es", "uk", "us", "ca", "au", "sg"] },
     "oiyo-world-parental-pay-guide": { "domains": ["labor"], "countries": ["uk", "jp", "de"] },
     "oiyo-world-take-home-guide": { "domains": ["labor", "tax"], "countries": ["jp", "uk", "us", "fr", "es"] },
-    "oiyo-world-tax-residency-guide": { "domains": ["tax", "abroad"], "countries": ["us", "uk", "es", "tw", "jp", "fr"] },
+    "oiyo-world-tax-residency-guide": { "domains": ["tax", "abroad"], "countries": ["us", "uk", "es", "tw", "jp", "fr", "de", "cn", "sg"] },
     "oiyo-world-tax-season-guide": { "domains": ["tax"], "countries": ["us", "jp", "ca", "au"] },
     "oiyo-world-tenancy-guide": { "domains": ["life-law"], "countries": ["jp", "uk", "us", "fr", "es", "cn", "tw"] },
     "oiyo-world-withholding-guide": { "domains": ["tax", "abroad", "business"], "countries": ["jp", "us", "fr", "es", "tw", "de", "kr", "uk", "cn", "sg", "ca", "au"] }
