@@ -138,7 +138,7 @@ const TOOL_MAP = {
   "oiyo-world-corporate-tax-guide": /^calculate_(jp|uk|us|fr|es|de)_corporate_tax$/,
   "oiyo-world-home-purchase-guide": /^calculate_(uk|jp|fr|es|cn)_home_purchase_tax$/,
   "oiyo-world-home-loan-guide": /^(calculate_world_mortgage_rules|calculate_world_home_purchase_or_sale_tax)$/,
-  "oiyo-world-family-money-guide": /^(calculate_world_child_benefit|calculate_world_student_loan_repayment|calculate_world_medical_cost_cap|check_world_legal_aid_eligibility|calculate_world_energy_bill|get_world_vaccination_schedule)$/,
+  "oiyo-world-family-money-guide": /^(calculate_world_child_benefit|calculate_world_student_loan_repayment|calculate_world_medical_cost_cap|check_world_legal_aid_eligibility|calculate_world_energy_bill|get_world_vaccination_schedule|calculate_world_vehicle_tax|calculate_world_child_support)$/,
   "oiyo-world-late-payment-guide": /^calculate_(de|fr|es|uk)_late_payment_b2b$/,
   "oiyo-world-parental-pay-guide": /^(calculate_uk_maternity_pay|calculate_uk_child_benefit|calculate_jp_childcare_leave_benefit|calculate_jp_child_allowance|calculate_de_elterngeld)$/,
   "oiyo-world-tax-season-guide": /^(estimate_us_tax_refund_2026|estimate_jp_kakutei_2026|calculate_ca_take_home|calculate_au_take_home)$/,
