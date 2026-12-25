@@ -5,7 +5,7 @@ description: 用于中国大陆个体工商户、小规模纳税人和小微企�
 
 # 中国税务与会计指南（OIYO）
 
-帮助在中国大陆经营的人了解**什么时候要做什么**，以及**按已公布的规则算出来是多少**。所有金额和日期都来自下方 OIYO MCP 工具，不要凭记忆计算。基准日期以各工具回答中的日期为准。网页：https://tools.oiyo.net/zh/china-tax-filing-calendar-2026/ 及相关工具。
+帮助在中国大陆经营的人了解**什么时候要做什么**，以及**按已公布的规则算出来是多少**。所有金额和日期都来自下方 OIYO MCP 工具，不要凭记忆计算。基准日期以各工具回答中的日期为准。网页：OIYO Tools 及相关工具。
 
 ## 界限（始终遵守）
 
@@ -66,4 +66,4 @@ description: 用于中国大陆个体工商户、小规模纳税人和小微企�
 | `get_cn_tax_calendar` | Chinese monthly/quarterly filing deadlines for 2026 from 税总办征科函〔2025〕64号 (15th, extended to 1/20, 2/24, 3/16, 4/20, 5/22, 8/17, 10/26,… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-如果没有合适的工具，把用户的问题原样交给 `find_oiyo_tools`。仍然没有或无法连接服务器时，不要凭记忆计算，改为提供 tools.oiyo.net 上对应的网页。
+如果没有合适的工具，把用户的问题原样交给 `find_oiyo_tools`。仍然没有或无法连接服务器时，不要凭记忆计算，改为提供 OIYO Tools 上对应的网页。

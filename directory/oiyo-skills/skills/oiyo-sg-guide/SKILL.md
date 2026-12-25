@@ -5,7 +5,7 @@ description: Use for general questions about Singapore income tax (IRAS resident
 
 # Singapore guide (OIYO)
 
-Helps employees and small employers with **income tax, CPF contributions and notice periods** in Singapore. Every amount and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/en/singapore-income-tax-calculator/, /en/singapore-cpf-contribution-calculator-2026/, /en/singapore-notice-period-calculator/.
+Helps employees and small employers with **income tax, CPF contributions and notice periods** in Singapore. Every amount and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -32,7 +32,7 @@ The field names here are hints from the web tools; the MCP tool's own input sche
 
 ## Sources
 
-IRAS individual income tax rates (last updated 27 April 2026); cpf.gov.sg: contribution rates for senior workers from 1 January 2026 (updated 16 Jun 2026), CPF-related changes in 2026 (updated 7 Oct 2026); mom.gov.sg Termination with notice (updated 22 April 2026).
+IRAS individual income tax rates (last updated 27 April 2026); CPF Board: contribution rates for senior workers from 1 January 2026 (updated 16 Jun 2026), CPF-related changes in 2026 (updated 7 Oct 2026); MOM Termination with notice (updated 22 April 2026).
 
 ## OIYO MCP tools
 
@@ -45,4 +45,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_sg_notice_period` | Singapore notice period when the contract is silent (Employment Act): 1 day under 26 weeks, 1 week to under 2 years, 2 weeks to under 5… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

@@ -5,7 +5,7 @@ description: 한국의 생활 지원금·노동권 길잡이. 상황을 듣고 �
 
 # 지원금·노동권 길잡이 (OIYO)
 
-받을 수 있는 돈을 놓치지 않게 돕는다. 숫자는 tools.oiyo.net과 같은 코드로만 계산하고, 암산하거나 기억으로 만든 금액·요율을 쓰지 않는다. 기준일은 각 도구 답에 나온다.
+받을 수 있는 돈을 놓치지 않게 돕는다. 숫자는 OIYO Tools과 같은 코드로만 계산하고, 암산하거나 기억으로 만든 금액·요율을 쓰지 않는다. 기준일은 각 도구 답에 나온다.
 
 ## 계산 경로 (위에서부터 쓸 수 있는 것)
 
@@ -58,46 +58,46 @@ description: 한국의 생활 지원금·노동권 길잡이. 상황을 듣고 �
 
 | 주제 | 웹 도구 |
 |---|---|
-| 근로·자녀장려금 | https://tools.oiyo.net/ko/work-child-incentive-calculator/ |
-| 출산휴가·배우자 출산휴가 급여 | https://tools.oiyo.net/ko/maternity-leave-pay-calculator/ |
-| 체불임금 대지급금 | https://tools.oiyo.net/ko/unpaid-wage-guarantee-calculator/ |
-| 산재 휴업급여 | https://tools.oiyo.net/ko/industrial-accident-leave-pay-calculator/ |
-| 월세 세액공제 | https://tools.oiyo.net/ko/monthly-rent-tax-credit-calculator/ |
-| 퇴직연금 DB·DC | https://tools.oiyo.net/ko/retirement-pension-db-dc-calculator/ |
-| 통상임금 | https://tools.oiyo.net/ko/ordinary-wage-calculator/ |
-| 포괄임금 고정 연장수당 | https://tools.oiyo.net/ko/fixed-overtime-pay-checker/ |
-| 종합부동산세 | https://tools.oiyo.net/ko/comprehensive-real-estate-tax-calculator/ |
-| 주택임대소득세 | https://tools.oiyo.net/ko/housing-rental-income-tax-calculator/ |
-| 노인장기요양 본인부담금 | https://tools.oiyo.net/ko/long-term-care-copay-calculator/ |
-| 부양가족 공제 판정 | https://tools.oiyo.net/ko/dependent-deduction-checker/ |
-| 주식 대주주 양도세 | https://tools.oiyo.net/ko/stock-major-shareholder-tax-calculator/ |
-| 해고예고수당 | https://tools.oiyo.net/ko/dismissal-notice-pay-calculator/ |
-| 휴업수당 | https://tools.oiyo.net/ko/shutdown-allowance-calculator/ |
-| 육아기 근로시간 단축 급여 | https://tools.oiyo.net/ko/reduced-hours-childcare-pay-calculator/ |
-| 수습 최저임금 | https://tools.oiyo.net/ko/probation-minimum-wage-checker/ |
-| 연차 사용촉진 날짜 | https://tools.oiyo.net/ko/annual-leave-promotion-planner/ |
-| 자진퇴사 실업급여 | https://tools.oiyo.net/ko/voluntary-quit-unemployment-checker/ |
-| 하도급대금 직접 지급 | https://tools.oiyo.net/ko/subcontract-direct-payment-checker/ |
-| 가족 차용증 이자 | https://tools.oiyo.net/ko/family-loan-interest-checker/ |
-| 부모 집 무상 거주 | https://tools.oiyo.net/ko/parent-house-free-use-gift-checker/ |
-| 가족 간 저가 양수도 | https://tools.oiyo.net/ko/family-low-price-sale-checker/ |
-| 상가 임대료 5% 상한 | https://tools.oiyo.net/ko/commercial-rent-increase-checker/ |
-| 중소기업 청년 감면 | https://tools.oiyo.net/ko/sme-youth-income-tax-reduction-calculator/ |
-| 노란우산공제 | https://tools.oiyo.net/ko/yellow-umbrella-deduction-calculator/ |
-| 일반 vs 간이과세 | https://tools.oiyo.net/ko/general-vs-simplified-vat-calculator/ |
-| 업무용 승용차 비용 | https://tools.oiyo.net/ko/business-car-expense-calculator/ |
-| 해외주식 vs 해외ETF | https://tools.oiyo.net/ko/overseas-stock-vs-etf-tax-calculator/ |
-| 오피스텔 주택 수 | https://tools.oiyo.net/ko/officetel-house-count-checker/ |
-| 입주권 vs 분양권 양도세 | https://tools.oiyo.net/ko/redevelopment-ticket-vs-presale-tax-calculator/ |
-| 상속주택 감정평가 vs 공시가격 | https://tools.oiyo.net/ko/inherited-house-appraisal-vs-official-price-calculator/ |
-| 사망 후 할 일 타임라인 | https://tools.oiyo.net/ko/after-death-checklist/ |
-| 상속·증여 신고기한 | https://tools.oiyo.net/ko/inheritance-gift-filing-deadline-calculator/ |
-| 청년월세 지원 | https://tools.oiyo.net/ko/youth-monthly-rent-support-checker/ |
-| 정책 주거대출 자격 | https://tools.oiyo.net/ko/policy-housing-loan-eligibility-checker/ |
-| 청약 특별공급 자격 | https://tools.oiyo.net/ko/special-supply-eligibility-checker/ |
-| 모음 | https://tools.oiyo.net/ko/benefit-rights-toolkit/ |
+| 근로·자녀장려금 | OIYO Tools |
+| 출산휴가·배우자 출산휴가 급여 | OIYO Tools |
+| 체불임금 대지급금 | OIYO Tools |
+| 산재 휴업급여 | OIYO Tools |
+| 월세 세액공제 | OIYO Tools |
+| 퇴직연금 DB·DC | OIYO Tools |
+| 통상임금 | OIYO Tools |
+| 포괄임금 고정 연장수당 | OIYO Tools |
+| 종합부동산세 | OIYO Tools |
+| 주택임대소득세 | OIYO Tools |
+| 노인장기요양 본인부담금 | OIYO Tools |
+| 부양가족 공제 판정 | OIYO Tools |
+| 주식 대주주 양도세 | OIYO Tools |
+| 해고예고수당 | OIYO Tools |
+| 휴업수당 | OIYO Tools |
+| 육아기 근로시간 단축 급여 | OIYO Tools |
+| 수습 최저임금 | OIYO Tools |
+| 연차 사용촉진 날짜 | OIYO Tools |
+| 자진퇴사 실업급여 | OIYO Tools |
+| 하도급대금 직접 지급 | OIYO Tools |
+| 가족 차용증 이자 | OIYO Tools |
+| 부모 집 무상 거주 | OIYO Tools |
+| 가족 간 저가 양수도 | OIYO Tools |
+| 상가 임대료 5% 상한 | OIYO Tools |
+| 중소기업 청년 감면 | OIYO Tools |
+| 노란우산공제 | OIYO Tools |
+| 일반 vs 간이과세 | OIYO Tools |
+| 업무용 승용차 비용 | OIYO Tools |
+| 해외주식 vs 해외ETF | OIYO Tools |
+| 오피스텔 주택 수 | OIYO Tools |
+| 입주권 vs 분양권 양도세 | OIYO Tools |
+| 상속주택 감정평가 vs 공시가격 | OIYO Tools |
+| 사망 후 할 일 타임라인 | OIYO Tools |
+| 상속·증여 신고기한 | OIYO Tools |
+| 청년월세 지원 | OIYO Tools |
+| 정책 주거대출 자격 | OIYO Tools |
+| 청약 특별공급 자격 | OIYO Tools |
+| 모음 | OIYO Tools |
 
-실업급여·육아휴직은 https://tools.oiyo.net/ko/unemployment-benefits-calculator/, https://tools.oiyo.net/ko/parental-leave-calculator/ 를 안내한다.
+실업급여·육아휴직은 OIYO Tools 를 안내한다.
 
 ## 지켜야 할 것
 

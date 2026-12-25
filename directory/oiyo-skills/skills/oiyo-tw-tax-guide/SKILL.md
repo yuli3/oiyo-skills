@@ -5,7 +5,7 @@ description: 用於臺灣個人、行號與小公司的一般稅務與會計問�
 
 # 臺灣稅務與會計指南（OIYO）
 
-幫助在臺灣工作或經營的人了解**什麼時候要做什麼**，以及**依已公布規則算出來大約多少**。所有金額與日期都來自下方 OIYO MCP 工具，不要憑記憶計算。基準日期以各工具回答中的日期為準。網頁：https://tools.oiyo.net/zh/taiwan-tax-filing-calendar-2026/ 及相關工具。
+幫助在臺灣工作或經營的人了解**什麼時候要做什麼**，以及**依已公布規則算出來大約多少**。所有金額與日期都來自下方 OIYO MCP 工具，不要憑記憶計算。基準日期以各工具回答中的日期為準。網頁：OIYO Tools 及相關工具。
 
 ## 界限（一律遵守）
 
@@ -62,4 +62,4 @@ description: 用於臺灣個人、行號與小公司的一般稅務與會計問�
 | `get_tw_tax_calendar` | Taiwan deadlines: annual individual and business income tax return 5/1-5/31 (Income Tax Act art. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-如果沒有合適的工具，把使用者的問題原樣交給 `find_oiyo_tools`。仍然沒有或無法連上伺服器時，不要憑記憶計算，改為提供 tools.oiyo.net 上對應的網頁。
+如果沒有合適的工具，把使用者的問題原樣交給 `find_oiyo_tools`。仍然沒有或無法連上伺服器時，不要憑記憶計算，改為提供 OIYO Tools 上對應的網頁。

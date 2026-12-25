@@ -5,7 +5,7 @@ description: "Use when a small business, bookkeeper or adviser asks whether it m
 
 # Small business VAT/GST registration (OIYO)
 
-Every answer comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a limit from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/small-business-vat-registration-check/.
+Every answer comes from the OIYO MCP tools listed under **OIYO MCP tools**; never state a limit from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -33,4 +33,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_sg_gst_registration` | Singapore GST registration test: over S$1 million on the retrospective (calendar year) or prospective (next 12 months) view; for… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

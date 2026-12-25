@@ -5,7 +5,7 @@ description: Use for general questions about what an employer pays on top of sal
 
 # World employer payroll cost guide (OIYO)
 
-Helps employers and people planning a hire see **the employer's social insurance cost on top of pay** in four countries. Every amount comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/ja/japan-employer-social-insurance-cost/, /en/uk-employer-national-insurance-2026/, /en/us-employer-payroll-tax-fica-2026/, /es/coste-empresa-seguridad-social-2026/.
+Helps employers and people planning a hire see **the employer's social insurance cost on top of pay** in four countries. Every amount comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools.
 
 ## Boundaries (always)
 
@@ -48,4 +48,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_us_employer_cost` | US employer FICA for 2026 or 2027: Social Security 6.2% up to the wage base ($184,500 for 2026, $192,300 for 2027) plus Medicare 1.45%… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

@@ -5,7 +5,7 @@ description: Use when a person in Taiwan asks whether they can use 消費者債�
 
 # Fresh start: debt relief and inheritance deadline (OIYO)
 
-Every answer comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a threshold from memory. As-of date: the date each tool's answer gives. Pages: tools.oiyo.net/zh/taiwan-debt-clearance-checker/, /es/segunda-oportunidad-plazo-sucesiones/, /ja/kyuryo-sashiosae-calculator/, /en/us-wage-garnishment-limit-calculator/, /en/uk-debt-relief-options/, /fr/saisie-sur-salaire-bareme-2026/, /en/singapore-debt-repayment-scheme-eligibility/, /en/canada-consumer-proposal-eligibility-check/, /en/australia-debt-agreement-eligibility-check/, /zh/china-private-loan-interest-cap-calculator/. Free help also: 法テラス (Japan), legal aid and state agencies (US), StepChange/Citizens Advice (UK), Point conseil budget (France), Credit Counselling Singapore, a Licensed Insolvency Trustee (Canada), the National Debt Helpline (Australia).
+Every answer comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a threshold from memory. As-of date: the date each tool's answer gives. Pages: OIYO Tools. Free help also: 法テラス (Japan), legal aid and state agencies (US), StepChange/Citizens Advice (UK), Point conseil budget (France), Credit Counselling Singapore, a Licensed Insolvency Trustee (Canada), the National Debt Helpline (Australia).
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Every answer comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-彰化地院「消費者債務清理條例須知」; TRLC arts. 487-489 after Ley 16/2022 (BOE) and Ayuntamiento de Zaragoza guide (2025); Agencia Tributaria Modelo 650 plazos. 民事執行法 第152条・施行令 第2条; DOL Fact Sheet #30; GOV.UK Debt Relief Orders; service-public F115; MinLaw DRS and IRDA 2018 s311; OSB options for individuals; AFSA indexed amounts; 最高人民法院 民间借贷规定 第26·29·30条. Facts: fresh-start-facts-2026-11-22.md.
+彰化地院「消費者債務清理條例須知」; TRLC arts. 487-489 after Ley 16/2022 (BOE) and Ayuntamiento de Zaragoza guide (2025); Agencia Tributaria Modelo 650 plazos. 民事執行法 第152条・施行令 第2条; DOL Fact Sheet #30; GOV UK Debt Relief Orders; service-public F115; MinLaw DRS and IRDA 2018 s311; OSB options for individuals; AFSA indexed amounts; 最高人民法院 民间借贷规定 第26·29·30条. Facts: fresh-start-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -39,8 +39,8 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `check_es_second_chance` | Spain Ley de Segunda Oportunidad (TRLC arts. |
 | `check_sg_debt_relief_options` | Singapore Debt Repayment Scheme eligibility (MinLaw, updated 27 Nov 2026): total liabilities up to $150,000, gainfully employed with… |
 | `check_tw_debt_clearance` | Taiwan 消費者債務清理條例: whether the person is a 消費者 (no business in 5 years or average monthly revenue <= NT$200,000), whether 更生 is possible… |
-| `check_uk_debt_relief_order` | UK (England and Wales) Debt Relief Order eligibility (GOV.UK): debts under £50,000, spare income under £75 a month, assets under £2,000,… |
+| `check_uk_debt_relief_order` | UK (England and Wales) Debt Relief Order eligibility: debts under £50,000, spare income under £75 a month, assets under £2,000,… |
 | `get_es_inheritance_deadline` | Spain Impuesto sobre Sucesiones: 6 months from the date of death (AEAT Modelo 650; regional offices elsewhere). |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

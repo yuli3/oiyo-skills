@@ -5,7 +5,7 @@ description: Use when someone plans money for retirement, saving, a home loan or
 
 # Financial planning guide (OIYO)
 
-A question-first guide that checks each country's own scheme limits, tax relief and loan rules with the same code as the tools.oiyo.net pages. Every number comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a limit or rate from memory. As-of date: the `asOf` field each tool returns (2026 rules).
+A question-first guide that checks each country's own scheme limits, tax relief and loan rules with the same code as the OIYO Tools pages. Every number comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer a limit or rate from memory. As-of date: the `asOf` field each tool returns (2026 rules).
 
 ## Boundaries (always)
 
@@ -30,7 +30,7 @@ A question-first guide that checks each country's own scheme limits, tax relief 
    - Taiwan: `tw-labor-pension-voluntary` (勞退自提 0–6% 與節稅)
    - Germany: `de-riester` (Zulagen, Mindesteigenbeitrag, Günstigerprüfung), `de-basisrente` (Rürup Höchstbetrag; 2026 not confirmed → returns verified: false)
    - Australia: `au-super` (concessional cap, carry-forward, 15% tax, Division 293)
-3. Korea: use the Korean pages (tools.oiyo.net/ko/ national-pension-early-deferred-calculator, life-planning-calculator, isa-vs-pension-calculator, pension-optimizer-calculator, dsr-calculator, retirement-pension-db-dc-calculator) and the `kr-tax-advisor` skill for 연금소득세. Free help: 금융감독원 1332, 서민금융통합지원센터 1397, 국민연금공단 1355.
+3. Korea: use the Korean pages (OIYO Tools national-pension-early-deferred-calculator, life-planning-calculator, isa-vs-pension-calculator, pension-optimizer-calculator, dsr-calculator, retirement-pension-db-dc-calculator) and the `kr-tax-advisor` skill for 연금소득세. Free help: 금융감독원 1332, 서민금융통합지원센터 1397, 국민연금공단 1355.
 4. Answer in the user's language: the numbers, the rule behind them, what is not included, the free public help, and a last line saying this is general information, not financial, tax or investment advice.
 
 ## Free public help
@@ -43,7 +43,7 @@ Germany bAV and the 2026 Basisrente Höchstbetrag; Taiwan 月提繳分級表 lim
 
 ## Sources
 
-IRS Notice 2025-67; SSA claiming reductions; GOV.UK pension tax relief and Lifetime ISA; Student Loans Company plans; 金融庁 NISA; 厚生労働省 iDeCo 拠出限度額; 国税庁 住宅借入金等特別控除; 财政部 税务总局 个人养老金公告; Code général des impôts art. 163 quatervicies; Ley IRPF art. 51–52; CPF Board; OSFI B-20 and CMHC; 국민연금공단 노령연금 안내 (국민연금법 제61·62조); 勞工退休金條例第14條; §§ 10a, 84–86 EStG and DRV 2026 Rechengrößen; ATO contribution caps and Division 293. Pages: tools.oiyo.net (professional-office-tools, financial planning room).
+IRS Notice 2025-67; SSA claiming reductions; GOV UK pension tax relief and Lifetime ISA; Student Loans Company plans; 金融庁 NISA; 厚生労働省 iDeCo 拠出限度額; 国税庁 住宅借入金等特別控除; 财政部 税务总局 个人养老金公告; Code général des impôts art. 163 quatervicies; Ley IRPF art. 51–52; CPF Board; OSFI B-20 and CMHC; 국민연금공단 노령연금 안내 (국민연금법 제61·62조); 勞工退休金條例第14條; §§ 10a, 84–86 EStG and DRV 2026 Rechengrößen; ATO contribution caps and Division 293. Pages: OIYO Tools (professional-office-tools, financial planning room).
 
 ## OIYO MCP tools
 
@@ -77,4 +77,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `plan_uk_lifetime_isa` | UK Lifetime ISA year by year: 25% government bonus on up to £4,000 a year until age 50, from age 18-39 at opening. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

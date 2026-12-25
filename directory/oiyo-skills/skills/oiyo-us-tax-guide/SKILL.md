@@ -5,7 +5,7 @@ description: Use for general US federal tax and bookkeeping questions from freel
 
 # US tax and accounting guide (OIYO)
 
-Helps people working in the United States see **what is due when** and **what the published rules produce** for their numbers. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute dates or amounts from memory. As-of date: the date each tool's answer gives. Web pages: https://tools.oiyo.net/en/us-tax-deadline-calendar/ and the linked tools.
+Helps people working in the United States see **what is due when** and **what the published rules produce** for their numbers. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute dates or amounts from memory. As-of date: the date each tool's answer gives. Web pages: OIYO Tools and the linked tools.
 
 ## Boundaries (always)
 
@@ -68,4 +68,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_us_tax_calendar` | US federal tax deadlines for a tax year: Form 1040 (April 15 of the next year), Form 4868 extension (October 15), 1040-ES estimated tax… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

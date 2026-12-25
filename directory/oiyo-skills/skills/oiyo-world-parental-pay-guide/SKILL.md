@@ -5,11 +5,11 @@ description: Use when a parent asks how much they will get on maternity or paren
 
 # Parental pay and child benefit (OIYO)
 
-Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer an amount from memory. As-of date: the date each tool's answer gives. Page: tools.oiyo.net/en/parental-pay-calculator-2026/.
+Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; never answer an amount from memory. As-of date: the date each tool's answer gives. Page: OIYO Tools.
 
 ## Boundaries (always)
 
-- General information. Do not file claims or applications; point to GOV.UK, Hello Work or the Elterngeldstelle.
+- General information. Do not file claims or applications; point to GOV UK, Hello Work or the Elterngeldstelle.
 - Eligibility (service, earnings, insurance periods) is not checked: say so every time.
 - Not computed: Geschwisterbonus, Mehrlingszuschlag, Partnerschaftsbonus, reductions for pay during leave in Japan, Shared Parental Pay splits.
 
@@ -21,7 +21,7 @@ Every figure comes from the OIYO MCP tools listed under **OIYO MCP tools**; neve
 
 ## Sources
 
-GOV.UK maternity pay, employer rates 2026 to 2027, Child Benefit, HICBC; MHLW 支給限度額 (令和8年8月1日) and 出生後休業支援給付; § 2 BEEG, Familienportal, Bundestag WD 8 - 3000 - 012/26, BMBFSFJ Kindergeld. Facts: parental-pay-facts-2026-11-22.md.
+GOV UK maternity pay, employer rates 2026 to 2027, Child Benefit, HICBC; MHLW 支給限度額 (令和8年8月1日) and 出生後休業支援給付; § 2 BEEG, Familienportal, Bundestag WD 8 - 3000 - 012/26, BMBFSFJ Kindergeld. Facts: parental-pay-facts-2026-11-22.md.
 
 ## OIYO MCP tools
 
@@ -36,4 +36,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `calculate_uk_maternity_pay` | UK Statutory Maternity Pay 2026-27: 39 weeks, 6 at 90% of average weekly earnings, 33 at £194.32 or 90% if lower. |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.

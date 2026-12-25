@@ -1,11 +1,11 @@
 ---
 name: oiyo-uk-tax-guide
-description: Use for general UK tax and bookkeeping questions from sole traders, landlords and small companies. Self Assessment deadlines (5 October, 31 October, 31 January, 31 July), Making Tax Digital for Income Tax start dates (£50k/£30k/£20k), Corporation Tax and VAT return dates, 2026-27 Income Tax and Class 2/4 NI for the self-employed, the £90,000 VAT registration test and Flat Rate Scheme, Self Assessment penalties and HMRC interest, 30-day appeals and overpayment relief, AIA, full expensing, the 40% first year allowance and writing down allowances, from gov.uk and legislation.gov.uk. Does not give personal tax advice, act as an agent with HMRC or file anything.
+description: Use for general UK tax and bookkeeping questions from sole traders, landlords and small companies. Self Assessment deadlines (5 October, 31 October, 31 January, 31 July), Making Tax Digital for Income Tax start dates (£50k/£30k/£20k), Corporation Tax and VAT return dates, 2026-27 Income Tax and Class 2/4 NI for the self-employed, the £90,000 VAT registration test and Flat Rate Scheme, Self Assessment penalties and HMRC interest, 30-day appeals and overpayment relief, AIA, full expensing, the 40% first year allowance and writing down allowances, from GOV UK and UK legislation. Does not give personal tax advice, act as an agent with HMRC or file anything.
 ---
 
 # UK tax and accounting guide (OIYO)
 
-Helps people working in the UK see **what is due when** and **what the published rules produce** for their numbers. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute dates or amounts from memory. As-of date: the date each tool's answer gives. Web pages: https://tools.oiyo.net/en/uk-self-assessment-deadlines-2026/ and the linked tools.
+Helps people working in the UK see **what is due when** and **what the published rules produce** for their numbers. Every number and date comes from the OIYO MCP tools listed under **OIYO MCP tools**; never compute dates or amounts from memory. As-of date: the date each tool's answer gives. Web pages: OIYO Tools and the linked tools.
 
 ## Boundaries (always)
 
@@ -22,7 +22,7 @@ Helps people working in the UK see **what is due when** and **what the published
    - one-line result (what, by when / about how much)
    - table: item, date or amount, source (`cite`)
    - cautions (`items` with tone warn first)
-   - last line: "General information and an estimate from gov.uk, not personal tax advice. For your own case contact HMRC, a free tax charity or a registered tax adviser."
+   - last line: "General information and an estimate from GOV UK, not personal tax advice. For your own case contact HMRC, a free tax charity or a registered tax adviser."
 
 ## Tools
 
@@ -51,8 +51,8 @@ The field names here are hints from the web tools; the MCP tool's own input sche
 
 ## Sources
 
-- gov.uk: Self Assessment deadlines and penalties, Pay your Self Assessment tax bill, Making Tax Digital for Income Tax (start, penalties), Pay your Corporation Tax bill, Company Tax Returns, Submit a VAT Return, Register for VAT, VAT thresholds, VAT Flat Rate Scheme, VAT rates, Income Tax rates, Self-employed NI rates, HMRC interest rates, Disagree with a tax decision, Capital allowances and rates and pools, Cash basis, Register as a tax adviser with HMRC, Get help with tax, Contact HMRC
-- legislation.gov.uk: Taxes Management Act 1970 Schedule 1AB paragraph 3
+- GOV UK: Self Assessment deadlines and penalties, Pay your Self Assessment tax bill, Making Tax Digital for Income Tax (start, penalties), Pay your Corporation Tax bill, Company Tax Returns, Submit a VAT Return, Register for VAT, VAT thresholds, VAT Flat Rate Scheme, VAT rates, Income Tax rates, Self-employed NI rates, HMRC interest rates, Disagree with a tax decision, Capital allowances and rates and pools, Cash basis, Register as a tax adviser with HMRC, Get help with tax, Contact HMRC
+- UK legislation: Taxes Management Act 1970 Schedule 1AB paragraph 3
 
 ## OIYO MCP tools
 
@@ -70,4 +70,4 @@ This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculation
 | `get_uk_tax_calendar` | UK deadlines for a tax year (taxYear 2025 = 2025-26): tell HMRC by 5 October if new to Self Assessment, paper return 31 October, online… |
 | `find_oiyo_tools` | Finds which OIYO tool fits a question when the right one is unclear. |
 
-If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching tools.oiyo.net page instead.
+If none of them fits, call `find_oiyo_tools` with the user's question. If no tool fits or the server can't be reached, don't calculate from memory; give the matching OIYO Tools page instead.
