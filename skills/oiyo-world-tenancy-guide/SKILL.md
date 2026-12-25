@@ -1,11 +1,11 @@
 ---
 name: oiyo-world-tenancy-guide
-description: Use for general questions about renting a home in Japan, England, California, New York, France, Spain, mainland China or Taiwan. Covers the legal deposit cap and return deadline (JP 敷金, England 5/6-week cap and 30-day protection, CA/NY 1 month, FR dépôt de garantie 1/2 mois, ES fianza, CN 押金, TW 押金 2個月), notice periods for tenant and landlord, and rent increase limits (CA AB 1482, NYC rent-stabilized, FR IRL, ES IRAV/2%), from official sources. Answers in the user's language. Does not give legal advice, represent anyone or file claims.
+description: Use for general questions about renting a home in Japan, England, California, New York, France, Spain, mainland China, Taiwan or Ontario. Covers the legal deposit cap and return deadline (JP 敷金, England 5/6-week cap and 30-day protection, CA/NY 1 month, FR dépôt de garantie 1/2 mois, ES fianza, CN 押金, TW 押金 2個月, Ontario one month for the last month only, with yearly interest), notice periods for tenant and landlord, and rent increase limits (CA AB 1482, NYC rent-stabilized, FR IRL, ES IRAV/2%, Ontario guideline 2.1 % in 2026 and 1.9 % in 2027), from official sources. Answers in the user's language. Does not give legal advice, represent anyone or file claims.
 ---
 
 # World tenancy guide (OIYO)
 
-Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in eight places. Every number and date comes from `scripts/calc.mjs`; never compute from memory. As-of date: `TENANCY_AS_OF` in `scripts/world-tenancy-pack-2026.mjs`. Pages: tools.oiyo.net/ja/japan-rental-deposit-notice-checker/, /en/england-tenancy-deposit-notice-checker/, /en/california-new-york-security-deposit-notice/, /fr/depot-de-garantie-preavis-irl/, /es/fianza-alquiler-preaviso-actualizacion/, /zh/china-rental-contract-deposit-check/, /zh/taiwan-rental-deposit-termination/.
+Helps tenants and small landlords see **what the law sets** for deposits, notice and rent increases on a residential lease, in nine places. Every number and date comes from `scripts/calc.mjs`; never compute from memory. As-of date: `TENANCY_AS_OF` in `scripts/world-tenancy-pack-2026.mjs`. Pages: tools.oiyo.net/ja/japan-rental-deposit-notice-checker/, /en/england-tenancy-deposit-notice-checker/, /en/california-new-york-security-deposit-notice/, /fr/depot-de-garantie-preavis-irl/, /es/fianza-alquiler-preaviso-actualizacion/, /zh/china-rental-contract-deposit-check/, /zh/taiwan-rental-deposit-termination/, /en/ontario-rent-deposit-interest-increase-calculator/. Ontario results carry their own `asOf`.
 
 ## Boundaries (always)
 
