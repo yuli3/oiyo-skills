@@ -480,6 +480,7 @@ for (const [cc, info] of Object.entries(BUNDLES.countries)) {
   fs.copyFileSync(path.join(OUT, ".claude-plugin", "icon.png"), path.join(dir, ".claude-plugin", "icon.png"));
   const manifest = {
     name,
+    displayName: `Open OIYO Skills: ${info.en}`,
     description: `Open OIYO Skills for ${info.en}: ${skills.length} tax, work and everyday-law guide skills with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.`,
     author: { name: "Seun Cho (Oiyo Tech)" },
     license: "CC-BY-4.0",
