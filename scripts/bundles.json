@@ -67,6 +67,8 @@
     "oiyo-world-einvoice-guide": { "domains": ["tax", "business"], "countries": ["fr", "jp", "es"] },
     "oiyo-world-employer-cost-guide": { "domains": ["labor", "business"], "countries": ["jp", "uk", "us", "es"] },
     "oiyo-world-home-purchase-guide": { "domains": ["money", "tax"], "countries": ["uk", "jp", "fr", "es", "cn"] },
+    "oiyo-world-home-loan-guide": { "domains": ["money", "tax"], "countries": ["uk", "de", "fr", "es", "tw", "au", "us", "ca"] },
+    "oiyo-world-family-money-guide": { "domains": ["money"], "countries": ["us", "de", "ca", "au", "fr", "jp"] },
     "oiyo-world-immigration-points-guide": { "domains": ["abroad"], "countries": ["ca", "au", "jp", "uk"] },
     "oiyo-world-inheritance-guide": { "domains": ["life-law", "tax"], "countries": ["jp", "uk", "us", "fr", "tw", "cn", "sg", "ca", "au"] },
     "oiyo-world-labor-guide": { "domains": ["labor"], "countries": ["jp", "uk", "us", "fr", "es", "cn", "tw"] },
