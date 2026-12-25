@@ -17,9 +17,9 @@
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://api.oiyo.net/privacy",
   "mcpServers": {
-    "oiyo-lite": {
+    "oiyo-calculations": {
       "type": "http",
-      "url": "https://api-oiyo.861106.workers.dev/mcp/lite"
+      "url": "https://api-oiyo.861106.workers.dev/mcp"
     }
   }
 }

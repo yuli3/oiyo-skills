@@ -114,7 +114,7 @@ Law: National Pension Act Art. 77, 126. Help: National Pension Service, call 135
 
 ## OIYO MCP tools
 
-This plugin connects the read-only OIYO calculator MCP server (`oiyo-lite`). Take every number and date from these tools: The tools below run through `run_oiyo_tool` (tool name plus its arguments); read the input schema first with `describe_oiyo_tool`.
+This plugin connects the read-only OIYO calculator MCP server (`oiyo-calculations`). Take every number and date from these tools:
 
 | Tool | What it does |
 | --- | --- |
