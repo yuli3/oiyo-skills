@@ -114,6 +114,7 @@ node scripts/check.mjs <게임 폴더 또는 URL> --keys "Enter ArrowRight:1.5 S
 
 - `references/brief.md`: 질문 한 묶음, 피치, 브리프 틀과 표시(*추측* · *임시*)
 - `references/art-direction.md`: 게임마다 겉모습 방향 쓰는 틀, 장르별 잘된 게임들의 반복되는 방향
+- `references/game-feel.md`: 손맛 10가지(입력 여유·타격 멈춤·줍기 연출·속도감·세상 안 표시·만화 셰이딩·길 안내·셔플 백·랜덤 맵 검사·동료 조향) 기준 수치와 장르별로 먼저 켤 세 가지. 밋밋하다는 말이 나오면 연다
 - `references/genres/`: 장르 시트 68개(기본값·손맛 변형·모양을 정하는 선택·나중으로 미룰 것·매시업). 영문 원문, MIT
 - `references/quality-bar.md`: 인디 수준 체크리스트, 훅(Zukowski 훅과 앵커), 눈 가린 비평 절차
 - `scripts/check.mjs`: 자동 점검(Playwright + Chromium 필요)
