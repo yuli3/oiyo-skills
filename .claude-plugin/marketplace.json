@@ -252,5 +252,26 @@
         "law"
       ]
     }
-  ]
+  ],
+  "renames": {
+    "open-oiyo-kr": "oiyo-kr",
+    "open-oiyo-jp": "oiyo-jp",
+    "open-oiyo-us": "oiyo-us",
+    "open-oiyo-uk": "oiyo-uk",
+    "open-oiyo-fr": "oiyo-fr",
+    "open-oiyo-es": "oiyo-es",
+    "open-oiyo-de": "oiyo-de",
+    "open-oiyo-cn": "oiyo-cn",
+    "open-oiyo-tw": "oiyo-tw",
+    "open-oiyo-sg": "oiyo-sg",
+    "open-oiyo-ca": "oiyo-ca",
+    "open-oiyo-au": "oiyo-au",
+    "open-oiyo-tax": "oiyo-tax",
+    "open-oiyo-labor": "oiyo-labor",
+    "open-oiyo-life-law": "oiyo-life-law",
+    "open-oiyo-money": "oiyo-money",
+    "open-oiyo-abroad": "oiyo-abroad",
+    "open-oiyo-business": "oiyo-business",
+    "open-oiyo-make": "oiyo-make"
+  }
 }
