@@ -105,6 +105,7 @@
   /plugin install oiyo-tax@oiyo-skills        # 세금·회계만
   ```
   업데이트는 `/plugin marketplace update oiyo-skills`로 받아요. 묶음 여러 개를 함께 깔아도 돼요(같은 스킬이 겹치면 묶음 이름이 앞에 붙어 구분돼요).
+  2026-12-26에 묶음 이름에서 `open-`을 뺐어요(`open-oiyo-kr` → `oiyo-kr`, 스킬 `open-*` → `oiyo-*`). 옛 이름으로 깐 묶음은 업데이트를 받을 때 새 이름으로 저절로 옮겨져요(`marketplace.json`의 `renames`). 옛 zip(`open-*-skill.zip`)으로 직접 깐 스킬은 지우고 새 zip으로 다시 까세요.
 
   | 플러그인 | 들어 있는 스킬 |
   | --- | --- |
