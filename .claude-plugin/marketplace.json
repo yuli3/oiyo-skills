@@ -25,9 +25,9 @@
       ]
     },
     {
-      "name": "open-oiyo-kr",
-      "source": "./plugins/open-oiyo-kr",
-      "description": "Open OIYO Skills for Korea: 16 tax, work and everyday-law guide skills that cover Korea, with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-kr",
+      "source": "./plugins/oiyo-kr",
+      "description": "OIYO Skills for Korea: 16 tax, work and everyday-law guide skills that cover Korea, with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "kr",
@@ -37,9 +37,9 @@
       ]
     },
     {
-      "name": "open-oiyo-jp",
-      "source": "./plugins/open-oiyo-jp",
-      "description": "Open OIYO Skills for Japan: 26 tax, work and everyday-law guide skills that cover Japan, with the read-only Japan calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-jp",
+      "source": "./plugins/oiyo-jp",
+      "description": "OIYO Skills for Japan: 26 tax, work and everyday-law guide skills that cover Japan, with the read-only Japan calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "jp",
@@ -49,9 +49,9 @@
       ]
     },
     {
-      "name": "open-oiyo-us",
-      "source": "./plugins/open-oiyo-us",
-      "description": "Open OIYO Skills for United States: 23 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-us",
+      "source": "./plugins/oiyo-us",
+      "description": "OIYO Skills for United States: 23 tax, work and everyday-law guide skills that cover United States, with the read-only United States calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "us",
@@ -61,9 +61,9 @@
       ]
     },
     {
-      "name": "open-oiyo-uk",
-      "source": "./plugins/open-oiyo-uk",
-      "description": "Open OIYO Skills for United Kingdom: 26 tax, work and everyday-law guide skills that cover United Kingdom, with the read-only United Kingdom calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-uk",
+      "source": "./plugins/oiyo-uk",
+      "description": "OIYO Skills for United Kingdom: 26 tax, work and everyday-law guide skills that cover United Kingdom, with the read-only United Kingdom calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "uk",
@@ -73,9 +73,9 @@
       ]
     },
     {
-      "name": "open-oiyo-fr",
-      "source": "./plugins/open-oiyo-fr",
-      "description": "Open OIYO Skills for France: 21 tax, work and everyday-law guide skills that cover France, with the read-only France calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-fr",
+      "source": "./plugins/oiyo-fr",
+      "description": "OIYO Skills for France: 21 tax, work and everyday-law guide skills that cover France, with the read-only France calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "fr",
@@ -85,9 +85,9 @@
       ]
     },
     {
-      "name": "open-oiyo-es",
-      "source": "./plugins/open-oiyo-es",
-      "description": "Open OIYO Skills for Spain: 19 tax, work and everyday-law guide skills that cover Spain, with the read-only Spain calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-es",
+      "source": "./plugins/oiyo-es",
+      "description": "OIYO Skills for Spain: 19 tax, work and everyday-law guide skills that cover Spain, with the read-only Spain calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "es",
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "name": "open-oiyo-de",
-      "source": "./plugins/open-oiyo-de",
-      "description": "Open OIYO Skills for Germany: 16 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-de",
+      "source": "./plugins/oiyo-de",
+      "description": "OIYO Skills for Germany: 16 tax, work and everyday-law guide skills that cover Germany, with the read-only Germany calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "de",
@@ -109,9 +109,9 @@
       ]
     },
     {
-      "name": "open-oiyo-cn",
-      "source": "./plugins/open-oiyo-cn",
-      "description": "Open OIYO Skills for Mainland China: 16 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-cn",
+      "source": "./plugins/oiyo-cn",
+      "description": "OIYO Skills for Mainland China: 16 tax, work and everyday-law guide skills that cover Mainland China, with the read-only Mainland China calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "cn",
@@ -121,9 +121,9 @@
       ]
     },
     {
-      "name": "open-oiyo-tw",
-      "source": "./plugins/open-oiyo-tw",
-      "description": "Open OIYO Skills for Taiwan: 17 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-tw",
+      "source": "./plugins/oiyo-tw",
+      "description": "OIYO Skills for Taiwan: 17 tax, work and everyday-law guide skills that cover Taiwan, with the read-only Taiwan calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "tw",
@@ -133,9 +133,9 @@
       ]
     },
     {
-      "name": "open-oiyo-sg",
-      "source": "./plugins/open-oiyo-sg",
-      "description": "Open OIYO Skills for Singapore: 14 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-sg",
+      "source": "./plugins/oiyo-sg",
+      "description": "OIYO Skills for Singapore: 14 tax, work and everyday-law guide skills that cover Singapore, with the read-only Singapore calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "sg",
@@ -145,9 +145,9 @@
       ]
     },
     {
-      "name": "open-oiyo-ca",
-      "source": "./plugins/open-oiyo-ca",
-      "description": "Open OIYO Skills for Canada: 15 tax, work and everyday-law guide skills that cover Canada, with the read-only Canada calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-ca",
+      "source": "./plugins/oiyo-ca",
+      "description": "OIYO Skills for Canada: 15 tax, work and everyday-law guide skills that cover Canada, with the read-only Canada calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "ca",
@@ -157,9 +157,9 @@
       ]
     },
     {
-      "name": "open-oiyo-au",
-      "source": "./plugins/open-oiyo-au",
-      "description": "Open OIYO Skills for Australia: 15 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
+      "name": "oiyo-au",
+      "source": "./plugins/oiyo-au",
+      "description": "OIYO Skills for Australia: 15 tax, work and everyday-law guide skills that cover Australia, with the read-only Australia calculator MCP server. Official-source guidance, not legal or tax advice.",
       "category": "productivity",
       "tags": [
         "au",
@@ -169,9 +169,9 @@
       ]
     },
     {
-      "name": "open-oiyo-tax",
-      "source": "./plugins/open-oiyo-tax",
-      "description": "Open OIYO Skills, Tax & accounting: 31 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-tax",
+      "source": "./plugins/oiyo-tax",
+      "description": "OIYO Skills, Tax & accounting: 31 skills. Tax deadlines, rates, penalties, depreciation, withholding and bookkeeping for people and small businesses. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "tax",
@@ -181,9 +181,9 @@
       ]
     },
     {
-      "name": "open-oiyo-labor",
-      "source": "./plugins/open-oiyo-labor",
-      "description": "Open OIYO Skills, Work, payroll & parental pay: 16 skills. Minimum wage, take-home pay, severance and notice, overtime caps, employer cost and parental leave pay. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-labor",
+      "source": "./plugins/oiyo-labor",
+      "description": "OIYO Skills, Work, payroll & parental pay: 16 skills. Minimum wage, take-home pay, severance and notice, overtime caps, employer cost and parental leave pay. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "labor",
@@ -193,9 +193,9 @@
       ]
     },
     {
-      "name": "open-oiyo-life-law",
-      "source": "./plugins/open-oiyo-life-law",
-      "description": "Open OIYO Skills, Home, consumer, inheritance & claims: 12 skills. Rental deposits, cooling-off and refunds, inheritance deadlines, limitation periods, court fees and debt relief. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-life-law",
+      "source": "./plugins/oiyo-life-law",
+      "description": "OIYO Skills, Home, consumer, inheritance & claims: 12 skills. Rental deposits, cooling-off and refunds, inheritance deadlines, limitation periods, court fees and debt relief. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "life-law",
@@ -205,9 +205,9 @@
       ]
     },
     {
-      "name": "open-oiyo-money",
-      "source": "./plugins/open-oiyo-money",
-      "description": "Open OIYO Skills, Personal finance & buying a home: 8 skills. Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-money",
+      "source": "./plugins/oiyo-money",
+      "description": "OIYO Skills, Personal finance & buying a home: 8 skills. Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "money",
@@ -217,9 +217,9 @@
       ]
     },
     {
-      "name": "open-oiyo-abroad",
-      "source": "./plugins/open-oiyo-abroad",
-      "description": "Open OIYO Skills, Living abroad & immigration: 5 skills. Tax residency, money rules when moving countries, immigration points and a guide for foreigners in Korea. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-abroad",
+      "source": "./plugins/oiyo-abroad",
+      "description": "OIYO Skills, Living abroad & immigration: 5 skills. Tax residency, money rules when moving countries, immigration points and a guide for foreigners in Korea. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "abroad",
@@ -229,9 +229,9 @@
       ]
     },
     {
-      "name": "open-oiyo-business",
-      "source": "./plugins/open-oiyo-business",
-      "description": "Open OIYO Skills, Running a business: 18 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
+      "name": "oiyo-business",
+      "source": "./plugins/oiyo-business",
+      "description": "OIYO Skills, Running a business: 18 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "business",
@@ -241,9 +241,9 @@
       ]
     },
     {
-      "name": "open-oiyo-make",
-      "source": "./plugins/open-oiyo-make",
-      "description": "Open OIYO Skills, Making things: 3 skills. Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, and a second-brain kit for Obsidian, Notion or Google Sheets.",
+      "name": "oiyo-make",
+      "source": "./plugins/oiyo-make",
+      "description": "OIYO Skills, Making things: 3 skills. Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, and a second-brain kit for Obsidian, Notion or Google Sheets.",
       "category": "productivity",
       "tags": [
         "make",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the field and country bundles: plugins/open-oiyo-<id>/ and their entries in .claude-plugin/marketplace.json.
+// Builds the field and country bundles: plugins/oiyo-<id>/ and their entries in .claude-plugin/marketplace.json.
 //
 // Why (2026-12-24, 세운 「우리 스킬들도 도메인 나누고 나라별로 나눠서 스킬 배포」): the one plugin `oiyo-skills` loads
 // all skills and the full MCP server (360+ tools). Someone in Japan who only wants Japanese tax help should be able
@@ -21,7 +21,7 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
 const MCP_BASE = "https://api-oiyo.861106.workers.dev/mcp";
-const PREFIX = "open-oiyo-";
+const PREFIX = "oiyo-";
 const README_START = "<!-- bundles:start (scripts/build-bundles.mjs) -->";
 const README_END = "<!-- bundles:end -->";
 
@@ -57,8 +57,8 @@ const files = new Map(); // relative path -> content (text) or { link: target }
 for (const b of bundles) {
   const name = PREFIX + b.id;
   const description = b.kind === "country"
-    ? `Open OIYO Skills for ${b.en}: ${b.skills.length} tax, work and everyday-law guide skills that cover ${b.en}${b.mcp ? `, with the read-only ${b.mcp === "lite" ? "OIYO" : b.en} calculator MCP server` : ""}. Official-source guidance, not legal or tax advice.`
-    : `Open OIYO Skills, ${b.en}: ${b.skills.length} skills. ${b.about}${b.mcp ? " Uses the read-only OIYO calculator MCP server." : ""}`;
+    ? `OIYO Skills for ${b.en}: ${b.skills.length} tax, work and everyday-law guide skills that cover ${b.en}${b.mcp ? `, with the read-only ${b.mcp === "lite" ? "OIYO" : b.en} calculator MCP server` : ""}. Official-source guidance, not legal or tax advice.`
+    : `OIYO Skills, ${b.en}: ${b.skills.length} skills. ${b.about}${b.mcp ? " Uses the read-only OIYO calculator MCP server." : ""}`;
   const manifest = {
     name,
     description,
@@ -79,7 +79,7 @@ for (const b of bundles) {
 // 3. Marketplace: keep the all-in-one entry exactly as it is, replace the bundle entries.
 const mpPath = ".claude-plugin/marketplace.json";
 const mp = JSON.parse(fs.readFileSync(path.join(ROOT, mpPath), "utf8"));
-const keep = mp.plugins.filter(p => !p.name.startsWith(PREFIX));
+const keep = mp.plugins.filter(p => !String(p.source).startsWith("./plugins/"));
 mp.plugins = [
   ...keep,
   ...bundles.map(b => ({
@@ -123,7 +123,6 @@ const stale = [];
 const pluginsDir = path.join(ROOT, "plugins");
 if (fs.existsSync(pluginsDir)) {
   for (const p of fs.readdirSync(pluginsDir)) {
-    if (!p.startsWith(PREFIX)) continue;
     if (!bundles.some(b => b.name === p)) { stale.push(`plugins/${p}`); continue; }
     const sk = path.join(pluginsDir, p, "skills");
     if (fs.existsSync(sk)) for (const l of fs.readdirSync(sk)) if (!want.has(`plugins/${p}/skills/${l}`)) stale.push(`plugins/${p}/skills/${l}`);

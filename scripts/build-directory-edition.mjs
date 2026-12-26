@@ -24,15 +24,15 @@ const LIMIT = 500 * 1024;
 // Skills that can't work without running code on the user's machine stay out of this edition.
 const EXCLUDED = {
   "oiyo-motion-studio": "renders video with Playwright and ffmpeg",
-  "open-game-studio": "builds and checks games with Playwright and local scripts",
+  "oiyo-game-studio": "builds and checks games with Playwright and local scripts",
   "oiyo-second-brain-setup": "writes a folder kit with a local script",
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
-  "open-accounting-team": "team skill; full edition first (gasyeolsan script)",
-  "open-finance-team": "team skill; full edition first (cash-forecast script)",
-  "open-money-desk": "full edition first (backtest and risk scripts)",
-  "open-sales-team": "team skill; full edition first (pipeline script)",
-  "open-hr-team": "team skill; full edition first",
-  "open-management-team": "team skill; full edition first",
+  "oiyo-accounting-team": "team skill; full edition first (gasyeolsan script)",
+  "oiyo-finance-team": "team skill; full edition first (cash-forecast script)",
+  "oiyo-money-desk": "full edition first (backtest and risk scripts)",
+  "oiyo-sales-team": "team skill; full edition first (pipeline script)",
+  "oiyo-hr-team": "team skill; full edition first",
+  "oiyo-management-team": "team skill; full edition first",
 };
 
 // Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.
