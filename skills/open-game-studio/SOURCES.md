@@ -8,6 +8,7 @@
 | game-creator (OpusGameLabs, MIT) | `render_game_to_text()`(에이전트가 픽셀 대신 읽는 상태 그림), 테스트가 몰 수 있는 전역 훅 | Play.fun 수익화·트윗→게임·외부 3D 생성 API·배포 서비스 연동, EventBus 구조 강제 |
 | AlterLab GameForge (MIT) | `?tune=1` 슬라이더와 "최종 손맛 수치는 사람이 맞춘다", 400줄 넘으면 쪼개기·다섯 기능마다 정리, 병렬 세션은 2~3개까지, 온라인은 서버가 상태를 갖는다 | 에이전트 역할 11개, 마케팅·애널리틱스·잼 규정 |
 | OIYO 게임 스튜디오 경험 (game-oiyo indie-bar, sfx-audit, court, 게임 작업 교훈) | 인디 수준 체크리스트 9묶음, 오프라인 소리 감사 수치(사람이 듣는 일을 대신), 눈 가린 비평, 스테이지 10~50과 봇 클리어 증명, 퍼즐 풀이기 증명, Zukowski 훅 여섯 갈래 | 저장소 전용 경로·키트 이름 |
+| 게임필 강연·문서 (Jonasson·Purho "Juice it or lose it", Nijman "The art of screenshake", Reynolds 조향 GDC 1999, Red Blob Games) + 블루오울 영상 「손맛 살리는 게임필 트릭 10가지」(2026-12) | 손맛 10가지 기준 수치와 장르별 세 가지 조합 (`references/game-feel.md`, 우리 말로 다시 씀, 2026-12-26) | 영상 속 프롬프트 원문, 엔진별 코드 |
 | 새로 만든 것 | `scripts/check.mjs`(Playwright 한 번에 오류·반응·정지·폰·글자·이모지·소리 감사), `assets/starter/`(훅 계약을 지킨 뼈대) | |
 
 장르 시트는 원문(영어)을 그대로 두었다: 번역하면 갱신할 때마다 어긋난다. 원 저장소가 갱신되면 `references/genres/`를 덮어쓰고 이 표의 커밋을 바꾼다.
