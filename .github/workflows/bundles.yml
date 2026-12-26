@@ -1,6 +1,6 @@
 name: Bundles
 
-# plugins/open-oiyo-*/ and their marketplace entries are built from scripts/bundles.json. This check fails when a
+# plugins/oiyo-*/ and their marketplace entries are built from scripts/bundles.json. This check fails when a
 # skill was added without a line in bundles.json, or when the bundles weren't rebuilt.
 on:
   pull_request:
