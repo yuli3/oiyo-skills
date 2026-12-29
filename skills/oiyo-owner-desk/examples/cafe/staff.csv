@@ -1,0 +1,4 @@
+staff,role,start,end,pay_type,wage,weekly_hours
+직원A,바리스타,2024-02-10,,monthly,2400000,40
+직원B,주말 알바,2025-06-01,,hourly,10700,16
+직원C,평일 알바,2026-03-02,,hourly,10700,20

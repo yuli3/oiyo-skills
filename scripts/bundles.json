@@ -50,6 +50,7 @@
     "oiyo-game-studio": { "domains": ["make"], "countries": [] },
     "oiyo-hr-team": { "domains": ["labor", "business"], "countries": ["kr"] },
     "oiyo-management-team": { "domains": ["business"], "countries": ["kr"] },
+    "oiyo-owner-desk": { "domains": ["business", "tax", "labor"], "countries": ["kr", "jp", "us", "uk", "fr", "es", "de", "cn", "tw", "sg", "ca", "au"] },
     "oiyo-money-desk": { "domains": ["money", "tax"], "countries": ["kr", "us"] },
     "oiyo-sales-team": { "domains": ["business"], "countries": ["kr"] },
     "oiyo-second-brain-setup": { "domains": ["make"], "countries": [] },
