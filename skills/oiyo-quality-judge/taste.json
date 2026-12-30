@@ -1,0 +1,68 @@
+{
+ "about": "내가 좋다/별로라고 한 소재를 등급으로 적는 표. 처음엔 권리 기준 기본값으로 시작하고, 내 판정이 생길 때마다 고친다(references/calibration.md). 이름은 자유. 표에 없는 소재는 unknown(40점). items = 그 작품에만 허락한 소재 {작품id: {소재: 등급}}.",
+ "tier_score": {
+  "good": 100,
+  "trial": 60,
+  "bad": 0,
+  "unknown": 40
+ },
+ "voice": {
+  "good": [
+   "own-recording",
+   "licensed-tts"
+  ],
+  "trial": [
+   "new-tts-untested"
+  ],
+  "bad": [
+   "unlicensed-clone"
+  ],
+  "items": {}
+ },
+ "music": {
+  "good": [
+   "own-composition",
+   "licensed-library",
+   "yt-audio-library-no-attribution",
+   "generated-with-commercial-rights"
+  ],
+  "trial": [
+   "code-synth"
+  ],
+  "bad": [
+   "unlicensed-track"
+  ],
+  "items": {}
+ },
+ "sfx": {
+  "good": [
+   "own-recording",
+   "cc0",
+   "licensed-library"
+  ],
+  "trial": [],
+  "bad": [
+   "unlicensed-sfx",
+   "code-synth-beep"
+  ],
+  "items": {}
+ },
+ "art": {
+  "good": [
+   "own-photo",
+   "free-stock-video",
+   "cc0-or-public-domain",
+   "real-capture",
+   "code-drawn-science",
+   "generated-with-commercial-rights"
+  ],
+  "trial": [
+   "generated-untested-style"
+  ],
+  "bad": [
+   "code-drawn-character",
+   "unlicensed-image"
+  ],
+  "items": {}
+ }
+}
