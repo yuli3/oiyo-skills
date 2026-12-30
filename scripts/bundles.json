@@ -55,6 +55,7 @@
     "oiyo-second-brain-setup": { "domains": ["make"], "countries": [] },
     "oiyo-sg-guide": { "domains": ["tax", "labor"], "countries": ["sg"] },
     "oiyo-small-business-vat-guide": { "domains": ["tax", "business"], "countries": ["de", "sg"] },
+    "oiyo-strategy-desk": { "domains": ["business"], "countries": [] },
     "oiyo-tax-records-guide": { "domains": ["tax", "business"], "countries": ["us", "jp", "uk"] },
     "oiyo-tw-tax-guide": { "domains": ["tax"], "countries": ["tw"] },
     "oiyo-uk-tax-guide": { "domains": ["tax"], "countries": ["uk"] },

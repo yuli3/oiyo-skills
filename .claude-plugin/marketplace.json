@@ -231,7 +231,7 @@
     {
       "name": "oiyo-business",
       "source": "./plugins/oiyo-business",
-      "description": "OIYO Skills, Running a business: 18 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
+      "description": "OIYO Skills, Running a business: 19 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "business",
