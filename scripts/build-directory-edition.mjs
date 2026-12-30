@@ -33,6 +33,7 @@ const EXCLUDED = {
   "oiyo-sales-team": "team skill; full edition first (pipeline script)",
   "oiyo-hr-team": "team skill; full edition first",
   "oiyo-management-team": "team skill; full edition first",
+  "oiyo-strategy-desk": "full edition first (output checker script); A/B before the directory",
 };
 
 // Extra files (non-script) a skill needs in this edition. Markdown ones get the same rewrite as SKILL.md.
