@@ -26,6 +26,7 @@ const EXCLUDED = {
   "oiyo-motion-studio": "renders video with Playwright and ffmpeg",
   "oiyo-game-studio": "builds and checks games with Playwright and local scripts",
   "oiyo-second-brain-setup": "writes a folder kit with a local script",
+  "oiyo-quality-judge": "measures media with ffmpeg and scores with a local Python script",
   "oiyo-kr-tax-research": "needs the separate OPEN LAW MCP and a Python CLI",
   "oiyo-accounting-team": "team skill; full edition first (gasyeolsan script)",
   "oiyo-finance-team": "team skill; full edition first (cash-forecast script)",

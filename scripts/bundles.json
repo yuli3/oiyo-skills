@@ -7,7 +7,7 @@
     "money": { "title": "재무설계·집 살 때", "en": "Personal finance & buying a home", "description": "Pensions and retirement accounts, savings limits, home-loan rules and taxes when buying a home." },
     "abroad": { "title": "해외 살이·이민", "en": "Living abroad & immigration", "description": "Tax residency, money rules when moving countries, immigration points and a guide for foreigners in Korea." },
     "business": { "title": "경영·사업자", "en": "Running a business", "description": "Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops." },
-    "make": { "title": "만들기 도구", "en": "Making things", "description": "Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, and a second-brain kit for Obsidian, Notion or Google Sheets." }
+    "make": { "title": "만들기 도구", "en": "Making things", "description": "Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, a quality judge that scores any output before it ships, and a second-brain kit for Obsidian, Notion or Google Sheets." }
   },
   "countries": {
     "kr": { "title": "한국", "en": "Korea", "flag": "🇰🇷", "mcp": "lite" },
@@ -48,6 +48,7 @@
     "oiyo-accounting-team": { "domains": ["tax", "business"], "countries": ["kr"] },
     "oiyo-finance-team": { "domains": ["business", "money"], "countries": ["kr"] },
     "oiyo-game-studio": { "domains": ["make"], "countries": [] },
+    "oiyo-quality-judge": { "domains": ["make", "business"], "countries": [] },
     "oiyo-hr-team": { "domains": ["labor", "business"], "countries": ["kr"] },
     "oiyo-management-team": { "domains": ["business"], "countries": ["kr"] },
     "oiyo-money-desk": { "domains": ["money", "tax"], "countries": ["kr", "us"] },

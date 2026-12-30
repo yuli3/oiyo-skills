@@ -231,7 +231,7 @@
     {
       "name": "oiyo-business",
       "source": "./plugins/oiyo-business",
-      "description": "OIYO Skills, Running a business: 18 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
+      "description": "OIYO Skills, Running a business: 19 skills. Accounting, finance, sales, HR and management team skills, strategy memos, company filing calendars, VAT registration, e-invoicing, late-payment interest and AI adoption for small shops. Uses the read-only OIYO calculator MCP server.",
       "category": "productivity",
       "tags": [
         "business",
@@ -243,7 +243,7 @@
     {
       "name": "oiyo-make",
       "source": "./plugins/oiyo-make",
-      "description": "OIYO Skills, Making things: 3 skills. Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, and a second-brain kit for Obsidian, Notion or Google Sheets.",
+      "description": "OIYO Skills, Making things: 4 skills. Video and motion from one HTML file, a browser-game studio that briefs, builds and checks games, a quality judge that scores any output before it ships, and a second-brain kit for Obsidian, Notion or Google Sheets.",
       "category": "productivity",
       "tags": [
         "make",
