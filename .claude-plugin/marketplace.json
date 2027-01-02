@@ -2,8 +2,8 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "oiyo-skills",
   "owner": {
-    "name": "Seun Cho (Oiyo Tech)",
-    "url": "https://github.com/yuli3/oiyo-skills"
+    "name": "OIYO",
+    "url": "https://github.com/oiyo-net/oiyo-skills"
   },
   "metadata": {
     "description": "지식 노동자와 일반인을 위한 한국·글로벌 45종 법령·세무·노동·생활 길잡이 및 모션 스킬 모음. 대리·자문이 아닌 공식 원문 기반 법령 정보와 결정론적 계산."

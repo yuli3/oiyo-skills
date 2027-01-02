@@ -2,11 +2,11 @@
   "name": "oiyo-es",
   "description": "OIYO Skills for Spain: 19 tax, work and everyday-law guide skills that cover Spain, with the read-only Spain calculator MCP server. Official-source guidance, not legal or tax advice.",
   "author": {
-    "name": "Seun Cho (Oiyo Tech)",
-    "url": "https://github.com/yuli3"
+    "name": "OIYO",
+    "url": "https://github.com/oiyo-net"
   },
   "homepage": "https://tools.oiyo.net",
-  "repository": "https://github.com/yuli3/oiyo-skills",
+  "repository": "https://github.com/oiyo-net/oiyo-skills",
   "license": "CC-BY-4.0",
   "keywords": [
     "es",

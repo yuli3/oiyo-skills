@@ -1,5 +1,9 @@
 # OIYO Skills
 
+[OIYO](https://oiyo.net) · [스킬·도구](https://tools.oiyo.net) · 문의 [support@oiyo.net](mailto:support@oiyo.net)
+
+무료 공개 스킬의 유지보수를 응원하려면 [Ko-fi](https://ko-fi.com/oiyo) 또는 [PayPal](https://paypal.me/chosean)로 후원할 수 있어요. 후원은 선택이며 스킬 이용 조건과 무관해요.
+
 한국 세금·회계·노동·행정·등기·보험·관세·특허·감정평가·부동산 중개 문제와 경영 판단을 돕는 Claude 스킬 모음이에요. 스킬은 답하기 전에 결론을 바꾸는 질문부터 하고, 근거 조문·기한(D-day)·계산·무료 공공 창구를 붙여 답해요. 업계 종사자(세무·회계·노무·행정·등기·보험·관세·특허·감정평가·중개·경영 실무자)와 일반인 모두 쓸 수 있어요.
 
 > 이 스킬들은 자격사가 아니에요. 세무대리·노무 대리·행정 서류 작성 대행·등기 신청·손해사정·보험 모집·통관 대행·출원 대리·감정평가·중개를 하지 않고, 법령 정보와 계산까지만 해요. 각 자격법은 자격이 없는 사람이 자격 명칭(또는 비슷한 이름)을 쓰는 것을 금지해서, 스킬 이름에도 쓰지 않아요.
@@ -112,10 +116,10 @@
   | `oiyo-skills` | **전체** (한국 + 글로벌 + 만들기 도구), 전체 계산 MCP `/mcp` |
 
   나라·분야 묶음은 아래 [나라·분야 묶음](#나라분야-묶음) 표를 보세요.
-- **Claude 앱(claude.ai)**: [Releases](https://github.com/yuli3/oiyo-skills/releases/latest)에서 스킬별 zip을 받아 설정 → 기능 → 스킬에 올려요.
+- **Claude 앱(claude.ai)**: [Releases](https://github.com/oiyo-net/oiyo-skills/releases/latest)에서 스킬별 zip을 받아 설정 → 기능 → 스킬에 올려요.
 - **Claude Code · Codex · Cursor · Antigravity 공통**: 저장소를 받아 `skills/<이름>` 폴더를 사용하는 에이전트의 스킬 폴더(`~/.claude/skills/`, `~/.codex/skills/`, `.agents/skills/` 등)에 복사해요.
   ```sh
-  git clone https://github.com/yuli3/oiyo-skills
+  git clone https://github.com/oiyo-net/oiyo-skills
   cp -r oiyo-skills/skills/oiyo-kr-law-guide ~/.claude/skills/
   ```
 - **코드 실행 없는 AI 비서(ChatGPT·Perplexity·노코드) & API/MCP 오픈 연동**:
@@ -171,6 +175,6 @@
 
 ## 라이선스
 
-스킬 설명·참고 문서와 스크립트는 [CC BY 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Oiyo Tech, https://github.com/yuli3/oiyo-skills")를 밝히면 상업적 용도를 포함해 자유롭게 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요.
+스킬 설명·참고 문서와 스크립트는 [CC BY 4.0](LICENSE)으로 제공해요. 출처("OIYO Skills — Oiyo Tech, https://github.com/oiyo-net/oiyo-skills")를 밝히면 상업적 용도를 포함해 자유롭게 쓰고 고칠 수 있어요. OIYO 이름·로고는 포함되지 않아요.
 
 법령 정보이며 대리·자문이 아니에요. 원문과 담당 기관에서 확인하세요.
