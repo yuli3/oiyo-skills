@@ -43,7 +43,7 @@ const EXTRA_FILES = {
   "oiyo-kr-benefits-navigator": ["references/situations.md"],
 };
 
-const FULL_EDITION = "GitHub yuli3/oiyo-skills의 전체판";
+const FULL_EDITION = "GitHub oiyo-net/oiyo-skills의 전체판";
 
 // Hand edits for skills whose text doesn't follow the usual "Run `node scripts/calc.mjs`" pattern.
 // Applied before the general rewrite. Each pair is [pattern, replacement].
@@ -491,7 +491,7 @@ for (const [cc, info] of Object.entries(BUNDLES.countries)) {
     name,
     displayName: `Open OIYO Skills: ${info.en}`,
     description: `Open OIYO Skills for ${info.en}: ${skills.length} tax, work and everyday-law guide skills with the read-only OIYO calculator MCP server. Official-source guidance, not legal or tax advice.`,
-    author: { name: "Seun Cho (Oiyo Tech)" },
+    author: { name: "OIYO" },
     license: "CC-BY-4.0",
     keywords: [cc, info.en.toLowerCase(), "tax", "law", "labor", "calculator"],
     icon: ".claude-plugin/icon.png",

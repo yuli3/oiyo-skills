@@ -51,7 +51,7 @@ const bundles = [
   })),
 ];
 
-const author = { name: "Seun Cho (Oiyo Tech)", url: "https://github.com/yuli3" };
+const author = { name: "OIYO", url: "https://github.com/oiyo-net" };
 const files = new Map(); // relative path -> content (text) or { link: target }
 
 for (const b of bundles) {
@@ -64,7 +64,7 @@ for (const b of bundles) {
     description,
     author,
     homepage: "https://tools.oiyo.net",
-    repository: "https://github.com/yuli3/oiyo-skills",
+    repository: "https://github.com/oiyo-net/oiyo-skills",
     license: "CC-BY-4.0",
     keywords: b.kind === "country" ? [b.id, b.en.toLowerCase(), "tax", "law", "labor", "calculator"] : [b.id, "tax", "law", "calculator"],
     ...(b.mcp ? { mcpServers: { [`oiyo-${b.mcp}`]: { type: "http", url: `${MCP_BASE}/${b.mcp}` } } } : {}),
